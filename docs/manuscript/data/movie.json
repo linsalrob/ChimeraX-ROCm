@@ -1,0 +1,1247 @@
+{
+ "runs": [
+  {
+   "opengl": {
+    "record_s": 428.86,
+    "frames": 36
+   },
+   "gpu": {
+    "record_s": 2.26,
+    "frames": 36
+   },
+   "frame_psnr_db": {
+    "min": 53.51,
+    "median": 54.48,
+    "n": 36
+   },
+   "gpu_frames": [
+    {
+     "geometry_cached": false,
+     "shadow_maps_reused": 0,
+     "gpu_ms": 30.9,
+     "shadow_ms": 9.0,
+     "upload_ms": 9.3,
+     "extract_ms": 7.8
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.3,
+     "extract_ms": 7.8
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.3,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.3,
+     "extract_ms": 7.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.3,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.3,
+     "extract_ms": 7.5
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.3,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.3,
+     "extract_ms": 7.4
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.2,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.1,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.3,
+     "extract_ms": 7.4
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.1,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.1,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.1,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.2,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.4
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.2,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.2,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.3,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.2,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.2,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.5
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.2,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.4
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.2,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.8
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.2,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.3,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.3,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.3,
+     "extract_ms": 7.4
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.3,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.3,
+     "extract_ms": 7.2
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.3,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.2,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.1,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.1,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.2
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.1,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.2,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.2
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.2,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.3,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.3,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.3,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.3,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.3,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.2
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.3,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.2
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.3,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.3,
+     "extract_ms": 7.3
+    }
+   ],
+   "speedup_record": 189.8,
+   "job": "54334970"
+  },
+  {
+   "opengl": {
+    "record_s": 902.99,
+    "encode_s": 3.72,
+    "end_to_end_s": 906.71,
+    "frames": 36
+   },
+   "gpu": {
+    "record_s": 4.4,
+    "encode_s": 0.55,
+    "end_to_end_s": 4.94,
+    "frames": 36
+   },
+   "frame_psnr_db": {
+    "min": 53.51,
+    "median": 54.48,
+    "n": 36
+   },
+   "gpu_frames": [
+    {
+     "geometry_cached": false,
+     "shadow_maps_reused": 0,
+     "gpu_ms": 49.4,
+     "shadow_ms": 9.1,
+     "upload_ms": 18.4,
+     "extract_ms": 16.2
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.8,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.6,
+     "extract_ms": 16.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.7,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.6,
+     "extract_ms": 16.1
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.5
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.5
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.5
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.5
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.5
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.5
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.5
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.6,
+     "extract_ms": 15.9
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.4
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.6,
+     "extract_ms": 15.4
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.5
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.5
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.4
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.4
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.8
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 16.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.4
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.5
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.7,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.6,
+     "extract_ms": 15.9
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.7,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.5
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.7,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.6,
+     "extract_ms": 15.5
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.5
+    }
+   ],
+   "speedup_record": 205.2,
+   "speedup_end_to_end": 183.5,
+   "job": "54347450"
+  },
+  {
+   "opengl": {
+    "record_s": 908.67,
+    "encode_s": 0.56,
+    "end_to_end_s": 909.24,
+    "frames": 36
+   },
+   "gpu": {
+    "record_s": 4.34,
+    "encode_s": 0.55,
+    "end_to_end_s": 4.89,
+    "frames": 36
+   },
+   "frame_psnr_db": {
+    "min": 53.51,
+    "median": 54.48,
+    "n": 36
+   },
+   "gpu_frames": [
+    {
+     "geometry_cached": false,
+     "shadow_maps_reused": 0,
+     "gpu_ms": 49.0,
+     "shadow_ms": 9.1,
+     "upload_ms": 17.9,
+     "extract_ms": 15.9
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.8,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.8
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.7,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 14.9
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 14.8
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 14.7
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 14.7
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 14.8
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 14.7
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 14.7
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.7
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.8
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.7
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.7
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.7
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.7
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 14.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 14.8
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 14.7
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 14.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 14.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 14.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.7
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 14.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 14.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.8
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.7
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.5
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.5
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.6
+    }
+   ],
+   "speedup_record": 209.4,
+   "speedup_end_to_end": 185.9,
+   "job": "54347451"
+  },
+  {
+   "opengl": {
+    "record_s": 826.93,
+    "encode_s": 3.54,
+    "end_to_end_s": 830.47,
+    "frames": 36
+   },
+   "gpu": {
+    "record_s": 4.41,
+    "encode_s": 0.56,
+    "end_to_end_s": 4.97,
+    "frames": 36
+   },
+   "frame_psnr_db": {
+    "min": 53.51,
+    "median": 54.48,
+    "n": 36
+   },
+   "gpu_frames": [
+    {
+     "geometry_cached": false,
+     "shadow_maps_reused": 0,
+     "gpu_ms": 49.2,
+     "shadow_ms": 9.1,
+     "upload_ms": 18.1,
+     "extract_ms": 16.2
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.6
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.7,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.1
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.6,
+     "extract_ms": 15.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.1
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.3
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.8
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.9
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 14.9
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.2
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.1
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 14.9
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.4,
+     "shadow_ms": 0.9,
+     "upload_ms": 0.5,
+     "extract_ms": 15.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.9
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.5,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.9
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.1
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.9
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 14.9
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.0
+    },
+    {
+     "geometry_cached": true,
+     "shadow_maps_reused": 2,
+     "gpu_ms": 3.6,
+     "shadow_ms": 0.8,
+     "upload_ms": 0.5,
+     "extract_ms": 15.0
+    }
+   ],
+   "speedup_record": 187.5,
+   "speedup_end_to_end": 167.1,
+   "job": "54347452"
+  }
+ ]
+}

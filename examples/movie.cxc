@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Movie recording through the GPU backend (View.image_rgba). Geometry and multishadow maps are cached
+# across frames; the key-light shadow map is recomputed because the key light moves with the camera.
+rocm backend on
+open 1ubq
+surface
+lighting full
+movie record size 1280,960 supersample 3
+turn y 2 180
+wait 180
+movie encode output ubq_turn.mp4 quality high

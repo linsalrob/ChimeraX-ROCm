@@ -1,0 +1,40 @@
+#!/bin/bash
+# SPDX-License-Identifier: MIT
+# Build release-candidate artefacts into release/<version>/ (local only; nothing is published):
+#   source archive from the committed tree, wheel, SHA256SUMS, environment metadata, wheel listing,
+#   and a git bundle of the repository history (for creating the standalone repository later).
+# Checks: every tracked file has an SPDX identifier or a REUSE.toml entry; the wheel contains only
+# the bundle's modules, libchxhip.so (and optionally libchxhiprt.so) and the legal files.
+# Usage: CHIMERAX='...' tools/make_release.sh
+set -euo pipefail
+cd "$(dirname "$0")/.."
+VERSION=$(python3 -c "import re;print(re.search(r'__version__ = \"([^\"]+)\"', open('src/__init__.py').read()).group(1))")
+[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "commit changes first" >&2; exit 1; }
+OUT=release/$VERSION; rm -rf "$OUT"; mkdir -p "$OUT"
+COMMIT=$(git rev-parse HEAD)
+python3 tools/check_licensing.py
+git archive --format=tar.gz --prefix="ChimeraX-ROCm-$VERSION/" -o "$OUT/ChimeraX-ROCm-$VERSION-src.tar.gz" HEAD
+CHIMERAX=${CHIMERAX:-chimerax} ./install.sh > "$OUT/install.log" 2>&1
+cp dist/*.whl "$OUT/"
+python3 - "$OUT" <<'PY' > "$OUT/WHEEL_CONTENTS.txt"
+import sys, glob, zipfile
+w = glob.glob(sys.argv[1] + "/*.whl")[0]
+for i in zipfile.ZipFile(w).infolist():
+    print(f"{i.file_size:>10}  {i.filename}")
+PY
+python3 tools/check_licensing.py --wheel "$OUT"/*.whl
+git bundle create "$OUT/ChimeraX-ROCm-$VERSION.gitbundle" --all
+{
+  echo "version: $VERSION"
+  echo "commit: $COMMIT"
+  echo "built: $(date -Is)"
+  echo "host: $(uname -srm)"
+  echo "rocm: $(cat ${ROCM:-/opt/rocm-7.0.1}/.info/version 2>/dev/null)"
+  echo "hipcc: $(${ROCM:-/opt/rocm-7.0.1}/bin/hipcc --version 2>&1 | head -1)"
+  echo "clang: $(${ROCM:-/opt/rocm-7.0.1}/bin/hipcc --version 2>&1 | grep -m1 'clang version')"
+  echo "offload_arch: ${OFFLOAD_ARCH:-gfx90a}"
+  echo "chimerax: $($CHIMERAX --nogui --exit --cmd version 2>/dev/null | grep -o "UCSF ChimeraX version: .*" | head -1)"
+  echo "library_sha256: $(sha256sum src/lib/libchxhip.so | cut -d' ' -f1)"
+} > "$OUT/ENVIRONMENT.txt"
+(cd "$OUT" && sha256sum ChimeraX-ROCm-*-src.tar.gz *.whl *.gitbundle > SHA256SUMS)
+echo "release candidate artefacts in $OUT:"; ls -l "$OUT"

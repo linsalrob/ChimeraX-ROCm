@@ -1,0 +1,18 @@
+ChimeraX-ROCm is distributed under more than one licence. Every source file carries an
+SPDX-License-Identifier; REUSE.toml covers files that cannot carry one.
+
+  MIT            original code: every source file not listed below       LICENSES/MIT.txt
+  LGPL-2.1-only  code translated or adapted from UCSF ChimeraX:           LICENSES/LGPL-2.1-only.txt
+                   hip/chimerax_shading.h, hip/chimerax_shading_rt.h,
+                   src/chimerax_shadows.py
+  CC-BY-4.0      original documentation (*.md, docs/)                    LICENSES/CC-BY-4.0.txt
+  CC0-1.0        benchmark data, sample lists and metadata (*.json, *.tsv, CITATION.cff)
+                                                                         LICENSES/CC0-1.0.txt
+
+Compiled libraries: lib/libchxhip.so (and the optional libchxhiprt.so) are compiled from MIT files
+together with an LGPL-2.1-only file, so each library as a whole is distributed under
+LGPL-2.1-only; the MIT files remain available under MIT. Building with -DCHX_BASIC_SHADING
+(build_hip.sh --mit-only) excludes the LGPL file and gives an MIT-only rasteriser that is not
+pixel-compatible with ChimeraX.
+
+See NOTICE for the UCSF ChimeraX notice and docs/LICENSING_AUDIT.md for provenance.

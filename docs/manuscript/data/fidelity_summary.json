@@ -1,0 +1,145 @@
+{
+ "structures": 45754,
+ "compared": 45754,
+ "fetched": 45754,
+ "fetch_failed": 0,
+ "fallbacks": 0,
+ "errors": 0,
+ "chunks": 92,
+ "render_s_sum": 7019,
+ "monomer": {
+  "n": 38853,
+  "psnr_min": 52.36,
+  "psnr_p01": 53.81,
+  "psnr_p5": 56.58,
+  "psnr_median": 60.03,
+  "psnr_max": 69.8,
+  "below_50": 0,
+  "below_40": 0,
+  "fg_iou_min": 0.9971
+ },
+ "oligomer": {
+  "n": 6901,
+  "psnr_min": 52.63,
+  "psnr_p01": 53.19,
+  "psnr_p5": 54.5,
+  "psnr_median": 57.29,
+  "psnr_max": 64.8,
+  "below_50": 0,
+  "below_40": 0,
+  "fg_iou_min": 0.9988
+ },
+ "all": {
+  "n": 45754,
+  "psnr_min": 52.36,
+  "psnr_p01": 53.65,
+  "psnr_p5": 55.59,
+  "psnr_median": 59.67,
+  "psnr_max": 69.8,
+  "below_50": 0,
+  "below_40": 0,
+  "fg_iou_min": 0.9971
+ },
+ "lowest": [
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_090/phrog_09049.pdb.gz",
+   "atoms": 19432,
+   "chains": 1,
+   "psnr_db": 52.36,
+   "fg_iou": 0.9997,
+   "mean_abs_diff": 0.098,
+   "max_abs_diff": 29
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_225/phrog_22591.pdb.gz",
+   "atoms": 22056,
+   "chains": 1,
+   "psnr_db": 52.5,
+   "fg_iou": 0.9997,
+   "mean_abs_diff": 0.09,
+   "max_abs_diff": 29
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_154/phrog_15406.pdb.gz",
+   "atoms": 20826,
+   "chains": 1,
+   "psnr_db": 52.56,
+   "fg_iou": 0.9996,
+   "mean_abs_diff": 0.1,
+   "max_abs_diff": 29
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_364/phrog_36475.pdb.gz",
+   "atoms": 10104,
+   "chains": 4,
+   "psnr_db": 52.63,
+   "fg_iou": 0.9998,
+   "mean_abs_diff": 0.093,
+   "max_abs_diff": 29
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_053/phrog_05342.pdb.gz",
+   "atoms": 21906,
+   "chains": 1,
+   "psnr_db": 52.7,
+   "fg_iou": 0.9995,
+   "mean_abs_diff": 0.068,
+   "max_abs_diff": 29
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_041/phrog_04175.pdb.gz",
+   "atoms": 6652,
+   "chains": 4,
+   "psnr_db": 52.76,
+   "fg_iou": 0.9998,
+   "mean_abs_diff": 0.088,
+   "max_abs_diff": 81
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_200/phrog_20062.pdb.gz",
+   "atoms": 10872,
+   "chains": 4,
+   "psnr_db": 52.76,
+   "fg_iou": 0.9998,
+   "mean_abs_diff": 0.101,
+   "max_abs_diff": 29
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_016/phrog_01696.pdb.gz",
+   "atoms": 15921,
+   "chains": 1,
+   "psnr_db": 52.92,
+   "fg_iou": 0.9996,
+   "mean_abs_diff": 0.074,
+   "max_abs_diff": 28
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_315/phrog_31517.pdb.gz",
+   "atoms": 9220,
+   "chains": 1,
+   "psnr_db": 52.95,
+   "fg_iou": 0.9998,
+   "mean_abs_diff": 0.093,
+   "max_abs_diff": 29
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_013/phrog_01319.pdb.gz",
+   "atoms": 10640,
+   "chains": 4,
+   "psnr_db": 52.97,
+   "fg_iou": 0.9998,
+   "mean_abs_diff": 0.098,
+   "max_abs_diff": 29
+  }
+ ]
+}

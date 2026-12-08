@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: MIT
+[build-system]
+requires = ["setuptools", "ChimeraX-BundleBuilder"]
+build-backend = "chimerax.bundle_builder.cx_pep517"
+
+[project]
+name = "ChimeraX-ROCm"
+license = { text = "MIT AND LGPL-2.1-only AND CC-BY-4.0 AND CC0-1.0" }
+authors = [{ name = "Robert A. Edwards" }]
+description = "Headless GPU rendering for ChimeraX on AMD Instinct GPUs (HIP compute, no OpenGL)"
+dependencies = ["ChimeraX-Core >=1.10.dev0"]
+dynamic = ["classifiers", "requires-python", "version"]
+
+[project.readme]
+content-type = "text"
+text = """Renders ChimeraX scenes with a HIP compute rasteriser on AMD GPUs that have no graphics
+pipeline (e.g. MI250X). Reproduces ChimeraX lighting, shadows, multishadow ambient occlusion,
+single-layer transparency and silhouettes. 'rocm backend on' (or CHIMERAX_ROCM_BACKEND=1)
+routes ordinary 'save image.png' commands through the GPU, falling back to OpenGL for
+unsupported content."""
+
+[project.urls]
+Home = "https://github.com/linsalrob/ChimeraX-ROCm"
+
+[tool.setuptools.dynamic]
+version = { attr = "src.__version__" }
+
+[tool.chimerax]
+min-session-version = 1
+max-session-version = 1
+custom-init = true
+pure = false                     # ships a compiled x86_64 libchxhip.so
+categories = ["General"]
+classifiers = ["Development Status :: 4 - Beta"]
+
+[tool.chimerax.package-data]
+"src/lib" = ["*.so"]
+"src/legal" = ["*"]
+
+[tool.chimerax.command."rocm save"]
+category = "General"
+description = "Save an image rendered on the GPU with the HIP compute renderer"
+
+[tool.chimerax.command."rocm backend"]
+category = "General"
+description = "Use the HIP renderer for ordinary image saves"
+
+[tool.chimerax.command."rocm export"]
+category = "General"
+description = "Export the flattened scene and render parameters"
+
+[tool.chimerax.command."rocm wait"]
+category = "General"
+description = "Wait for asynchronous image writes to finish"
+
+[tool.chimerax.command."rocm info"]
+category = "General"
+description = "Report the HIP device and scene statistics"

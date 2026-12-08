@@ -1,0 +1,75 @@
+{
+ "note": "cold round: 8 processes, empty shared kernel cache; warm round: 8 more. images = PNGs written (of 16); identical = equal to the first image",
+ "runs": [
+  {
+   "job": "54355650",
+   "lock": false,
+   "cold_wall_s": 108,
+   "cache_files": 6,
+   "images": 15,
+   "identical": 11,
+   "aborts": 1,
+   "module_load_failures": 4
+  },
+  {
+   "job": "54356767",
+   "lock": false,
+   "cold_wall_s": 101,
+   "cache_files": 6,
+   "images": 16,
+   "identical": 16,
+   "aborts": 0,
+   "module_load_failures": 0
+  },
+  {
+   "job": "54356768",
+   "lock": true,
+   "cold_wall_s": 102,
+   "cache_files": 7,
+   "images": 16,
+   "identical": 16,
+   "aborts": 0,
+   "module_load_failures": 0
+  },
+  {
+   "job": "54356769",
+   "lock": true,
+   "cold_wall_s": 100,
+   "cache_files": 7,
+   "images": 16,
+   "identical": 16,
+   "aborts": 0,
+   "module_load_failures": 0
+  },
+  {
+   "job": "54356864",
+   "lock": false,
+   "cold_wall_s": 97,
+   "cache_files": 6,
+   "images": 16,
+   "identical": 16,
+   "aborts": 0,
+   "module_load_failures": 0
+  },
+  {
+   "job": "54356865",
+   "lock": false,
+   "cold_wall_s": 104,
+   "cache_files": 6,
+   "images": 16,
+   "identical": 16,
+   "aborts": 0,
+   "module_load_failures": 0
+  },
+  {
+   "job": "54356866",
+   "lock": false,
+   "cold_wall_s": 99,
+   "cache_files": 6,
+   "images": 16,
+   "identical": 16,
+   "aborts": 0,
+   "module_load_failures": 0
+  }
+ ]
+}

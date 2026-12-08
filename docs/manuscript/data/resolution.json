@@ -1,0 +1,724 @@
+{
+ "rows": [
+  {
+   "mode": "gpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "default",
+   "width": 256,
+   "save_s": 0.015679632080718875,
+   "all_s": [
+    0.0166729970369488,
+    0.015679632080718875,
+    0.015591871924698353
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "default",
+   "width": 512,
+   "save_s": 0.03994596190750599,
+   "all_s": [
+    0.0394864019472152,
+    0.03994596190750599,
+    0.040298394043929875
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "default",
+   "width": 1024,
+   "save_s": 0.13354683795478195,
+   "all_s": [
+    0.13333031896036118,
+    0.13354683795478195,
+    0.1340013890294358
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "default",
+   "width": 2048,
+   "save_s": 0.46937814401462674,
+   "all_s": [
+    0.46937814401462674,
+    0.4732044779229909,
+    0.46797058696392924
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "default",
+   "width": 4096,
+   "save_s": 1.7169912230456248,
+   "all_s": [
+    1.7169175810413435,
+    1.7171648789662868,
+    1.7169912230456248
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "full",
+   "width": 256,
+   "save_s": 0.030932305962778628,
+   "all_s": [
+    0.031234952970407903,
+    0.030932305962778628,
+    0.03072575491387397
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "full",
+   "width": 512,
+   "save_s": 0.05622712802141905,
+   "all_s": [
+    0.05546279903501272,
+    0.05622712802141905,
+    0.05643275799229741
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "full",
+   "width": 1024,
+   "save_s": 0.1510279200738296,
+   "all_s": [
+    0.15076652402058244,
+    0.1510279200738296,
+    0.15235627500806004
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "full",
+   "width": 2048,
+   "save_s": 0.5116326729767025,
+   "all_s": [
+    0.5116326729767025,
+    0.5101279820082709,
+    0.5131110210204497
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "full",
+   "width": 4096,
+   "save_s": 1.801533681107685,
+   "all_s": [
+    1.794701082049869,
+    1.8041618430288509,
+    1.801533681107685
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "default",
+   "width": 256,
+   "save_s": 0.019717425107955933,
+   "all_s": [
+    0.021408410975709558,
+    0.01960620901081711,
+    0.019717425107955933
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "default",
+   "width": 512,
+   "save_s": 0.0631172249559313,
+   "all_s": [
+    0.06328794697765261,
+    0.06301841407548636,
+    0.0631172249559313
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "default",
+   "width": 1024,
+   "save_s": 0.2282536718994379,
+   "all_s": [
+    0.2298926500370726,
+    0.2282536718994379,
+    0.22802046104334295
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "default",
+   "width": 2048,
+   "save_s": 0.8889897610060871,
+   "all_s": [
+    0.891508391010575,
+    0.8889897610060871,
+    0.8881039250409231
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "default",
+   "width": 4096,
+   "save_s": 3.400028253905475,
+   "all_s": [
+    3.369108373997733,
+    3.400028253905475,
+    3.4137564939446747
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "full",
+   "width": 256,
+   "save_s": 0.035200824961066246,
+   "all_s": [
+    0.0351054499624297,
+    0.035200824961066246,
+    0.03525012091267854
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "full",
+   "width": 512,
+   "save_s": 0.08214526402298361,
+   "all_s": [
+    0.08243498497176915,
+    0.08214526402298361,
+    0.08198850997723639
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "full",
+   "width": 1024,
+   "save_s": 0.2598283819388598,
+   "all_s": [
+    0.2601600750349462,
+    0.2598283819388598,
+    0.25947500695474446
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "full",
+   "width": 2048,
+   "save_s": 0.9778329539112747,
+   "all_s": [
+    0.9778329539112747,
+    0.9774300729623064,
+    0.9779791770270094
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "full",
+   "width": 4096,
+   "save_s": 3.5846956450259313,
+   "all_s": [
+    3.5824997689342126,
+    3.5850457530468702,
+    3.5846956450259313
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "default",
+   "width": 256,
+   "save_s": 0.019828489050269127,
+   "all_s": [
+    0.021259851986542344,
+    0.019828489050269127,
+    0.019631127011962235
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "default",
+   "width": 512,
+   "save_s": 0.05842174799181521,
+   "all_s": [
+    0.05812701699323952,
+    0.05842174799181521,
+    0.05853909405414015
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "default",
+   "width": 1024,
+   "save_s": 0.2225222879787907,
+   "all_s": [
+    0.22353349695913494,
+    0.22205820900853723,
+    0.2225222879787907
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "default",
+   "width": 2048,
+   "save_s": 0.8935583439888433,
+   "all_s": [
+    0.8944033810403198,
+    0.893158809049055,
+    0.8935583439888433
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "default",
+   "width": 4096,
+   "save_s": 3.4958515799371526,
+   "all_s": [
+    3.507810994051397,
+    3.4958515799371526,
+    3.4855091660283506
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "full",
+   "width": 256,
+   "save_s": 0.035002560005523264,
+   "all_s": [
+    0.03504448104649782,
+    0.035002560005523264,
+    0.03466427396051586
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "full",
+   "width": 512,
+   "save_s": 0.07410083501599729,
+   "all_s": [
+    0.07415656198281795,
+    0.07397367805242538,
+    0.07410083501599729
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "full",
+   "width": 1024,
+   "save_s": 0.24941442406270653,
+   "all_s": [
+    0.24961398099549115,
+    0.24941442406270653,
+    0.24821385904215276
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "full",
+   "width": 2048,
+   "save_s": 0.9766720760380849,
+   "all_s": [
+    0.9740982500370592,
+    0.9766720760380849,
+    0.9778042789548635
+   ]
+  },
+  {
+   "mode": "gpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "full",
+   "width": 4096,
+   "save_s": 3.8269675719784573,
+   "all_s": [
+    3.8269675719784573,
+    3.8298850540304556,
+    3.8030835039680824
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "default",
+   "width": 256,
+   "save_s": 0.11342804599553347,
+   "all_s": [
+    0.11342804599553347
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "default",
+   "width": 512,
+   "save_s": 0.19859254697803408,
+   "all_s": [
+    0.19859254697803408
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "default",
+   "width": 1024,
+   "save_s": 0.5415243320167065,
+   "all_s": [
+    0.5415243320167065
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "default",
+   "width": 2048,
+   "save_s": 1.7600432430626824,
+   "all_s": [
+    1.7600432430626824
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "default",
+   "width": 4096,
+   "save_s": 5.926910838112235,
+   "all_s": [
+    5.926910838112235
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "full",
+   "width": 256,
+   "save_s": 0.37277510203421116,
+   "all_s": [
+    0.37277510203421116
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "full",
+   "width": 512,
+   "save_s": 0.5048560939030722,
+   "all_s": [
+    0.5048560939030722
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "full",
+   "width": 1024,
+   "save_s": 1.0518576039467007,
+   "all_s": [
+    1.0518576039467007
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "full",
+   "width": 2048,
+   "save_s": 3.0776757650310174,
+   "all_s": [
+    3.0776757650310174
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "1ubq.pdb",
+   "atoms": 660,
+   "lighting": "full",
+   "width": 4096,
+   "save_s": 9.57819513103459,
+   "all_s": [
+    9.57819513103459
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "default",
+   "width": 256,
+   "save_s": 7.013192472979426,
+   "all_s": [
+    7.013192472979426
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "default",
+   "width": 512,
+   "save_s": 7.388400162104517,
+   "all_s": [
+    7.388400162104517
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "default",
+   "width": 1024,
+   "save_s": 8.431320140021853,
+   "all_s": [
+    8.431320140021853
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "default",
+   "width": 2048,
+   "save_s": 11.724623854039237,
+   "all_s": [
+    11.724623854039237
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "default",
+   "width": 4096,
+   "save_s": 27.189839382073842,
+   "all_s": [
+    27.189839382073842
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "full",
+   "width": 256,
+   "save_s": 20.553760897018947,
+   "all_s": [
+    20.553760897018947
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "full",
+   "width": 512,
+   "save_s": 21.276937728980556,
+   "all_s": [
+    21.276937728980556
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "full",
+   "width": 1024,
+   "save_s": 22.90277792897541,
+   "all_s": [
+    22.90277792897541
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "full",
+   "width": 2048,
+   "save_s": 27.48186101904139,
+   "all_s": [
+    27.48186101904139
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11379.pdb.gz",
+   "atoms": 3354,
+   "lighting": "full",
+   "width": 4096,
+   "save_s": 49.465923640993424,
+   "all_s": [
+    49.465923640993424
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "default",
+   "width": 256,
+   "save_s": 6.92872612294741,
+   "all_s": [
+    6.92872612294741
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "default",
+   "width": 512,
+   "save_s": 7.232530579902232,
+   "all_s": [
+    7.232530579902232
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "default",
+   "width": 1024,
+   "save_s": 8.009760980959982,
+   "all_s": [
+    8.009760980959982
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "default",
+   "width": 2048,
+   "save_s": 10.532288670074195,
+   "all_s": [
+    10.532288670074195
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "default",
+   "width": 4096,
+   "save_s": 23.50710942200385,
+   "all_s": [
+    23.50710942200385
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "full",
+   "width": 256,
+   "save_s": 20.12151495506987,
+   "all_s": [
+    20.12151495506987
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "full",
+   "width": 512,
+   "save_s": 20.548611085047014,
+   "all_s": [
+    20.548611085047014
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "full",
+   "width": 1024,
+   "save_s": 21.965644711977802,
+   "all_s": [
+    21.965644711977802
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "full",
+   "width": 2048,
+   "save_s": 26.180366744985804,
+   "all_s": [
+    26.180366744985804
+   ]
+  },
+  {
+   "mode": "cpu",
+   "structure": "phrog_11343.pdb.gz",
+   "atoms": 14215,
+   "lighting": "full",
+   "width": 4096,
+   "save_s": 46.25340980105102,
+   "all_s": [
+    46.25340980105102
+   ]
+  }
+ ]
+}

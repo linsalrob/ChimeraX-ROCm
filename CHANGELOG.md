@@ -1,0 +1,81 @@
+# Changelog
+
+## 0.3.0b1 (2026-12-09, public beta, pre-release)
+
+First public release. The code is 0.3.0rc1 plus the changes below; the validation in
+`docs/VALIDATION.md` was run on 0.3.0rc1.
+
+- HIP RT (`method rt`) is labelled **experimental**: the first use in a session logs a warning, and
+  the README explains the cold-cache concurrency problem and its safeguards (file lock and coverage
+  check). The rasteriser, the default path, is unaffected.
+- Leak test: a matched OpenGL control shows that the host-memory growth on varied scenes comes from
+  ChimeraX's structure loading, not from the backend (`docs/VALIDATION.md`).
+- Benchmark and test job scripts take the ChimeraX image, data and output paths from environment
+  variables instead of the developer's paths; the independent-test handoff is generic.
+- Project URL is now https://github.com/linsalrob/ChimeraX-ROCm.
+- Benchmarks re-run on 9 December 2026 on distinct nodes with 0.3.0b1, replacing the 8 December
+  figures, which were affected by a temporary CPU slowdown: whole job 32× (31–43×), 196× per
+  structure with ambient occlusion, 194–204× for movie recording (`docs/VALIDATION.md`).
+- Standalone HIP RT cold-cache reproducer (`docs/upstream/hiprt_cache_race/`).
+- Manuscript: revised after an independent review (node counts, timing periods, cost accounting,
+  difference distribution, limitations); figures regenerated; leak and concurrency data collected.
+- REUSE: a file's own SPDX header now takes precedence over the `docs/**` default.
+
+## 0.3.0rc1 (2026-12-09, release candidate, unpublished)
+
+- **Licensing:** copyright holder recorded as Robert A. Edwards (confirmed by the copyright holder). The
+  ChimeraX-derived code moved, unchanged, into three LGPL-2.1-only files (`hip/chimerax_shading.h`,
+  `hip/chimerax_shading_rt.h`, `src/chimerax_shadows.py`); every other source file is now MIT
+  (`chxhip.hip`, `chxhiprt.cpp` and `scene.py` were LGPL-2.1-only in 0.2.0rc1). The rasteriser is in
+  `hip/raster.h` and the C API in `hip/chx_api.h`. Documentation is CC BY 4.0 and benchmark data
+  CC0 1.0 (`REUSE.toml`). The move changes no formula: images match 0.2.0rc1 except 21 of 11.25 million pixels (0.0002%) that differ by one 8-bit level (floating-point rounding after the code moved; job 54347372).
+- `build_hip.sh --mit-only`: an MIT-only rasteriser library with a generic shading model
+  (`hip/basic_shading.h`). It is not ChimeraX-compatible, so the bundle falls back to OpenGL with it
+  unless `CHIMERAX_ROCM_ALLOW_BASIC_SHADING=1`; `rocm info` reports the shading model.
+- Fixes: `method rt` did not compile in 0.2.0rc1 (now tested by `tests/test_rt.py`); `asyncSave false`
+  leaked the writer's threads; HIP RT cold-cache race between processes (lock around each process's
+  first HIP RT render, plus a coverage check that refuses ray-traced images missing geometry); HIP RT
+  wrote part of its kernel cache to `./cache` in the working directory (calls now run from the cache
+  directory).
+- `tools/check_licensing.py` (SPDX/REUSE coverage, UCSF notice in LGPL files, no derived code in MIT
+  files, wheel allow-list), run by `tools/make_release.sh`, which also writes a git bundle.
+- Validation: the complete PHROG_structures set against the published images
+  (`benchmarks/batch_validate.*`), a long-running memory/resource test (`tests/test_leak.py`),
+  concurrent HIP RT first-use compilation, a resolution sweep (`benchmarks/resolution.py`), repeated
+  benchmarks across nodes with a node-speed probe, and movie encode timing.
+- Documentation: `docs/COMPATIBILITY.md`, `docs/INDEPENDENT_TEST.md`, `docs/manuscript/`.
+
+## 0.2.0rc1 (2026-12-08, release candidate, unpublished)
+
+- **Licensing:** files containing code translated or adapted from UCSF ChimeraX
+  (`hip/chxhip.hip`, `hip/chxhiprt.cpp`, `src/scene.py`) are now LGPL-2.1-only, with the UCSF notice
+  embedded; all other files are MIT. SPDX identifiers on every file; `LICENSES/`, `NOTICE`,
+  provenance audit `docs/LICENSING_AUDIT.md`; legal files are shipped in the wheel.
+- On-top drawings (3D labels) and 2D overlays (2D labels, colour keys) are composited from ChimeraX's
+  own OpenGL over the GPU image instead of being refused.
+- Orthographic view vector follows ChimeraX (`normalize(eye-space position)`); this fixes the residual
+  orthographic difference (45.8 → 54.7 dB). New `orthoSampling chimerax|full` option (default `chimerax`).
+- `asyncSave`: bounded queue, atomic replacement, per-path ordering, error propagation, and flush
+  before `movie encode`, exit and session save/close; ordinary saves stay synchronous.
+- Cache invalidation follows ChimeraX `shape changed` triggers.
+- Robustness: host-side validation of triangle indices (a GPU fault would abort the process), a GPU
+  memory pre-check, grid-limit checks, and a lock serialising GPU calls.
+- Tests: `test_cache.py`, `test_async.py`, label/overlay cases, and `tests/data/fetch_test_data.sh`
+  with checksums.
+
+## 0.1.0 (2026-12-08, unreleased)
+
+- HIP visibility-buffer rasteriser reproducing ChimeraX 1.13 lighting, key shadows, multishadow
+  ambient occlusion, single-layer transparency, silhouettes and depth cue.
+- Clip planes (per fragment, including the shadow passes), near-plane clipping of triangles, and the
+  per-drawing flags `use_lighting`, `accept_shadow`, `accept_multishadow`, `allow_depth_cue` and
+  `allow_clipping`.
+- Two-sided lighting by triangle winding (`gl_FrontFacing`), and ChimeraX's half-pixel orthographic
+  supersample spread.
+- Unsupported content (2D overlays, labels/textures, mesh/dot styles, highlight outlines,
+  custom-rendered drawings, stereo cameras) is detected: `rocm save` refuses, and `rocm backend`
+  falls back to OpenGL.
+- `rocm backend` covers both `save` and `View.image_rgba` (movie recording); geometry and shadow maps
+  are cached across frames.
+- Optional HIP RT ray-traced mode (`method rt`).
+- ChimeraX bundle packaging, `install.sh`, and a regression suite against ChimeraX's own renderer.

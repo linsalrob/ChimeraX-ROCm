@@ -1,0 +1,371 @@
+{
+ "rows": [
+  {
+   "job": "54335043",
+   "processes": 1,
+   "wall_s": 39,
+   "images_per_s": 10.26,
+   "host": null,
+   "sha_start_s": null,
+   "sha_end_s": null,
+   "mhz_mean": null,
+   "start": "2026-12-08T14:27:24",
+   "condition": "before 16:00"
+  },
+  {
+   "job": "54335043",
+   "processes": 2,
+   "wall_s": 22,
+   "images_per_s": 18.18,
+   "host": null,
+   "sha_start_s": null,
+   "sha_end_s": null,
+   "mhz_mean": null,
+   "start": "2026-12-08T14:27:24",
+   "condition": "before 16:00"
+  },
+  {
+   "job": "54335043",
+   "processes": 4,
+   "wall_s": 14,
+   "images_per_s": 28.57,
+   "host": null,
+   "sha_start_s": null,
+   "sha_end_s": null,
+   "mhz_mean": null,
+   "start": "2026-12-08T14:27:24",
+   "condition": "before 16:00"
+  },
+  {
+   "job": "54335043",
+   "processes": 8,
+   "wall_s": 11,
+   "images_per_s": 36.36,
+   "host": null,
+   "sha_start_s": null,
+   "sha_end_s": null,
+   "mhz_mean": null,
+   "start": "2026-12-08T14:27:24",
+   "condition": "before 16:00"
+  },
+  {
+   "job": "54347300",
+   "processes": 1,
+   "wall_s": 93,
+   "images_per_s": 4.3,
+   "host": null,
+   "sha_start_s": null,
+   "sha_end_s": null,
+   "mhz_mean": null,
+   "start": "2026-12-08T17:49:52",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54347300",
+   "processes": 2,
+   "wall_s": 68,
+   "images_per_s": 5.88,
+   "host": null,
+   "sha_start_s": null,
+   "sha_end_s": null,
+   "mhz_mean": null,
+   "start": "2026-12-08T17:49:52",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54347300",
+   "processes": 4,
+   "wall_s": 27,
+   "images_per_s": 14.81,
+   "host": null,
+   "sha_start_s": null,
+   "sha_end_s": null,
+   "mhz_mean": null,
+   "start": "2026-12-08T17:49:52",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54347300",
+   "processes": 8,
+   "wall_s": 20,
+   "images_per_s": 20.0,
+   "host": null,
+   "sha_start_s": null,
+   "sha_end_s": null,
+   "mhz_mean": null,
+   "start": "2026-12-08T17:49:52",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54347301",
+   "processes": 1,
+   "wall_s": 83,
+   "images_per_s": 4.82,
+   "host": null,
+   "sha_start_s": null,
+   "sha_end_s": null,
+   "mhz_mean": null,
+   "start": "2026-12-08T17:49:52",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54347301",
+   "processes": 2,
+   "wall_s": 44,
+   "images_per_s": 9.09,
+   "host": null,
+   "sha_start_s": null,
+   "sha_end_s": null,
+   "mhz_mean": null,
+   "start": "2026-12-08T17:49:52",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54347301",
+   "processes": 4,
+   "wall_s": 29,
+   "images_per_s": 13.79,
+   "host": null,
+   "sha_start_s": null,
+   "sha_end_s": null,
+   "mhz_mean": null,
+   "start": "2026-12-08T17:49:52",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54347301",
+   "processes": 8,
+   "wall_s": 21,
+   "images_per_s": 19.05,
+   "host": null,
+   "sha_start_s": null,
+   "sha_end_s": null,
+   "mhz_mean": null,
+   "start": "2026-12-08T17:49:52",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54347302",
+   "processes": 1,
+   "wall_s": 83,
+   "images_per_s": 4.82,
+   "host": null,
+   "sha_start_s": null,
+   "sha_end_s": null,
+   "mhz_mean": null,
+   "start": "2026-12-08T17:49:52",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54347302",
+   "processes": 2,
+   "wall_s": 45,
+   "images_per_s": 8.89,
+   "host": null,
+   "sha_start_s": null,
+   "sha_end_s": null,
+   "mhz_mean": null,
+   "start": "2026-12-08T17:49:52",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54347302",
+   "processes": 4,
+   "wall_s": 29,
+   "images_per_s": 13.79,
+   "host": null,
+   "sha_start_s": null,
+   "sha_end_s": null,
+   "mhz_mean": null,
+   "start": "2026-12-08T17:49:52",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54347302",
+   "processes": 8,
+   "wall_s": 22,
+   "images_per_s": 18.18,
+   "host": null,
+   "sha_start_s": null,
+   "sha_end_s": null,
+   "mhz_mean": null,
+   "start": "2026-12-08T17:49:52",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54356770",
+   "processes": 1,
+   "wall_s": 80,
+   "images_per_s": 5.0,
+   "host": "nid002156",
+   "sha_start_s": 0.727,
+   "sha_end_s": 0.727,
+   "mhz_mean": 1500.0,
+   "start": "2026-12-08T19:00:48",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54356770",
+   "processes": 2,
+   "wall_s": 47,
+   "images_per_s": 8.51,
+   "host": "nid002156",
+   "sha_start_s": 0.727,
+   "sha_end_s": 0.727,
+   "mhz_mean": 1500.0,
+   "start": "2026-12-08T19:00:48",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54356770",
+   "processes": 4,
+   "wall_s": 28,
+   "images_per_s": 14.29,
+   "host": "nid002156",
+   "sha_start_s": 0.727,
+   "sha_end_s": 0.727,
+   "mhz_mean": 1500.0,
+   "start": "2026-12-08T19:00:48",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54356770",
+   "processes": 8,
+   "wall_s": 20,
+   "images_per_s": 20.0,
+   "host": "nid002156",
+   "sha_start_s": 0.727,
+   "sha_end_s": 0.727,
+   "mhz_mean": 1500.0,
+   "start": "2026-12-08T19:00:48",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54356771",
+   "processes": 1,
+   "wall_s": 81,
+   "images_per_s": 4.94,
+   "host": "nid002170",
+   "sha_start_s": 0.727,
+   "sha_end_s": 0.727,
+   "mhz_mean": 1500.0,
+   "start": "2026-12-08T19:00:48",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54356771",
+   "processes": 2,
+   "wall_s": 44,
+   "images_per_s": 9.09,
+   "host": "nid002170",
+   "sha_start_s": 0.727,
+   "sha_end_s": 0.727,
+   "mhz_mean": 1500.0,
+   "start": "2026-12-08T19:00:48",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54356771",
+   "processes": 4,
+   "wall_s": 28,
+   "images_per_s": 14.29,
+   "host": "nid002170",
+   "sha_start_s": 0.727,
+   "sha_end_s": 0.727,
+   "mhz_mean": 1500.0,
+   "start": "2026-12-08T19:00:48",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54356771",
+   "processes": 8,
+   "wall_s": 22,
+   "images_per_s": 18.18,
+   "host": "nid002170",
+   "sha_start_s": 0.727,
+   "sha_end_s": 0.727,
+   "mhz_mean": 1500.0,
+   "start": "2026-12-08T19:00:48",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54356772",
+   "processes": 1,
+   "wall_s": 81,
+   "images_per_s": 4.94,
+   "host": "nid002170",
+   "sha_start_s": 0.729,
+   "sha_end_s": 0.728,
+   "mhz_mean": 1500.0,
+   "start": "2026-12-08T19:00:48",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54356772",
+   "processes": 2,
+   "wall_s": 45,
+   "images_per_s": 8.89,
+   "host": "nid002170",
+   "sha_start_s": 0.729,
+   "sha_end_s": 0.728,
+   "mhz_mean": 1500.0,
+   "start": "2026-12-08T19:00:48",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54356772",
+   "processes": 4,
+   "wall_s": 29,
+   "images_per_s": 13.79,
+   "host": "nid002170",
+   "sha_start_s": 0.729,
+   "sha_end_s": 0.728,
+   "mhz_mean": 1500.0,
+   "start": "2026-12-08T19:00:48",
+   "condition": "after 16:00"
+  },
+  {
+   "job": "54356772",
+   "processes": 8,
+   "wall_s": 21,
+   "images_per_s": 19.05,
+   "host": "nid002170",
+   "sha_start_s": 0.729,
+   "sha_end_s": 0.728,
+   "mhz_mean": 1500.0,
+   "start": "2026-12-08T19:00:48",
+   "condition": "after 16:00"
+  }
+ ],
+ "cost": [
+  {
+   "config": "GPU, 1/GCD",
+   "su_per_1000_images": 3.642987249544626,
+   "images_per_s_median": 4.880000000000001
+  },
+  {
+   "config": "GPU, 2/GCD",
+   "su_per_1000_images": 1.9997500312460943,
+   "images_per_s_median": 8.89
+  },
+  {
+   "config": "GPU, 4/GCD",
+   "su_per_1000_images": 1.2662234884457109,
+   "images_per_s_median": 14.04
+  },
+  {
+   "config": "GPU, 8/GCD",
+   "su_per_1000_images": 0.9332166812481774,
+   "images_per_s_median": 19.05
+  },
+  {
+   "config": "CPU, 8 cores",
+   "su_per_1000_images": 17.9405,
+   "images_per_s_median": 0.12386623685082479
+  }
+ ],
+ "rates": {
+  "cpu_su_per_core_hour": 1,
+  "gpu_su_per_gcd_hour": 64
+ }
+}

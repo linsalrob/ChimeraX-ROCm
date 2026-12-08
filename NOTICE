@@ -1,0 +1,50 @@
+ChimeraX-ROCm
+Copyright (c) 2026 Robert A. Edwards
+
+Original code is distributed under the MIT licence (LICENSES/MIT.txt) and original documentation
+under CC BY 4.0 (LICENSES/CC-BY-4.0.txt). The files hip/chimerax_shading.h,
+hip/chimerax_shading_rt.h and src/chimerax_shadows.py contain code translated or adapted from UCSF
+ChimeraX and are distributed under the GNU Lesser General Public License version 2.1 only
+(LICENSES/LGPL-2.1-only.txt). See LICENSE for the file-by-file assignment and
+docs/LICENSING_AUDIT.md for the provenance of each portion.
+
+Those portions are derived from the following UCSF ChimeraX files at commit
+ce6f2b3fe31388d98a76a9a435da8a91a61179bb (https://github.com/RBVI/ChimeraX):
+  src/bundles/graphics/src/fragmentShader.txt  (Copyright 2022 Regents of the University of California)
+  src/bundles/graphics/src/vertexShader.txt    (Copyright 2024 Regents of the University of California)
+  src/bundles/graphics/src/opengl.py, view.py, camera.py, clipping.py
+                                               (Copyright 2022 Regents of the University of California)
+Each carries the following notice, reproduced as those files require:
+
+ * === UCSF ChimeraX Copyright ===
+# Copyright 2022 Regents of the University of California. All rights reserved.
+# The ChimeraX application is provided pursuant to the ChimeraX license
+# agreement, which covers academic and commercial uses. For more details, see
+# <https://www.rbvi.ucsf.edu/chimerax/docs/licensing.html>
+#
+# This particular file is part of the ChimeraX library. You can also
+# redistribute and/or modify it under the terms of the GNU Lesser General
+# Public License version 2.1 as published by the Free Software Foundation.
+# For more details, see
+# <https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html>
+#
+# THIS SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER
+# EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+# OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. ADDITIONAL LIABILITY
+# LIMITATIONS ARE DESCRIBED IN THE GNU LESSER GENERAL PUBLIC LICENSE
+# VERSION 2.1
+#
+# This notice must be embedded in or attached to all copies, including partial
+# copies, of the software or any revisions or derivations thereof.
+ * === UCSF ChimeraX Copyright ===
+
+Corresponding source (LGPL-2.1 section 6): the shared libraries lib/libchxhip.so (and the optional
+lib/libchxhiprt.so) distributed in binary wheels are compiled with build_hip.sh from hip/chxhip.hip
+(with hip/chx_api.h, hip/raster.h and hip/chimerax_shading.h) and hip/chxhiprt.cpp (with
+hip/chimerax_shading_rt.h). The complete corresponding source is included in the source distribution
+of the same version (ChimeraX-ROCm-<version>-src.tar.gz) and in the project repository. The
+libraries are loaded at run time and can be replaced with rebuilt ones by setting
+CHIMERAX_ROCM_LIBRARY or CHIMERAX_ROCM_HIPRT_LIBRARY.
+
+UCSF ChimeraX itself is not included in this software and must be obtained from
+https://www.rbvi.ucsf.edu/chimerax/ under its own licence.

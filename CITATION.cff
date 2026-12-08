@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and cite UCSF ChimeraX."
+title: "ChimeraX-ROCm: compute-native molecular visualisation on AMD Instinct accelerators"
+version: 0.3.0b1
+date-released: 2026-12-09
+license:
+  - MIT
+  - LGPL-2.1-only
+  - CC-BY-4.0
+authors:
+  - family-names: Edwards
+    given-names: Robert A.
+    affiliation: "Flinders University"

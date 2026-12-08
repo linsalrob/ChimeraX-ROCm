@@ -1,0 +1,14 @@
+build/
+dist/
+*.egg-info/
+src/lib/*.so
+__pycache__/
+tests/out_*/
+tests/*.log
+*.log
+src/legal/
+tests/data/inputs/
+release/
+tests/dbg_*/
+tests/cacheonly_*/
+build-mit/

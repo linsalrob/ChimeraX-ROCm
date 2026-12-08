@@ -1,0 +1,4006 @@
+{
+ "mode": "cpu",
+ "script_start_to_end_s": 2574.2227442264557,
+ "rows": [
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_147/phrog_14709.pdb.gz",
+   "atoms": 364,
+   "lighting": "default",
+   "open_s": 0.10038543201517314,
+   "setup_s": 0.055572735029272735,
+   "save_s": 0.608098492026329,
+   "total_s": 0.7642367379739881
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_055/phrog_05555.pdb.gz",
+   "atoms": 6177,
+   "lighting": "default",
+   "open_s": 0.06913970806635916,
+   "setup_s": 0.05135133396834135,
+   "save_s": 0.5033313690219074,
+   "total_s": 0.6240019680699334
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_301/phrog_30140.pdb.gz",
+   "atoms": 469,
+   "lighting": "default",
+   "open_s": 0.013873987016268075,
+   "setup_s": 0.0076482349541038275,
+   "save_s": 0.05724455101881176,
+   "total_s": 0.07892931799869984
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_014/phrog_01493.pdb.gz",
+   "atoms": 2388,
+   "lighting": "default",
+   "open_s": 0.03218799794558436,
+   "setup_s": 0.023305023089051247,
+   "save_s": 0.19232249003835022,
+   "total_s": 0.2479828440118581
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_089/phrog_08936.pdb.gz",
+   "atoms": 1317,
+   "lighting": "default",
+   "open_s": 0.0213941439287737,
+   "setup_s": 0.014829555992037058,
+   "save_s": 0.14328719000332057,
+   "total_s": 0.17967628000769764
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_196/phrog_19676.pdb.gz",
+   "atoms": 1721,
+   "lighting": "default",
+   "open_s": 0.028765683993697166,
+   "setup_s": 0.019164386903867126,
+   "save_s": 0.19596725597511977,
+   "total_s": 0.24406510195694864
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_015/phrog_01526.pdb.gz",
+   "atoms": 681,
+   "lighting": "default",
+   "open_s": 0.016171623952686787,
+   "setup_s": 0.009667074074968696,
+   "save_s": 0.1292966769542545,
+   "total_s": 0.15529828995931894
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_006/phrog_00694.pdb.gz",
+   "atoms": 6270,
+   "lighting": "default",
+   "open_s": 0.07319036906119436,
+   "setup_s": 0.05637581995688379,
+   "save_s": 0.6514429569942877,
+   "total_s": 0.7811864289687946
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_318/phrog_31807.pdb.gz",
+   "atoms": 389,
+   "lighting": "default",
+   "open_s": 0.013952267938293517,
+   "setup_s": 0.007717499043792486,
+   "save_s": 0.11168039601761848,
+   "total_s": 0.13351630500983447
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_248/phrog_24813.pdb.gz",
+   "atoms": 489,
+   "lighting": "default",
+   "open_s": 0.01590746291913092,
+   "setup_s": 0.008463363046757877,
+   "save_s": 0.09535115701146424,
+   "total_s": 0.11988463799934834
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_318/phrog_31809.pdb.gz",
+   "atoms": 4260,
+   "lighting": "default",
+   "open_s": 0.05080263095442206,
+   "setup_s": 0.03713379299733788,
+   "save_s": 0.3729202739195898,
+   "total_s": 0.4610365459229797
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_351/phrog_35157.pdb.gz",
+   "atoms": 2049,
+   "lighting": "default",
+   "open_s": 0.02900759200565517,
+   "setup_s": 0.019655368058010936,
+   "save_s": 0.19437456293962896,
+   "total_s": 0.24320516700390726
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_195/phrog_19526.pdb.gz",
+   "atoms": 943,
+   "lighting": "default",
+   "open_s": 0.018276237999089062,
+   "setup_s": 0.011279094032943249,
+   "save_s": 0.09912230703048408,
+   "total_s": 0.1288559540407732
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_103/phrog_10319.pdb.gz",
+   "atoms": 823,
+   "lighting": "default",
+   "open_s": 0.018026784993708134,
+   "setup_s": 0.01131537405308336,
+   "save_s": 0.09125899604987353,
+   "total_s": 0.12076393002644181
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_382/phrog_38206.pdb.gz",
+   "atoms": 525,
+   "lighting": "default",
+   "open_s": 0.014380055945366621,
+   "setup_s": 0.008675655000843108,
+   "save_s": 0.07761206803843379,
+   "total_s": 0.10083121503703296
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_222/phrog_22231.pdb.gz",
+   "atoms": 2101,
+   "lighting": "default",
+   "open_s": 0.02869957499206066,
+   "setup_s": 0.01912850805092603,
+   "save_s": 0.21094763395376503,
+   "total_s": 0.25893947400618345
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_115/phrog_11577.pdb.gz",
+   "atoms": 958,
+   "lighting": "default",
+   "open_s": 0.01822098100092262,
+   "setup_s": 0.012507040984928608,
+   "save_s": 0.10800037300214171,
+   "total_s": 0.1388938749441877
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_344/phrog_34487.pdb.gz",
+   "atoms": 579,
+   "lighting": "default",
+   "open_s": 0.014859313960187137,
+   "setup_s": 0.008932391996495426,
+   "save_s": 0.08882098505273461,
+   "total_s": 0.11277849203906953
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_074/phrog_07476.pdb.gz",
+   "atoms": 719,
+   "lighting": "default",
+   "open_s": 0.016373766004107893,
+   "setup_s": 0.009701939998194575,
+   "save_s": 0.07921311794780195,
+   "total_s": 0.10545106802601367
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_066/phrog_06639.pdb.gz",
+   "atoms": 724,
+   "lighting": "default",
+   "open_s": 0.016218865988776088,
+   "setup_s": 0.010361767024733126,
+   "save_s": 0.08364498696755618,
+   "total_s": 0.11039264395367354
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_244/phrog_24463.pdb.gz",
+   "atoms": 455,
+   "lighting": "default",
+   "open_s": 0.013879726990126073,
+   "setup_s": 0.008038030005991459,
+   "save_s": 0.07697822200134397,
+   "total_s": 0.09905958501622081
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_026/phrog_02676.pdb.gz",
+   "atoms": 681,
+   "lighting": "default",
+   "open_s": 0.015711774001829326,
+   "setup_s": 0.010069712996482849,
+   "save_s": 0.08406793500762433,
+   "total_s": 0.1100151629652828
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_207/phrog_20732.pdb.gz",
+   "atoms": 1253,
+   "lighting": "default",
+   "open_s": 0.020546152023598552,
+   "setup_s": 0.014167825924232602,
+   "save_s": 0.15563683595973998,
+   "total_s": 0.19051572296302766
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_200/phrog_20020.pdb.gz",
+   "atoms": 1083,
+   "lighting": "default",
+   "open_s": 0.01962931698653847,
+   "setup_s": 0.012227359926328063,
+   "save_s": 0.13338292809203267,
+   "total_s": 0.16540439298842102
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_057/phrog_05786.pdb.gz",
+   "atoms": 1725,
+   "lighting": "default",
+   "open_s": 0.027815915062092245,
+   "setup_s": 0.017310438910499215,
+   "save_s": 0.15639962209388614,
+   "total_s": 0.2016950030811131
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_029/phrog_02956.pdb.gz",
+   "atoms": 857,
+   "lighting": "default",
+   "open_s": 0.018478740006685257,
+   "setup_s": 0.01089497993234545,
+   "save_s": 0.09089825698174536,
+   "total_s": 0.12043614499270916
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_126/phrog_12686.pdb.gz",
+   "atoms": 1271,
+   "lighting": "default",
+   "open_s": 0.021132536930963397,
+   "setup_s": 0.014402961009182036,
+   "save_s": 0.1614803980337456,
+   "total_s": 0.19718400097917765
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_054/phrog_05425.pdb.gz",
+   "atoms": 484,
+   "lighting": "default",
+   "open_s": 0.015845832997001708,
+   "setup_s": 0.008791027939878404,
+   "save_s": 0.09040086402092129,
+   "total_s": 0.11520689202006906
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_369/phrog_36951.pdb.gz",
+   "atoms": 559,
+   "lighting": "default",
+   "open_s": 0.01562008704058826,
+   "setup_s": 0.008689090027473867,
+   "save_s": 0.1082642130786553,
+   "total_s": 0.1327379090944305
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_057/phrog_05765.pdb.gz",
+   "atoms": 382,
+   "lighting": "default",
+   "open_s": 0.01373018801677972,
+   "setup_s": 0.0077156160259619355,
+   "save_s": 0.08119185792747885,
+   "total_s": 0.10280262096785009
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_166/phrog_16608.pdb.gz",
+   "atoms": 415,
+   "lighting": "default",
+   "open_s": 0.014928207034245133,
+   "setup_s": 0.007656080997548997,
+   "save_s": 0.08063901797868311,
+   "total_s": 0.10338872601278126
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_195/phrog_19576.pdb.gz",
+   "atoms": 1288,
+   "lighting": "default",
+   "open_s": 0.022732325014658272,
+   "setup_s": 0.015840322943404317,
+   "save_s": 0.1705160380806774,
+   "total_s": 0.20925657101906836
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_058/phrog_05837.pdb.gz",
+   "atoms": 759,
+   "lighting": "default",
+   "open_s": 0.01662407093681395,
+   "setup_s": 0.010120821068994701,
+   "save_s": 0.11845736508257687,
+   "total_s": 0.14536945102736354
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_379/phrog_37934.pdb.gz",
+   "atoms": 508,
+   "lighting": "default",
+   "open_s": 0.016532532987184823,
+   "setup_s": 0.008690623100847006,
+   "save_s": 0.09034006600268185,
+   "total_s": 0.11572952405549586
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_069/phrog_06949.pdb.gz",
+   "atoms": 447,
+   "lighting": "default",
+   "open_s": 0.014406398055143654,
+   "setup_s": 0.00854812702164054,
+   "save_s": 0.09028625197242945,
+   "total_s": 0.11340814107097685
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_222/phrog_22245.pdb.gz",
+   "atoms": 2613,
+   "lighting": "default",
+   "open_s": 0.03499189601279795,
+   "setup_s": 0.02531659707892686,
+   "save_s": 0.2672834969125688,
+   "total_s": 0.3277605560142547
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_376/phrog_37645.pdb.gz",
+   "atoms": 879,
+   "lighting": "default",
+   "open_s": 0.017501979949884117,
+   "setup_s": 0.011960973031818867,
+   "save_s": 0.0833257989725098,
+   "total_s": 0.11295321094803512
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_083/phrog_08382.pdb.gz",
+   "atoms": 1020,
+   "lighting": "default",
+   "open_s": 0.019007642986252904,
+   "setup_s": 0.011894525960087776,
+   "save_s": 0.12317530799191445,
+   "total_s": 0.1542465939419344
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_265/phrog_26542.pdb.gz",
+   "atoms": 818,
+   "lighting": "default",
+   "open_s": 0.01790720399003476,
+   "setup_s": 0.010332020930945873,
+   "save_s": 0.13099272991530597,
+   "total_s": 0.1593948599183932
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_008/phrog_00855.pdb.gz",
+   "atoms": 462,
+   "lighting": "default",
+   "open_s": 0.014412940014153719,
+   "setup_s": 0.00874381698668003,
+   "save_s": 0.08112020010594279,
+   "total_s": 0.10443906008731574
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_061/phrog_06146.pdb.gz",
+   "atoms": 1643,
+   "lighting": "default",
+   "open_s": 0.024630177998915315,
+   "setup_s": 0.02664842503145337,
+   "save_s": 0.15812904003541917,
+   "total_s": 0.20958652906119823
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_296/phrog_29674.pdb.gz",
+   "atoms": 589,
+   "lighting": "default",
+   "open_s": 0.016877210000529885,
+   "setup_s": 0.009108752943575382,
+   "save_s": 0.09740925999358296,
+   "total_s": 0.12356306798756123
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_185/phrog_18539.pdb.gz",
+   "atoms": 391,
+   "lighting": "default",
+   "open_s": 0.013498038984835148,
+   "setup_s": 0.009366511018015444,
+   "save_s": 0.07638642599340528,
+   "total_s": 0.09941888100001961
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_351/phrog_35179.pdb.gz",
+   "atoms": 958,
+   "lighting": "default",
+   "open_s": 0.01871911494527012,
+   "setup_s": 0.01195624505635351,
+   "save_s": 0.1295711079146713,
+   "total_s": 0.16041171795222908
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_332/phrog_33289.pdb.gz",
+   "atoms": 661,
+   "lighting": "default",
+   "open_s": 0.016234937007538974,
+   "setup_s": 0.009481003042310476,
+   "save_s": 0.07169915200211108,
+   "total_s": 0.09757910901680589
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_148/phrog_14845.pdb.gz",
+   "atoms": 1169,
+   "lighting": "default",
+   "open_s": 0.020069891004823148,
+   "setup_s": 0.013308512046933174,
+   "save_s": 0.15079644601792097,
+   "total_s": 0.18433617101982236
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_224/phrog_22400.pdb.gz",
+   "atoms": 1170,
+   "lighting": "default",
+   "open_s": 0.021276377025060356,
+   "setup_s": 0.013960162992589176,
+   "save_s": 0.17738217895384878,
+   "total_s": 0.2127895699813962
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_339/phrog_33940.pdb.gz",
+   "atoms": 2842,
+   "lighting": "default",
+   "open_s": 0.03784694289788604,
+   "setup_s": 0.02683600806631148,
+   "save_s": 0.295345026999712,
+   "total_s": 0.3601996699580923
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_262/phrog_26208.pdb.gz",
+   "atoms": 768,
+   "lighting": "default",
+   "open_s": 0.016471103997901082,
+   "setup_s": 0.010018193046562374,
+   "save_s": 0.11252601398155093,
+   "total_s": 0.139179268036969
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_200/phrog_20088.pdb.gz",
+   "atoms": 1071,
+   "lighting": "default",
+   "open_s": 0.019707979052327573,
+   "setup_s": 0.012668714043684304,
+   "save_s": 0.10076307295821607,
+   "total_s": 0.13330539700109512
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_084/phrog_08494.pdb.gz",
+   "atoms": 536,
+   "lighting": "default",
+   "open_s": 0.014885654905810952,
+   "setup_s": 0.00974304007831961,
+   "save_s": 0.07807140704244375,
+   "total_s": 0.1028657229617238
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_037/phrog_03729.pdb.gz",
+   "atoms": 2789,
+   "lighting": "default",
+   "open_s": 0.033649347024038434,
+   "setup_s": 0.02569390705320984,
+   "save_s": 0.20840870903339237,
+   "total_s": 0.26792010909412056
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_253/phrog_25347.pdb.gz",
+   "atoms": 1068,
+   "lighting": "default",
+   "open_s": 0.019400194054469466,
+   "setup_s": 0.013286118977703154,
+   "save_s": 0.10498235106933862,
+   "total_s": 0.1378341841045767
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_295/phrog_29514.pdb.gz",
+   "atoms": 412,
+   "lighting": "default",
+   "open_s": 0.013580859056673944,
+   "setup_s": 0.007713912986218929,
+   "save_s": 0.06198878609575331,
+   "total_s": 0.08345325605478138
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_336/phrog_33649.pdb.gz",
+   "atoms": 1468,
+   "lighting": "default",
+   "open_s": 0.02302371896803379,
+   "setup_s": 0.015374170965515077,
+   "save_s": 0.11731897189747542,
+   "total_s": 0.15588311292231083
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_238/phrog_23857.pdb.gz",
+   "atoms": 802,
+   "lighting": "default",
+   "open_s": 0.016372853075154126,
+   "setup_s": 0.011268412927165627,
+   "save_s": 0.0832885259296745,
+   "total_s": 0.11109576397575438
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_166/phrog_16663.pdb.gz",
+   "atoms": 1507,
+   "lighting": "default",
+   "open_s": 0.022854040027596056,
+   "setup_s": 0.01653874502517283,
+   "save_s": 0.1394961909390986,
+   "total_s": 0.17907385400030762
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_232/phrog_23283.pdb.gz",
+   "atoms": 441,
+   "lighting": "default",
+   "open_s": 0.014070818084292114,
+   "setup_s": 0.007879531942307949,
+   "save_s": 0.08306748908944428,
+   "total_s": 0.10518472210969776
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_096/phrog_09626.pdb.gz",
+   "atoms": 909,
+   "lighting": "default",
+   "open_s": 0.01836192503105849,
+   "setup_s": 0.01081702800001949,
+   "save_s": 0.09486243093851954,
+   "total_s": 0.12420609302353114
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_352/phrog_35280.pdb.gz",
+   "atoms": 298,
+   "lighting": "default",
+   "open_s": 0.012608546996489167,
+   "setup_s": 0.00808550207875669,
+   "save_s": 0.07430525694508106,
+   "total_s": 0.0951660790015012
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_095/phrog_09559.pdb.gz",
+   "atoms": 1142,
+   "lighting": "default",
+   "open_s": 0.021372171002440155,
+   "setup_s": 0.013084918959066272,
+   "save_s": 0.16620851901825517,
+   "total_s": 0.20083109999541193
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_316/phrog_31616.pdb.gz",
+   "atoms": 1169,
+   "lighting": "default",
+   "open_s": 0.02304306603036821,
+   "setup_s": 0.013456929009407759,
+   "save_s": 0.16257218003738672,
+   "total_s": 0.1992418640293181
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_362/phrog_36212.pdb.gz",
+   "atoms": 428,
+   "lighting": "default",
+   "open_s": 0.014354776940308511,
+   "setup_s": 0.009267910034395754,
+   "save_s": 0.09235450602136552,
+   "total_s": 0.11614496796391904
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_139/phrog_13970.pdb.gz",
+   "atoms": 923,
+   "lighting": "default",
+   "open_s": 0.01823455805424601,
+   "setup_s": 0.011546861962415278,
+   "save_s": 0.09963528905063868,
+   "total_s": 0.12958293105475605
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_159/phrog_15947.pdb.gz",
+   "atoms": 912,
+   "lighting": "default",
+   "open_s": 0.01820574200246483,
+   "setup_s": 0.011587020009756088,
+   "save_s": 0.08768268302083015,
+   "total_s": 0.11766311805695295
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_309/phrog_30962.pdb.gz",
+   "atoms": 369,
+   "lighting": "default",
+   "open_s": 0.013133333064615726,
+   "setup_s": 0.008170926943421364,
+   "save_s": 0.06415232294239104,
+   "total_s": 0.08562106196768582
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_148/phrog_14843.pdb.gz",
+   "atoms": 999,
+   "lighting": "default",
+   "open_s": 0.018432602053508162,
+   "setup_s": 0.012080754968337715,
+   "save_s": 0.12222079001367092,
+   "total_s": 0.15290156099945307
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_345/phrog_34576.pdb.gz",
+   "atoms": 1491,
+   "lighting": "default",
+   "open_s": 0.024424129049293697,
+   "setup_s": 0.015523339970968664,
+   "save_s": 0.1895499830134213,
+   "total_s": 0.22966445505153388
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_286/phrog_28668.pdb.gz",
+   "atoms": 1093,
+   "lighting": "default",
+   "open_s": 0.022028070990927517,
+   "setup_s": 0.015334244002588093,
+   "save_s": 0.10957781609613448,
+   "total_s": 0.14711147302296013
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_153/phrog_15376.pdb.gz",
+   "atoms": 479,
+   "lighting": "default",
+   "open_s": 0.014072290039621294,
+   "setup_s": 0.008830463979393244,
+   "save_s": 0.11479965504258871,
+   "total_s": 0.13786316011101007
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_344/phrog_34474.pdb.gz",
+   "atoms": 694,
+   "lighting": "default",
+   "open_s": 0.01673960394691676,
+   "setup_s": 0.00972873205319047,
+   "save_s": 0.12036256399005651,
+   "total_s": 0.14699630998075008
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_220/phrog_22051.pdb.gz",
+   "atoms": 3525,
+   "lighting": "default",
+   "open_s": 0.045795919955708086,
+   "setup_s": 0.03200530505273491,
+   "save_s": 0.32041036698501557,
+   "total_s": 0.398388443980366
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_347/phrog_34783.pdb.gz",
+   "atoms": 758,
+   "lighting": "default",
+   "open_s": 0.016891548060812056,
+   "setup_s": 0.010486138053238392,
+   "save_s": 0.09730167302768677,
+   "total_s": 0.12484351708553731
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_031/phrog_03111.pdb.gz",
+   "atoms": 428,
+   "lighting": "default",
+   "open_s": 0.016483898973092437,
+   "setup_s": 0.008000627043657005,
+   "save_s": 0.08604051300790161,
+   "total_s": 0.11069465801119804
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_243/phrog_24329.pdb.gz",
+   "atoms": 740,
+   "lighting": "default",
+   "open_s": 0.017297544050961733,
+   "setup_s": 0.010822910931892693,
+   "save_s": 0.12703504890669137,
+   "total_s": 0.1553228379925713
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_017/phrog_01725.pdb.gz",
+   "atoms": 1021,
+   "lighting": "default",
+   "open_s": 0.01927495200652629,
+   "setup_s": 0.012544343015179038,
+   "save_s": 0.1343882530927658,
+   "total_s": 0.1663722770754248
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_205/phrog_20578.pdb.gz",
+   "atoms": 529,
+   "lighting": "default",
+   "open_s": 0.016158610000275075,
+   "setup_s": 0.008583315066061914,
+   "save_s": 0.1022117780521512,
+   "total_s": 0.12712333106901497
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_235/phrog_23575.pdb.gz",
+   "atoms": 709,
+   "lighting": "default",
+   "open_s": 0.017804996925406158,
+   "setup_s": 0.010696105076931417,
+   "save_s": 0.1480926009826362,
+   "total_s": 0.1767641130136326
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_387/phrog_38798.pdb.gz",
+   "atoms": 474,
+   "lighting": "default",
+   "open_s": 0.01596695906482637,
+   "setup_s": 0.008299825945869088,
+   "save_s": 0.08486837497912347,
+   "total_s": 0.1093024939764291
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_259/phrog_25970.pdb.gz",
+   "atoms": 2374,
+   "lighting": "default",
+   "open_s": 0.03229209000710398,
+   "setup_s": 0.023331805015914142,
+   "save_s": 0.25511054205708206,
+   "total_s": 0.310906621045433
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_077/phrog_07782.pdb.gz",
+   "atoms": 1963,
+   "lighting": "default",
+   "open_s": 0.028205750044435263,
+   "setup_s": 0.02019940095487982,
+   "save_s": 0.1667576030595228,
+   "total_s": 0.21533301402814686
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_009/phrog_00922.pdb.gz",
+   "atoms": 1203,
+   "lighting": "default",
+   "open_s": 0.021613788907416165,
+   "setup_s": 0.01431217510253191,
+   "save_s": 0.16035879694391042,
+   "total_s": 0.19646722392644733
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_379/phrog_37904.pdb.gz",
+   "atoms": 1755,
+   "lighting": "default",
+   "open_s": 0.02723435894586146,
+   "setup_s": 0.01847895106766373,
+   "save_s": 0.21929403999820352,
+   "total_s": 0.2651813159463927
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_298/phrog_29815.pdb.gz",
+   "atoms": 491,
+   "lighting": "default",
+   "open_s": 0.014053574064746499,
+   "setup_s": 0.008114587981253862,
+   "save_s": 0.09635533101391047,
+   "total_s": 0.11868485505692661
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_049/phrog_04932.pdb.gz",
+   "atoms": 1024,
+   "lighting": "default",
+   "open_s": 0.020657899091020226,
+   "setup_s": 0.012556846952065825,
+   "save_s": 0.11320501693990082,
+   "total_s": 0.14659153600223362
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_162/phrog_16206.pdb.gz",
+   "atoms": 1106,
+   "lighting": "default",
+   "open_s": 0.020080009941011667,
+   "setup_s": 0.015467992052435875,
+   "save_s": 0.11960742110386491,
+   "total_s": 0.15533011103980243
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_370/phrog_37003.pdb.gz",
+   "atoms": 879,
+   "lighting": "default",
+   "open_s": 0.017649776069447398,
+   "setup_s": 0.010806428967043757,
+   "save_s": 0.12481798697263002,
+   "total_s": 0.15343693702016026
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_274/phrog_27440.pdb.gz",
+   "atoms": 2559,
+   "lighting": "default",
+   "open_s": 0.034990733955055475,
+   "setup_s": 0.024352130014449358,
+   "save_s": 0.20850381394848228,
+   "total_s": 0.26801478292327374
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_029/phrog_02900.pdb.gz",
+   "atoms": 636,
+   "lighting": "default",
+   "open_s": 0.015426532016135752,
+   "setup_s": 0.009041032055392861,
+   "save_s": 0.12311912898439914,
+   "total_s": 0.14775070000905544
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_275/phrog_27532.pdb.gz",
+   "atoms": 1718,
+   "lighting": "default",
+   "open_s": 0.029893937055021524,
+   "setup_s": 0.01672418392263353,
+   "save_s": 0.15726451599039137,
+   "total_s": 0.20405355805996805
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_314/phrog_31425.pdb.gz",
+   "atoms": 1366,
+   "lighting": "default",
+   "open_s": 0.023583991918712854,
+   "setup_s": 0.015058689983561635,
+   "save_s": 0.1272406579228118,
+   "total_s": 0.16605244693346322
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_101/phrog_10171.pdb.gz",
+   "atoms": 1050,
+   "lighting": "default",
+   "open_s": 0.01999770209658891,
+   "setup_s": 0.013195141917094588,
+   "save_s": 0.09731542901135981,
+   "total_s": 0.1306759980507195
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_193/phrog_19324.pdb.gz",
+   "atoms": 1392,
+   "lighting": "default",
+   "open_s": 0.022464345092885196,
+   "setup_s": 0.01580682792700827,
+   "save_s": 0.14959060109686106,
+   "total_s": 0.18802833708468825
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_212/phrog_21206.pdb.gz",
+   "atoms": 742,
+   "lighting": "default",
+   "open_s": 0.016935592982918024,
+   "setup_s": 0.010252396110445261,
+   "save_s": 0.1282279589213431,
+   "total_s": 0.1555799749912694
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_349/phrog_34907.pdb.gz",
+   "atoms": 659,
+   "lighting": "default",
+   "open_s": 0.017457664012908936,
+   "setup_s": 0.010032529942691326,
+   "save_s": 0.11763131595216691,
+   "total_s": 0.14528932492248714
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_218/phrog_21819.pdb.gz",
+   "atoms": 1924,
+   "lighting": "default",
+   "open_s": 0.028405857039615512,
+   "setup_s": 0.02023383800406009,
+   "save_s": 0.19110794900916517,
+   "total_s": 0.23991763300728053
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_235/phrog_23549.pdb.gz",
+   "atoms": 863,
+   "lighting": "default",
+   "open_s": 0.01790780492592603,
+   "setup_s": 0.011525770998559892,
+   "save_s": 0.12656435801181942,
+   "total_s": 0.15616253297775984
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_065/phrog_06592.pdb.gz",
+   "atoms": 601,
+   "lighting": "default",
+   "open_s": 0.016144491033628583,
+   "setup_s": 0.009558203048072755,
+   "save_s": 0.10951094701886177,
+   "total_s": 0.13540394906885922
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_190/phrog_19025.pdb.gz",
+   "atoms": 466,
+   "lighting": "default",
+   "open_s": 0.01436024799477309,
+   "setup_s": 0.00923300301656127,
+   "save_s": 0.0721780089661479,
+   "total_s": 0.09593728103209287
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_043/phrog_04327.pdb.gz",
+   "atoms": 1060,
+   "lighting": "default",
+   "open_s": 0.01960625301580876,
+   "setup_s": 0.012868880992755294,
+   "save_s": 0.16084592905826867,
+   "total_s": 0.19348421902395785
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_195/phrog_19544.pdb.gz",
+   "atoms": 937,
+   "lighting": "default",
+   "open_s": 0.018751299008727074,
+   "setup_s": 0.01140272303018719,
+   "save_s": 0.10653352295048535,
+   "total_s": 0.13685452798381448
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_316/phrog_31665.pdb.gz",
+   "atoms": 1600,
+   "lighting": "default",
+   "open_s": 0.025099618011154234,
+   "setup_s": 0.016165020992048085,
+   "save_s": 0.19702577393036336,
+   "total_s": 0.2384560740320012
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_059/phrog_05947.pdb.gz",
+   "atoms": 433,
+   "lighting": "default",
+   "open_s": 0.014506089966744184,
+   "setup_s": 0.008789384039118886,
+   "save_s": 0.08150163805112243,
+   "total_s": 0.10496546805370599
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_318/phrog_31812.pdb.gz",
+   "atoms": 725,
+   "lighting": "default",
+   "open_s": 0.016949360026046634,
+   "setup_s": 0.009962645010091364,
+   "save_s": 0.11934920097701252,
+   "total_s": 0.14642941195052117
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_106/phrog_10669.pdb.gz",
+   "atoms": 1525,
+   "lighting": "default",
+   "open_s": 0.024772302946075797,
+   "setup_s": 0.016500130062922835,
+   "save_s": 0.18985469301696867,
+   "total_s": 0.23129754594992846
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_149/phrog_14929.pdb.gz",
+   "atoms": 235,
+   "lighting": "default",
+   "open_s": 0.013379629934206605,
+   "setup_s": 0.006376794073730707,
+   "save_s": 0.05612034606747329,
+   "total_s": 0.07603815197944641
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_151/phrog_15174.pdb.gz",
+   "atoms": 711,
+   "lighting": "default",
+   "open_s": 0.0159037159755826,
+   "setup_s": 0.009701460017822683,
+   "save_s": 0.12697045400273055,
+   "total_s": 0.15274148096796125
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_307/phrog_30741.pdb.gz",
+   "atoms": 651,
+   "lighting": "default",
+   "open_s": 0.016169170034117997,
+   "setup_s": 0.008969272021204233,
+   "save_s": 0.0914687910117209,
+   "total_s": 0.11676922696642578
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_077/phrog_07723.pdb.gz",
+   "atoms": 556,
+   "lighting": "default",
+   "open_s": 0.01694110396783799,
+   "setup_s": 0.009930251981131732,
+   "save_s": 0.08124544098973274,
+   "total_s": 0.10828339995350689
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_070/phrog_07024.pdb.gz",
+   "atoms": 629,
+   "lighting": "default",
+   "open_s": 0.015123656019568443,
+   "setup_s": 0.008849630947224796,
+   "save_s": 0.09500597894657403,
+   "total_s": 0.11916077695786953
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_208/phrog_20877.pdb.gz",
+   "atoms": 9994,
+   "lighting": "default",
+   "open_s": 0.1095322979381308,
+   "setup_s": 0.08590006199665368,
+   "save_s": 0.8709979930426925,
+   "total_s": 1.0666239169659093
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_267/phrog_26782.pdb.gz",
+   "atoms": 1144,
+   "lighting": "default",
+   "open_s": 0.020473922020755708,
+   "setup_s": 0.014305962948128581,
+   "save_s": 0.10987657494843006,
+   "total_s": 0.1448207179782912
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_240/phrog_24001.pdb.gz",
+   "atoms": 1789,
+   "lighting": "default",
+   "open_s": 0.026268157991580665,
+   "setup_s": 0.018482838990166783,
+   "save_s": 0.1452826529275626,
+   "total_s": 0.19019851891789585
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_005/phrog_00559.pdb.gz",
+   "atoms": 4438,
+   "lighting": "default",
+   "open_s": 0.04883057391270995,
+   "setup_s": 0.037556861992925406,
+   "save_s": 0.3301703999750316,
+   "total_s": 0.4167321629356593
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_151/phrog_15128.pdb.gz",
+   "atoms": 1181,
+   "lighting": "default",
+   "open_s": 0.020943952025845647,
+   "setup_s": 0.013194390921853483,
+   "save_s": 0.12018228403758258,
+   "total_s": 0.15448357304558158
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_079/phrog_07970.pdb.gz",
+   "atoms": 2355,
+   "lighting": "default",
+   "open_s": 0.03152217890601605,
+   "setup_s": 0.02253227704204619,
+   "save_s": 0.1793627729639411,
+   "total_s": 0.23358648689463735
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_226/phrog_22630.pdb.gz",
+   "atoms": 1102,
+   "lighting": "default",
+   "open_s": 0.020064759999513626,
+   "setup_s": 0.013884317013435066,
+   "save_s": 0.12770124897360802,
+   "total_s": 0.1618151649599895
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_030/phrog_03024.pdb.gz",
+   "atoms": 495,
+   "lighting": "default",
+   "open_s": 0.014534155023284256,
+   "setup_s": 0.008270228980109096,
+   "save_s": 0.10694540094118565,
+   "total_s": 0.1299141129711643
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_144/phrog_14447.pdb.gz",
+   "atoms": 390,
+   "lighting": "default",
+   "open_s": 0.014189837966114283,
+   "setup_s": 0.008549640071578324,
+   "save_s": 0.07966717705130577,
+   "total_s": 0.10257481003645808
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_022/phrog_02280.pdb.gz",
+   "atoms": 1218,
+   "lighting": "default",
+   "open_s": 0.021833354025147855,
+   "setup_s": 0.014317575958557427,
+   "save_s": 0.14731652999762446,
+   "total_s": 0.18363724800292403
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_219/phrog_21970.pdb.gz",
+   "atoms": 502,
+   "lighting": "default",
+   "open_s": 0.017576775047928095,
+   "setup_s": 0.008646136964671314,
+   "save_s": 0.089918500976637,
+   "total_s": 0.11632099002599716
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_167/phrog_16785.pdb.gz",
+   "atoms": 1406,
+   "lighting": "default",
+   "open_s": 0.023671722039580345,
+   "setup_s": 0.01601007196586579,
+   "save_s": 0.16324677597731352,
+   "total_s": 0.20309925102628767
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_274/phrog_27483.pdb.gz",
+   "atoms": 6819,
+   "lighting": "default",
+   "open_s": 0.0720245719421655,
+   "setup_s": 0.059211649000644684,
+   "save_s": 0.6296700891107321,
+   "total_s": 0.7610851370263845
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_217/phrog_21796.pdb.gz",
+   "atoms": 1567,
+   "lighting": "default",
+   "open_s": 0.024305269005708396,
+   "setup_s": 0.015817850013263524,
+   "save_s": 0.15832380601204932,
+   "total_s": 0.1986127260606736
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_271/phrog_27105.pdb.gz",
+   "atoms": 642,
+   "lighting": "default",
+   "open_s": 0.016276077018119395,
+   "setup_s": 0.009177975938655436,
+   "save_s": 0.1131142619997263,
+   "total_s": 0.1387366410344839
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_000/phrog_00042.pdb.gz",
+   "atoms": 1090,
+   "lighting": "default",
+   "open_s": 0.021012745914049447,
+   "setup_s": 0.013781397021375597,
+   "save_s": 0.12069651996716857,
+   "total_s": 0.15565923892427236
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_375/phrog_37580.pdb.gz",
+   "atoms": 1315,
+   "lighting": "default",
+   "open_s": 0.02187674806918949,
+   "setup_s": 0.014367982978001237,
+   "save_s": 0.1597665889421478,
+   "total_s": 0.1961789650376886
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_145/phrog_14567.pdb.gz",
+   "atoms": 544,
+   "lighting": "default",
+   "open_s": 0.015860141022130847,
+   "setup_s": 0.008571171900257468,
+   "save_s": 0.09481150202918798,
+   "total_s": 0.1194046379532665
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_011/phrog_01120.pdb.gz",
+   "atoms": 1323,
+   "lighting": "default",
+   "open_s": 0.02306616003625095,
+   "setup_s": 0.014836900983937085,
+   "save_s": 0.17160710995085537,
+   "total_s": 0.20967687398660928
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_163/phrog_16310.pdb.gz",
+   "atoms": 4810,
+   "lighting": "default",
+   "open_s": 0.057145961094647646,
+   "setup_s": 0.04150171799119562,
+   "save_s": 0.4581222450360656,
+   "total_s": 0.55694503209088
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_006/phrog_00610.pdb.gz",
+   "atoms": 1003,
+   "lighting": "default",
+   "open_s": 0.019654226023703814,
+   "setup_s": 0.01165983104147017,
+   "save_s": 0.13857456692494452,
+   "total_s": 0.17005134897772223
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_019/phrog_01993.pdb.gz",
+   "atoms": 472,
+   "lighting": "default",
+   "open_s": 0.014328375924378633,
+   "setup_s": 0.008955455967225134,
+   "save_s": 0.07720509998034686,
+   "total_s": 0.10065306990873069
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_189/phrog_18960.pdb.gz",
+   "atoms": 7437,
+   "lighting": "default",
+   "open_s": 0.07693777303211391,
+   "setup_s": 0.05753147695213556,
+   "save_s": 0.3816676960559562,
+   "total_s": 0.5163091600406915
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_088/phrog_08834.pdb.gz",
+   "atoms": 781,
+   "lighting": "default",
+   "open_s": 0.018152939970605075,
+   "setup_s": 0.010405943030491471,
+   "save_s": 0.09069271897897124,
+   "total_s": 0.11941770394332707
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_165/phrog_16583.pdb.gz",
+   "atoms": 939,
+   "lighting": "default",
+   "open_s": 0.017899869941174984,
+   "setup_s": 0.011869115056470037,
+   "save_s": 0.1294037050101906,
+   "total_s": 0.15933647693600506
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_122/phrog_12237.pdb.gz",
+   "atoms": 1136,
+   "lighting": "default",
+   "open_s": 0.01975964999292046,
+   "setup_s": 0.012695995974354446,
+   "save_s": 0.13963837607298046,
+   "total_s": 0.17225996404886246
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_149/phrog_14967.pdb.gz",
+   "atoms": 347,
+   "lighting": "default",
+   "open_s": 0.014461393933743238,
+   "setup_s": 0.00740078603848815,
+   "save_s": 0.0847790309926495,
+   "total_s": 0.10680518893059343
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_097/phrog_09732.pdb.gz",
+   "atoms": 1211,
+   "lighting": "default",
+   "open_s": 0.02228984795510769,
+   "setup_s": 0.015783102018758655,
+   "save_s": 0.140660826000385,
+   "total_s": 0.17889970703981817
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_067/phrog_06766.pdb.gz",
+   "atoms": 509,
+   "lighting": "default",
+   "open_s": 0.014688392984680831,
+   "setup_s": 0.008450007066130638,
+   "save_s": 0.09190082794521004,
+   "total_s": 0.11520609096623957
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_043/phrog_04354.pdb.gz",
+   "atoms": 1094,
+   "lighting": "default",
+   "open_s": 0.02116352692246437,
+   "setup_s": 0.012743428000248969,
+   "save_s": 0.16010770003776997,
+   "total_s": 0.19418418395798653
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_111/phrog_11199.pdb.gz",
+   "atoms": 4431,
+   "lighting": "default",
+   "open_s": 0.05524153506848961,
+   "setup_s": 0.04006426490377635,
+   "save_s": 0.3559972149087116,
+   "total_s": 0.4514797569718212
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_348/phrog_34880.pdb.gz",
+   "atoms": 797,
+   "lighting": "default",
+   "open_s": 0.01769335998687893,
+   "setup_s": 0.011040021083317697,
+   "save_s": 0.11585322394967079,
+   "total_s": 0.14475656300783157
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_364/phrog_36416.pdb.gz",
+   "atoms": 1123,
+   "lighting": "default",
+   "open_s": 0.021866368013434112,
+   "setup_s": 0.013166126911528409,
+   "save_s": 0.1345085259526968,
+   "total_s": 0.1697073329705745
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_201/phrog_20126.pdb.gz",
+   "atoms": 969,
+   "lighting": "default",
+   "open_s": 0.019839594955556095,
+   "setup_s": 0.011813236982561648,
+   "save_s": 0.12764154304750264,
+   "total_s": 0.15945950499735773
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_035/phrog_03583.pdb.gz",
+   "atoms": 1041,
+   "lighting": "default",
+   "open_s": 0.02069718495476991,
+   "setup_s": 0.013755687046796083,
+   "save_s": 0.11863879591692239,
+   "total_s": 0.15325705893337727
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_157/phrog_15791.pdb.gz",
+   "atoms": 945,
+   "lighting": "default",
+   "open_s": 0.01910963107366115,
+   "setup_s": 0.011565708904527128,
+   "save_s": 0.13060187397059053,
+   "total_s": 0.1614409110043198
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_109/phrog_10990.pdb.gz",
+   "atoms": 1475,
+   "lighting": "default",
+   "open_s": 0.02500701800454408,
+   "setup_s": 0.016851259977556765,
+   "save_s": 0.14296045701485127,
+   "total_s": 0.1849909679731354
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_313/phrog_31359.pdb.gz",
+   "atoms": 2049,
+   "lighting": "default",
+   "open_s": 0.029423466068692505,
+   "setup_s": 0.01987305993679911,
+   "save_s": 0.1848884499631822,
+   "total_s": 0.23435368202626705
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_064/phrog_06445.pdb.gz",
+   "atoms": 1443,
+   "lighting": "default",
+   "open_s": 0.023759222007356584,
+   "setup_s": 0.015084450016729534,
+   "save_s": 0.15785755508113652,
+   "total_s": 0.19686943211127073
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_380/phrog_38003.pdb.gz",
+   "atoms": 848,
+   "lighting": "default",
+   "open_s": 0.017471781000494957,
+   "setup_s": 0.011245108093135059,
+   "save_s": 0.09396943205501884,
+   "total_s": 0.12287030706647784
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_099/phrog_09962.pdb.gz",
+   "atoms": 443,
+   "lighting": "default",
+   "open_s": 0.013753794017247856,
+   "setup_s": 0.00767416600137949,
+   "save_s": 0.0808005299186334,
+   "total_s": 0.10239431099034846
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_203/phrog_20357.pdb.gz",
+   "atoms": 279,
+   "lighting": "default",
+   "open_s": 0.014060818939469755,
+   "setup_s": 0.006988457986153662,
+   "save_s": 0.09583420201670378,
+   "total_s": 0.11705010093282908
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_324/phrog_32441.pdb.gz",
+   "atoms": 2315,
+   "lighting": "default",
+   "open_s": 0.030498236999846995,
+   "setup_s": 0.02186259103473276,
+   "save_s": 0.2031418529804796,
+   "total_s": 0.25567501492332667
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_006/phrog_00653.pdb.gz",
+   "atoms": 534,
+   "lighting": "default",
+   "open_s": 0.016493317089043558,
+   "setup_s": 0.00869848788715899,
+   "save_s": 0.08957904402632266,
+   "total_s": 0.11496104707475752
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_306/phrog_30692.pdb.gz",
+   "atoms": 709,
+   "lighting": "default",
+   "open_s": 0.016985639929771423,
+   "setup_s": 0.009605193044990301,
+   "save_s": 0.10467458504717797,
+   "total_s": 0.1314264399698004
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_321/phrog_32110.pdb.gz",
+   "atoms": 1166,
+   "lighting": "default",
+   "open_s": 0.021135363029316068,
+   "setup_s": 0.014245114987716079,
+   "save_s": 0.15966371109243482,
+   "total_s": 0.19521637202706188
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_098/phrog_09821.pdb.gz",
+   "atoms": 2026,
+   "lighting": "default",
+   "open_s": 0.028579774079844356,
+   "setup_s": 0.020493038929998875,
+   "save_s": 0.2044858660083264,
+   "total_s": 0.2537321950076148
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_149/phrog_14952.pdb.gz",
+   "atoms": 1511,
+   "lighting": "default",
+   "open_s": 0.024180528009310365,
+   "setup_s": 0.018848226056434214,
+   "save_s": 0.18247170106042176,
+   "total_s": 0.22567299904767424
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_019/phrog_01981.pdb.gz",
+   "atoms": 1746,
+   "lighting": "default",
+   "open_s": 0.025752470013685524,
+   "setup_s": 0.018764122971333563,
+   "save_s": 0.1703277330379933,
+   "total_s": 0.21500890504103154
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_133/phrog_13354.pdb.gz",
+   "atoms": 986,
+   "lighting": "default",
+   "open_s": 0.01903933600988239,
+   "setup_s": 0.011812024982646108,
+   "save_s": 0.1394429279025644,
+   "total_s": 0.1704613019246608
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_286/phrog_28694.pdb.gz",
+   "atoms": 542,
+   "lighting": "default",
+   "open_s": 0.016008508042432368,
+   "setup_s": 0.00862376403529197,
+   "save_s": 0.09154257399495691,
+   "total_s": 0.11634059704374522
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_119/phrog_11953.pdb.gz",
+   "atoms": 1194,
+   "lighting": "default",
+   "open_s": 0.020380691974423826,
+   "setup_s": 0.014326203032396734,
+   "save_s": 0.13458310009445995,
+   "total_s": 0.16947953100316226
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_122/phrog_12236.pdb.gz",
+   "atoms": 889,
+   "lighting": "default",
+   "open_s": 0.017642150982283056,
+   "setup_s": 0.01095894305035472,
+   "save_s": 0.09221280191559345,
+   "total_s": 0.12097996799275279
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_228/phrog_22880.pdb.gz",
+   "atoms": 1043,
+   "lighting": "default",
+   "open_s": 0.020019373041577637,
+   "setup_s": 0.01252428290899843,
+   "save_s": 0.09505699807778001,
+   "total_s": 0.12776734703220427
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_272/phrog_27255.pdb.gz",
+   "atoms": 706,
+   "lighting": "default",
+   "open_s": 0.016016924986615777,
+   "setup_s": 0.010480356984771788,
+   "save_s": 0.11088241206016392,
+   "total_s": 0.13754516397602856
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_331/phrog_33126.pdb.gz",
+   "atoms": 386,
+   "lighting": "default",
+   "open_s": 0.013421942014247179,
+   "setup_s": 0.00769687897991389,
+   "save_s": 0.06774276297073811,
+   "total_s": 0.08902237599249929
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_345/phrog_34519.pdb.gz",
+   "atoms": 727,
+   "lighting": "default",
+   "open_s": 0.016365319024771452,
+   "setup_s": 0.009766986942850053,
+   "save_s": 0.09692527400329709,
+   "total_s": 0.12322028505150229
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_310/phrog_31035.pdb.gz",
+   "atoms": 2096,
+   "lighting": "default",
+   "open_s": 0.028063715086318552,
+   "setup_s": 0.02004366891924292,
+   "save_s": 0.15878723398782313,
+   "total_s": 0.20706682209856808
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_200/phrog_20092.pdb.gz",
+   "atoms": 1195,
+   "lighting": "default",
+   "open_s": 0.020431350101716816,
+   "setup_s": 0.014098310959525406,
+   "save_s": 0.1764480109559372,
+   "total_s": 0.2111465890193358
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_104/phrog_10479.pdb.gz",
+   "atoms": 8206,
+   "lighting": "default",
+   "open_s": 0.08821145596448332,
+   "setup_s": 0.06998113601002842,
+   "save_s": 0.6438148500164971,
+   "total_s": 0.8021915790159255
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_107/phrog_10700.pdb.gz",
+   "atoms": 1024,
+   "lighting": "default",
+   "open_s": 0.020156147074885666,
+   "setup_s": 0.012314858962781727,
+   "save_s": 0.12628304294776171,
+   "total_s": 0.15892109205015004
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_341/phrog_34181.pdb.gz",
+   "atoms": 367,
+   "lighting": "default",
+   "open_s": 0.016136687016114593,
+   "setup_s": 0.007376618916168809,
+   "save_s": 0.07404707698151469,
+   "total_s": 0.09772540291305631
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_373/phrog_37324.pdb.gz",
+   "atoms": 1438,
+   "lighting": "default",
+   "open_s": 0.023014431004412472,
+   "setup_s": 0.01690097595565021,
+   "save_s": 0.11916571599431336,
+   "total_s": 0.15925310598686337
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_352/phrog_35265.pdb.gz",
+   "atoms": 501,
+   "lighting": "default",
+   "open_s": 0.014045118005014956,
+   "setup_s": 0.008544479962438345,
+   "save_s": 0.06238531298004091,
+   "total_s": 0.08513959997799248
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_149/phrog_14998.pdb.gz",
+   "atoms": 2896,
+   "lighting": "default",
+   "open_s": 0.0368124000960961,
+   "setup_s": 0.02579791797325015,
+   "save_s": 0.22808993700891733,
+   "total_s": 0.29086795006878674
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_008/phrog_00854.pdb.gz",
+   "atoms": 1641,
+   "lighting": "default",
+   "open_s": 0.0249384050257504,
+   "setup_s": 0.017517067957669497,
+   "save_s": 0.22116936091333628,
+   "total_s": 0.26379371096845716
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_171/phrog_17187.pdb.gz",
+   "atoms": 1112,
+   "lighting": "default",
+   "open_s": 0.020367696997709572,
+   "setup_s": 0.012913257000036538,
+   "save_s": 0.11622113606426865,
+   "total_s": 0.14967134804464877
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_008/phrog_00834.pdb.gz",
+   "atoms": 843,
+   "lighting": "default",
+   "open_s": 0.018562022014521062,
+   "setup_s": 0.0106731909327209,
+   "save_s": 0.13476481207180768,
+   "total_s": 0.16418508300557733
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_319/phrog_31949.pdb.gz",
+   "atoms": 617,
+   "lighting": "default",
+   "open_s": 0.014753188006579876,
+   "setup_s": 0.009344678954221308,
+   "save_s": 0.07178272400051355,
+   "total_s": 0.09605279506649822
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_184/phrog_18499.pdb.gz",
+   "atoms": 949,
+   "lighting": "default",
+   "open_s": 0.017891572904773057,
+   "setup_s": 0.011103093042038381,
+   "save_s": 0.13082679000217468,
+   "total_s": 0.15998727700207382
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_137/phrog_13755.pdb.gz",
+   "atoms": 1431,
+   "lighting": "default",
+   "open_s": 0.02523233403917402,
+   "setup_s": 0.015509000979363918,
+   "save_s": 0.19617205101531,
+   "total_s": 0.23708599107339978
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_226/phrog_22676.pdb.gz",
+   "atoms": 1353,
+   "lighting": "default",
+   "open_s": 0.022551303962245584,
+   "setup_s": 0.0151358189759776,
+   "save_s": 0.13411743007600307,
+   "total_s": 0.1719905330101028
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_377/phrog_37729.pdb.gz",
+   "atoms": 1310,
+   "lighting": "default",
+   "open_s": 0.022229189984500408,
+   "setup_s": 0.015282823937013745,
+   "save_s": 0.12463517405558378,
+   "total_s": 0.1623134199762717
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_070/phrog_07053.pdb.gz",
+   "atoms": 2840,
+   "lighting": "default",
+   "open_s": 0.035244393977336586,
+   "setup_s": 0.02667157002724707,
+   "save_s": 0.1999877589987591,
+   "total_s": 0.26207390194758773
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_145/phrog_14503.pdb.gz",
+   "atoms": 374,
+   "lighting": "default",
+   "open_s": 0.0133557339431718,
+   "setup_s": 0.008572624064981937,
+   "save_s": 0.06729300296865404,
+   "total_s": 0.08938559901434928
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_254/phrog_25442.pdb.gz",
+   "atoms": 1259,
+   "lighting": "default",
+   "open_s": 0.020961176021955907,
+   "setup_s": 0.013904915889725089,
+   "save_s": 0.12503427709452808,
+   "total_s": 0.16006615001242608
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_107/phrog_10748.pdb.gz",
+   "atoms": 1254,
+   "lighting": "default",
+   "open_s": 0.02162454999051988,
+   "setup_s": 0.013512486941181123,
+   "save_s": 0.1095613039797172,
+   "total_s": 0.1448661859612912
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_260/phrog_26027.pdb.gz",
+   "atoms": 1563,
+   "lighting": "default",
+   "open_s": 0.024563277955166996,
+   "setup_s": 0.01765498600434512,
+   "save_s": 0.1908829939784482,
+   "total_s": 0.23327186796814203
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_020/phrog_02023.pdb.gz",
+   "atoms": 797,
+   "lighting": "default",
+   "open_s": 0.018011175910942256,
+   "setup_s": 0.011401039082556963,
+   "save_s": 0.1097185390535742,
+   "total_s": 0.13930024194996804
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_359/phrog_35957.pdb.gz",
+   "atoms": 1971,
+   "lighting": "default",
+   "open_s": 0.027597061009146273,
+   "setup_s": 0.020029542036354542,
+   "save_s": 0.22637686191592366,
+   "total_s": 0.27417389501351863
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_261/phrog_26143.pdb.gz",
+   "atoms": 7397,
+   "lighting": "default",
+   "open_s": 0.08368443290237337,
+   "setup_s": 0.06142446305602789,
+   "save_s": 0.5320809709373862,
+   "total_s": 0.6773622909095138
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_154/phrog_15459.pdb.gz",
+   "atoms": 948,
+   "lighting": "default",
+   "open_s": 0.027890649042092264,
+   "setup_s": 0.011666493955999613,
+   "save_s": 0.1538689830340445,
+   "total_s": 0.1935890910681337
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_255/phrog_25516.pdb.gz",
+   "atoms": 3135,
+   "lighting": "default",
+   "open_s": 0.038998231990262866,
+   "setup_s": 0.027875039028003812,
+   "save_s": 0.28367486596107483,
+   "total_s": 0.35071678401436657
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_309/phrog_30958.pdb.gz",
+   "atoms": 161,
+   "lighting": "default",
+   "open_s": 0.011674729059450328,
+   "setup_s": 0.006944251945242286,
+   "save_s": 0.06494684203062207,
+   "total_s": 0.08373365807347
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_105/phrog_10506.pdb.gz",
+   "atoms": 1546,
+   "lighting": "default",
+   "open_s": 0.023585355025716126,
+   "setup_s": 0.017105411970987916,
+   "save_s": 0.1575933920685202,
+   "total_s": 0.19845614302903414
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_013/phrog_01361.pdb.gz",
+   "atoms": 751,
+   "lighting": "default",
+   "open_s": 0.01671560702379793,
+   "setup_s": 0.010883487993851304,
+   "save_s": 0.11917239904869348,
+   "total_s": 0.14693635306321084
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_174/phrog_17408.pdb.gz",
+   "atoms": 1242,
+   "lighting": "default",
+   "open_s": 0.02361302892677486,
+   "setup_s": 0.014114101999439299,
+   "save_s": 0.15430136991199106,
+   "total_s": 0.19220016291365027
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_174/phrog_17459.pdb.gz",
+   "atoms": 636,
+   "lighting": "default",
+   "open_s": 0.017214362043887377,
+   "setup_s": 0.009619621909223497,
+   "save_s": 0.11862986895721406,
+   "total_s": 0.14563421194907278
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_298/phrog_29857.pdb.gz",
+   "atoms": 553,
+   "lighting": "default",
+   "open_s": 0.015318512916564941,
+   "setup_s": 0.009846340049989522,
+   "save_s": 0.09412802895531058,
+   "total_s": 0.11946170893497765
+  },
+  {
+   "kind": "monomer",
+   "pdb": "pdb/phrog_181/phrog_18135.pdb.gz",
+   "atoms": 629,
+   "lighting": "default",
+   "open_s": 0.015323422965593636,
+   "setup_s": 0.008845512056723237,
+   "save_s": 0.0774991400539875,
+   "total_s": 0.10183168202638626
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_342/phrog_34276.pdb.gz",
+   "atoms": 6591,
+   "lighting": "default",
+   "open_s": 0.07636221800930798,
+   "setup_s": 0.05571861902717501,
+   "save_s": 0.49180599802639335,
+   "total_s": 0.6240614830749109
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_077/phrog_07768.pdb.gz",
+   "atoms": 3510,
+   "lighting": "default",
+   "open_s": 0.04244824009947479,
+   "setup_s": 0.031333453953266144,
+   "save_s": 0.21854876808356494,
+   "total_s": 0.2925022140843794
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_017/phrog_01731.pdb.gz",
+   "atoms": 2844,
+   "lighting": "default",
+   "open_s": 0.040444070007652044,
+   "setup_s": 0.028031090972945094,
+   "save_s": 0.22717262106016278,
+   "total_s": 0.29581861302722245
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_250/phrog_25023.pdb.gz",
+   "atoms": 2212,
+   "lighting": "default",
+   "open_s": 0.032707703998312354,
+   "setup_s": 0.021931855008006096,
+   "save_s": 0.17529208306223154,
+   "total_s": 0.2301035150885582
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_081/phrog_08171.pdb.gz",
+   "atoms": 2370,
+   "lighting": "default",
+   "open_s": 0.03259024699218571,
+   "setup_s": 0.02307048800867051,
+   "save_s": 0.1782077579991892,
+   "total_s": 0.23403985507320613
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_168/phrog_16818.pdb.gz",
+   "atoms": 1310,
+   "lighting": "default",
+   "open_s": 0.023116879048757255,
+   "setup_s": 0.01547569700051099,
+   "save_s": 0.12274917296599597,
+   "total_s": 0.16151064599398524
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_032/phrog_03240.pdb.gz",
+   "atoms": 2640,
+   "lighting": "default",
+   "open_s": 0.036408929037861526,
+   "setup_s": 0.02381300600245595,
+   "save_s": 0.2689120590221137,
+   "total_s": 0.3293037030380219
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_099/phrog_09919.pdb.gz",
+   "atoms": 2602,
+   "lighting": "default",
+   "open_s": 0.03423900902271271,
+   "setup_s": 0.02387677994556725,
+   "save_s": 0.18603226402774453,
+   "total_s": 0.24431504600215703
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_034/phrog_03400.pdb.gz",
+   "atoms": 1240,
+   "lighting": "default",
+   "open_s": 0.022387666977010667,
+   "setup_s": 0.015584917971864343,
+   "save_s": 0.18852318602148443,
+   "total_s": 0.2266656099818647
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_317/phrog_31747.pdb.gz",
+   "atoms": 2760,
+   "lighting": "default",
+   "open_s": 0.0363769669784233,
+   "setup_s": 0.02729200094472617,
+   "save_s": 0.26362496498040855,
+   "total_s": 0.3274768670089543
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_356/phrog_35678.pdb.gz",
+   "atoms": 1100,
+   "lighting": "default",
+   "open_s": 0.02123668894637376,
+   "setup_s": 0.04682426096405834,
+   "save_s": 0.1515402049990371,
+   "total_s": 0.21977940993383527
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_305/phrog_30519.pdb.gz",
+   "atoms": 5080,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.03898718999698758,
+   "setup_s": 0.04245502292178571,
+   "save_s": 51.45298520498909,
+   "total_s": 51.53460430994164
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_057/phrog_05786.pdb.gz",
+   "atoms": 3450,
+   "lighting": "default",
+   "open_s": 0.04283919697627425,
+   "setup_s": 0.03656081494409591,
+   "save_s": 0.28490667894948274,
+   "total_s": 0.3644983919803053
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_349/phrog_34989.pdb.gz",
+   "atoms": 2854,
+   "lighting": "default",
+   "open_s": 0.03805465600453317,
+   "setup_s": 0.026706467964686453,
+   "save_s": 0.30867376702371985,
+   "total_s": 0.37360923807136714
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_277/phrog_27727.pdb.gz",
+   "atoms": 1120,
+   "lighting": "default",
+   "open_s": 0.021940822945907712,
+   "setup_s": 0.012748238048516214,
+   "save_s": 0.15182205603923649,
+   "total_s": 0.18667810002807528
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_121/phrog_12147.pdb.gz",
+   "atoms": 3674,
+   "lighting": "default",
+   "open_s": 0.04458852391690016,
+   "setup_s": 0.03156940208282322,
+   "save_s": 0.2937882220139727,
+   "total_s": 0.3701269580051303
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_072/phrog_07280.pdb.gz",
+   "atoms": 1512,
+   "lighting": "default",
+   "open_s": 0.024092147941701114,
+   "setup_s": 0.01461197598837316,
+   "save_s": 0.20369706396013498,
+   "total_s": 0.24255561688914895
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_223/phrog_22307.pdb.gz",
+   "atoms": 8754,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.04950908897444606,
+   "setup_s": 0.06315892201382667,
+   "save_s": 46.84920927102212,
+   "total_s": 46.962045417982154
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_136/phrog_13623.pdb.gz",
+   "atoms": 3410,
+   "lighting": "default",
+   "open_s": 0.04153735702857375,
+   "setup_s": 0.03007618198171258,
+   "save_s": 0.24698055197950453,
+   "total_s": 0.31876676506362855
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_284/phrog_28498.pdb.gz",
+   "atoms": 1630,
+   "lighting": "default",
+   "open_s": 0.027812698972411454,
+   "setup_s": 0.017629277077503502,
+   "save_s": 0.21646501100622118,
+   "total_s": 0.2620777370175347
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_194/phrog_19451.pdb.gz",
+   "atoms": 9711,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.08381675102282315,
+   "setup_s": 0.08571223099716008,
+   "save_s": 32.172151434002444,
+   "total_s": 32.34187612507958
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_042/phrog_04273.pdb.gz",
+   "atoms": 5496,
+   "lighting": "default",
+   "open_s": 0.06191834097262472,
+   "setup_s": 0.04565122106578201,
+   "save_s": 0.32688793493434787,
+   "total_s": 0.43462934996932745
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_179/phrog_17913.pdb.gz",
+   "atoms": 962,
+   "lighting": "default",
+   "open_s": 0.020017099916003644,
+   "setup_s": 0.012121044099330902,
+   "save_s": 0.15955514507368207,
+   "total_s": 0.19186029199045151
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_012/phrog_01298.pdb.gz",
+   "atoms": 2324,
+   "lighting": "default",
+   "open_s": 0.03328790806699544,
+   "setup_s": 0.024342902936041355,
+   "save_s": 0.2775919199921191,
+   "total_s": 0.3353981500258669
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_115/phrog_11585.pdb.gz",
+   "atoms": 6192,
+   "lighting": "default",
+   "open_s": 0.07691122405230999,
+   "setup_s": 0.05671116092707962,
+   "save_s": 0.4665229090023786,
+   "total_s": 0.6003303519682959
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_051/phrog_05119.pdb.gz",
+   "atoms": 2460,
+   "lighting": "default",
+   "open_s": 0.035388172953389585,
+   "setup_s": 0.02297484502196312,
+   "save_s": 0.2555974330753088,
+   "total_s": 0.31413349602371454
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_350/phrog_35034.pdb.gz",
+   "atoms": 5568,
+   "lighting": "default",
+   "open_s": 0.0668464299524203,
+   "setup_s": 0.05102699704002589,
+   "save_s": 0.4641660279594362,
+   "total_s": 0.5822227699682117
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_077/phrog_07780.pdb.gz",
+   "atoms": 906,
+   "lighting": "default",
+   "open_s": 0.01924162800423801,
+   "setup_s": 0.012604219024069607,
+   "save_s": 0.1390644800849259,
+   "total_s": 0.17108108708634973
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_276/phrog_27621.pdb.gz",
+   "atoms": 1014,
+   "lighting": "default",
+   "open_s": 0.020656756940297782,
+   "setup_s": 0.01242016302421689,
+   "save_s": 0.15916889696381986,
+   "total_s": 0.19241689797490835
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_021/phrog_02169.pdb.gz",
+   "atoms": 3420,
+   "lighting": "default",
+   "open_s": 0.04603381105698645,
+   "setup_s": 0.031049505923874676,
+   "save_s": 0.2577292589703575,
+   "total_s": 0.3349883359624073
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_187/phrog_18751.pdb.gz",
+   "atoms": 7832,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.04240893491078168,
+   "setup_s": 0.06074251409154385,
+   "save_s": 33.73952642199583,
+   "total_s": 33.842854202957824
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_227/phrog_22750.pdb.gz",
+   "atoms": 2940,
+   "lighting": "default",
+   "open_s": 0.041107923025265336,
+   "setup_s": 0.027175683993846178,
+   "save_s": 0.21947556803934276,
+   "total_s": 0.28792785201221704
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_171/phrog_17159.pdb.gz",
+   "atoms": 1828,
+   "lighting": "default",
+   "open_s": 0.030030420050024986,
+   "setup_s": 0.019259670982137322,
+   "save_s": 0.235128617961891,
+   "total_s": 0.2845888880547136
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_333/phrog_33349.pdb.gz",
+   "atoms": 7508,
+   "lighting": "default",
+   "open_s": 0.08819769404362887,
+   "setup_s": 0.06606156600173563,
+   "save_s": 0.5116751290624961,
+   "total_s": 0.6661228630691767
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_007/phrog_00745.pdb.gz",
+   "atoms": 2925,
+   "lighting": "default",
+   "open_s": 0.042000371031463146,
+   "setup_s": 0.029079548898153007,
+   "save_s": 0.22520166297908872,
+   "total_s": 0.2964523129630834
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_260/phrog_26047.pdb.gz",
+   "atoms": 4052,
+   "lighting": "default",
+   "open_s": 0.05010711192153394,
+   "setup_s": 0.03472620900720358,
+   "save_s": 0.3457172540947795,
+   "total_s": 0.4307216670131311
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_078/phrog_07810.pdb.gz",
+   "atoms": 2084,
+   "lighting": "default",
+   "open_s": 0.02971662301570177,
+   "setup_s": 0.02058724989183247,
+   "save_s": 0.2307742580305785,
+   "total_s": 0.2812507660128176
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_198/phrog_19856.pdb.gz",
+   "atoms": 9570,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.05257767508737743,
+   "setup_s": 0.07421062991488725,
+   "save_s": 40.554994586040266,
+   "total_s": 40.68196770804934
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_212/phrog_21208.pdb.gz",
+   "atoms": 3494,
+   "lighting": "default",
+   "open_s": 0.04173974599689245,
+   "setup_s": 0.03048284607939422,
+   "save_s": 0.2579786180285737,
+   "total_s": 0.33037538710050285
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_199/phrog_19945.pdb.gz",
+   "atoms": 1248,
+   "lighting": "default",
+   "open_s": 0.021617595106363297,
+   "setup_s": 0.01446894695982337,
+   "save_s": 0.11906104709487408,
+   "total_s": 0.15531249810010195
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_223/phrog_22311.pdb.gz",
+   "atoms": 1208,
+   "lighting": "default",
+   "open_s": 0.021249592071399093,
+   "setup_s": 0.013253554934635758,
+   "save_s": 0.11516643699724227,
+   "total_s": 0.14983583602588624
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_186/phrog_18644.pdb.gz",
+   "atoms": 3295,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.034573142998851836,
+   "setup_s": 0.03047476103529334,
+   "save_s": 34.30402075801976,
+   "total_s": 34.36923906102311
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_031/phrog_03180.pdb.gz",
+   "atoms": 840,
+   "lighting": "default",
+   "open_s": 0.01825714996084571,
+   "setup_s": 0.010645295958966017,
+   "save_s": 0.10637349693570286,
+   "total_s": 0.13544112292584032
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_171/phrog_17119.pdb.gz",
+   "atoms": 7460,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.04463137302082032,
+   "setup_s": 0.058692842023447156,
+   "save_s": 38.391207696986385,
+   "total_s": 38.494705317076296
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_144/phrog_14479.pdb.gz",
+   "atoms": 1450,
+   "lighting": "default",
+   "open_s": 0.026242547086440027,
+   "setup_s": 0.01732735091354698,
+   "save_s": 0.19225598906632513,
+   "total_s": 0.23599636706057936
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_182/phrog_18251.pdb.gz",
+   "atoms": 6171,
+   "lighting": "default",
+   "open_s": 0.07863774907309562,
+   "setup_s": 0.056096755899488926,
+   "save_s": 0.366051985998638,
+   "total_s": 0.5009667500853539
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_019/phrog_01933.pdb.gz",
+   "atoms": 1054,
+   "lighting": "default",
+   "open_s": 0.020568773965351284,
+   "setup_s": 0.012764709070324898,
+   "save_s": 0.1491288390243426,
+   "total_s": 0.18262708105612546
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_152/phrog_15284.pdb.gz",
+   "atoms": 1884,
+   "lighting": "default",
+   "open_s": 0.029831144027411938,
+   "setup_s": 0.0184653929900378,
+   "save_s": 0.15272423799615353,
+   "total_s": 0.20118965196888894
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_315/phrog_31569.pdb.gz",
+   "atoms": 1812,
+   "lighting": "default",
+   "open_s": 0.027563896030187607,
+   "setup_s": 0.017261041910387576,
+   "save_s": 0.15770066005643457,
+   "total_s": 0.2026973810279742
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_364/phrog_36400.pdb.gz",
+   "atoms": 3018,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.0345253610284999,
+   "setup_s": 0.027305405004881322,
+   "save_s": 38.276656074100174,
+   "total_s": 38.338657811051235
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_335/phrog_33514.pdb.gz",
+   "atoms": 904,
+   "lighting": "default",
+   "open_s": 0.020258844015188515,
+   "setup_s": 0.011480732006020844,
+   "save_s": 0.11503958294633776,
+   "total_s": 0.1469640169525519
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_320/phrog_32048.pdb.gz",
+   "atoms": 1930,
+   "lighting": "default",
+   "open_s": 0.02851403201930225,
+   "setup_s": 0.01978937501553446,
+   "save_s": 0.1618459220044315,
+   "total_s": 0.21031974907964468
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_160/phrog_16022.pdb.gz",
+   "atoms": 2265,
+   "lighting": "default",
+   "open_s": 0.03312200109940022,
+   "setup_s": 0.022627919912338257,
+   "save_s": 0.2554665859788656,
+   "total_s": 0.3113835300318897
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_118/phrog_11827.pdb.gz",
+   "atoms": 2018,
+   "lighting": "default",
+   "open_s": 0.03007430292200297,
+   "setup_s": 0.020056762034073472,
+   "save_s": 0.2400878380285576,
+   "total_s": 0.2903909459710121
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_203/phrog_20358.pdb.gz",
+   "atoms": 954,
+   "lighting": "default",
+   "open_s": 0.020323248114436865,
+   "setup_s": 0.012064561946317554,
+   "save_s": 0.14035319106187671,
+   "total_s": 0.17291199206374586
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_007/phrog_00785.pdb.gz",
+   "atoms": 5551,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.04419211903586984,
+   "setup_s": 0.04952257697004825,
+   "save_s": 42.878280528006144,
+   "total_s": 42.97217735601589
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_342/phrog_34286.pdb.gz",
+   "atoms": 9872,
+   "lighting": "default",
+   "open_s": 0.11580184893682599,
+   "setup_s": 0.07825311808846891,
+   "save_s": 0.5174105110345408,
+   "total_s": 0.7116481009870768
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_186/phrog_18620.pdb.gz",
+   "atoms": 998,
+   "lighting": "default",
+   "open_s": 0.019757873029448092,
+   "setup_s": 0.01311804202850908,
+   "save_s": 0.143643909948878,
+   "total_s": 0.1766848840052262
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_208/phrog_20863.pdb.gz",
+   "atoms": 1028,
+   "lighting": "default",
+   "open_s": 0.0199444149620831,
+   "setup_s": 0.011944820056669414,
+   "save_s": 0.14956378901842982,
+   "total_s": 0.18161993694957346
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_202/phrog_20276.pdb.gz",
+   "atoms": 1888,
+   "lighting": "default",
+   "open_s": 0.032770590973086655,
+   "setup_s": 0.01900010707322508,
+   "save_s": 0.2517356750322506,
+   "total_s": 0.3036784860305488
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_156/phrog_15620.pdb.gz",
+   "atoms": 4598,
+   "lighting": "default",
+   "open_s": 0.06095184001605958,
+   "setup_s": 0.0401739509543404,
+   "save_s": 0.35436822194606066,
+   "total_s": 0.45567360101267695
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_307/phrog_30744.pdb.gz",
+   "atoms": 1096,
+   "lighting": "default",
+   "open_s": 0.021348503069020808,
+   "setup_s": 0.013635502895340323,
+   "save_s": 0.12161345698405057,
+   "total_s": 0.15676532802172005
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_076/phrog_07679.pdb.gz",
+   "atoms": 1118,
+   "lighting": "default",
+   "open_s": 0.02158776600845158,
+   "setup_s": 0.013121147057972848,
+   "save_s": 0.15947474201675504,
+   "total_s": 0.19435236207209527
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_116/phrog_11649.pdb.gz",
+   "atoms": 12114,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.08106888795737177,
+   "setup_s": 0.09768209501635283,
+   "save_s": 34.832443419029005,
+   "total_s": 35.0113763139816
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_265/phrog_26565.pdb.gz",
+   "atoms": 1568,
+   "lighting": "default",
+   "open_s": 0.02577639592345804,
+   "setup_s": 0.01755473203957081,
+   "save_s": 0.19028737710323185,
+   "total_s": 0.2337870110059157
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_183/phrog_18362.pdb.gz",
+   "atoms": 3656,
+   "lighting": "default",
+   "open_s": 0.04649840900674462,
+   "setup_s": 0.033155228942632675,
+   "save_s": 0.2754950469825417,
+   "total_s": 0.35532211093232036
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_056/phrog_05688.pdb.gz",
+   "atoms": 1868,
+   "lighting": "default",
+   "open_s": 0.029415299999527633,
+   "setup_s": 0.01905518607236445,
+   "save_s": 0.20868585200514644,
+   "total_s": 0.25732673809397966
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_261/phrog_26118.pdb.gz",
+   "atoms": 4854,
+   "lighting": "default",
+   "open_s": 0.060563806095160544,
+   "setup_s": 0.04399684688542038,
+   "save_s": 0.3201597260776907,
+   "total_s": 0.42489669006317854
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_079/phrog_07919.pdb.gz",
+   "atoms": 1658,
+   "lighting": "default",
+   "open_s": 0.026960568968206644,
+   "setup_s": 0.018537314026616514,
+   "save_s": 0.18961840204428881,
+   "total_s": 0.23529110301751643
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_331/phrog_33191.pdb.gz",
+   "atoms": 964,
+   "lighting": "default",
+   "open_s": 0.018939070985652506,
+   "setup_s": 0.011308119050227106,
+   "save_s": 0.13266755000222474,
+   "total_s": 0.16307997005060315
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_021/phrog_02109.pdb.gz",
+   "atoms": 16128,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.08326814498286694,
+   "setup_s": 0.12923641898669302,
+   "save_s": 40.262250788044184,
+   "total_s": 40.47501419298351
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_006/phrog_00647.pdb.gz",
+   "atoms": 1922,
+   "lighting": "default",
+   "open_s": 0.03158265701495111,
+   "setup_s": 0.026166263967752457,
+   "save_s": 0.2771852429723367,
+   "total_s": 0.33511598594486713
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_012/phrog_01296.pdb.gz",
+   "atoms": 2625,
+   "lighting": "default",
+   "open_s": 0.03884493303485215,
+   "setup_s": 0.025064271059818566,
+   "save_s": 0.2653630409622565,
+   "total_s": 0.3294446290237829
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_003/phrog_00335.pdb.gz",
+   "atoms": 2452,
+   "lighting": "default",
+   "open_s": 0.03498635510914028,
+   "setup_s": 0.024869664921425283,
+   "save_s": 0.2714581380132586,
+   "total_s": 0.33148741303011775
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_052/phrog_05215.pdb.gz",
+   "atoms": 3454,
+   "lighting": "default",
+   "open_s": 0.046620322042144835,
+   "setup_s": 0.032279887003824115,
+   "save_s": 0.3767991930944845,
+   "total_s": 0.45589707407634705
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_040/phrog_04082.pdb.gz",
+   "atoms": 7835,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.04412796790711582,
+   "setup_s": 0.06416742410510778,
+   "save_s": 31.76390399306547,
+   "total_s": 31.872392417979427
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_323/phrog_32380.pdb.gz",
+   "atoms": 18952,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.08870309207122773,
+   "setup_s": 0.1374722229084,
+   "save_s": 32.6613880249206,
+   "total_s": 32.887754029012285
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_349/phrog_34946.pdb.gz",
+   "atoms": 7959,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.04384281695820391,
+   "setup_s": 0.063535989029333,
+   "save_s": 42.725277710007504,
+   "total_s": 42.83283858804498
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_281/phrog_28162.pdb.gz",
+   "atoms": 1526,
+   "lighting": "default",
+   "open_s": 0.026745070004835725,
+   "setup_s": 0.016554594039916992,
+   "save_s": 0.1547279650112614,
+   "total_s": 0.19820234808139503
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_221/phrog_22156.pdb.gz",
+   "atoms": 6294,
+   "lighting": "default",
+   "open_s": 0.07332115806639194,
+   "setup_s": 0.05251700594089925,
+   "save_s": 0.37930767296347767,
+   "total_s": 0.5053220080444589
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_264/phrog_26456.pdb.gz",
+   "atoms": 3065,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.023176132002845407,
+   "setup_s": 0.02733889000955969,
+   "save_s": 30.996045790961944,
+   "total_s": 31.046729197958484
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_251/phrog_25103.pdb.gz",
+   "atoms": 1076,
+   "lighting": "default",
+   "open_s": 0.02734015299938619,
+   "setup_s": 0.012699050945229828,
+   "save_s": 0.1613052380271256,
+   "total_s": 0.20151237701065838
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_000/phrog_00055.pdb.gz",
+   "atoms": 7992,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.04533897200599313,
+   "setup_s": 0.06704165192786604,
+   "save_s": 42.52224531304091,
+   "total_s": 42.63481146702543
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_078/phrog_07853.pdb.gz",
+   "atoms": 920,
+   "lighting": "default",
+   "open_s": 0.039933388005010784,
+   "setup_s": 0.024268446024507284,
+   "save_s": 0.2443421009229496,
+   "total_s": 0.3088943939656019
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_158/phrog_15810.pdb.gz",
+   "atoms": 2592,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.04397970100399107,
+   "setup_s": 0.04860123700927943,
+   "save_s": 65.1813540350413,
+   "total_s": 65.27429128310177
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_102/phrog_10240.pdb.gz",
+   "atoms": 8874,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.09589416801463813,
+   "setup_s": 0.14136912301182747,
+   "save_s": 72.79972087906208,
+   "total_s": 73.03734659205656
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_160/phrog_16006.pdb.gz",
+   "atoms": 5384,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.06664684496354312,
+   "setup_s": 0.09403317701071501,
+   "save_s": 64.60158267605584,
+   "total_s": 64.76262636203319
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_243/phrog_24330.pdb.gz",
+   "atoms": 2926,
+   "lighting": "default",
+   "open_s": 0.07842261798214167,
+   "setup_s": 0.05893285199999809,
+   "save_s": 0.4204957940382883,
+   "total_s": 0.5582022740272805
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_235/phrog_23584.pdb.gz",
+   "atoms": 1668,
+   "lighting": "default",
+   "open_s": 0.05318608193192631,
+   "setup_s": 0.03739127703011036,
+   "save_s": 0.2774353139102459,
+   "total_s": 0.3683612479362637
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_281/phrog_28161.pdb.gz",
+   "atoms": 9888,
+   "lighting": "default",
+   "open_s": 0.2216522260569036,
+   "setup_s": 0.17115332500543445,
+   "save_s": 1.2212802469730377,
+   "total_s": 1.614472987013869
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_038/phrog_03811.pdb.gz",
+   "atoms": 5352,
+   "lighting": "default",
+   "open_s": 0.12485603301320225,
+   "setup_s": 0.09260111500043422,
+   "save_s": 0.6576459209900349,
+   "total_s": 0.8754704999737442
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_212/phrog_21297.pdb.gz",
+   "atoms": 1258,
+   "lighting": "default",
+   "open_s": 0.043187423958443105,
+   "setup_s": 0.027377489022910595,
+   "save_s": 0.24684499693103135,
+   "total_s": 0.31775481696240604
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_007/phrog_00766.pdb.gz",
+   "atoms": 3321,
+   "lighting": "default",
+   "open_s": 0.0962102790363133,
+   "setup_s": 0.06861371698323637,
+   "save_s": 0.5018305080011487,
+   "total_s": 0.6670187179697677
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_132/phrog_13209.pdb.gz",
+   "atoms": 4629,
+   "lighting": "default",
+   "open_s": 0.11003402003552765,
+   "setup_s": 0.08298747101798654,
+   "save_s": 0.5750524119939655,
+   "total_s": 0.7684401019942015
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_048/phrog_04875.pdb.gz",
+   "atoms": 7040,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.08336243708617985,
+   "setup_s": 0.11585684795863926,
+   "save_s": 68.55754727206659,
+   "total_s": 68.75713703408837
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_135/phrog_13587.pdb.gz",
+   "atoms": 2282,
+   "lighting": "default",
+   "open_s": 0.06545458210166544,
+   "setup_s": 0.04773462493903935,
+   "save_s": 0.4365593639668077,
+   "total_s": 0.5501016640337184
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_046/phrog_04676.pdb.gz",
+   "atoms": 2500,
+   "lighting": "default",
+   "open_s": 0.07112469000276178,
+   "setup_s": 0.05404246598482132,
+   "save_s": 0.3583680159645155,
+   "total_s": 0.4838943269569427
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_272/phrog_27270.pdb.gz",
+   "atoms": 4146,
+   "lighting": "default",
+   "open_s": 0.10650383401662111,
+   "setup_s": 0.08051363099366426,
+   "save_s": 0.5496239200001583,
+   "total_s": 0.7370047880103812
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_159/phrog_15912.pdb.gz",
+   "atoms": 1130,
+   "lighting": "default",
+   "open_s": 0.04242392198648304,
+   "setup_s": 0.026895776041783392,
+   "save_s": 0.25330137100536376,
+   "total_s": 0.3229722080286592
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_192/phrog_19255.pdb.gz",
+   "atoms": 14490,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.19812877906952053,
+   "setup_s": 0.227388605941087,
+   "save_s": 68.54625601496082,
+   "total_s": 68.97217039798852
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_277/phrog_27773.pdb.gz",
+   "atoms": 1298,
+   "lighting": "default",
+   "open_s": 0.04500189900863916,
+   "setup_s": 0.030098290066234767,
+   "save_s": 0.2278842329978943,
+   "total_s": 0.3033376249950379
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_172/phrog_17222.pdb.gz",
+   "atoms": 3264,
+   "lighting": "default",
+   "open_s": 0.08255516504868865,
+   "setup_s": 0.05693126597907394,
+   "save_s": 0.4029317810200155,
+   "total_s": 0.5427666259929538
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_002/phrog_00247.pdb.gz",
+   "atoms": 13305,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.13507230207324028,
+   "setup_s": 0.2204442759975791,
+   "save_s": 62.87784659501631,
+   "total_s": 63.23374422104098
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_180/phrog_18094.pdb.gz",
+   "atoms": 2300,
+   "lighting": "default",
+   "open_s": 0.064970439998433,
+   "setup_s": 0.046755463001318276,
+   "save_s": 0.3528197560226545,
+   "total_s": 0.46492584503721446
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_197/phrog_19723.pdb.gz",
+   "atoms": 1598,
+   "lighting": "default",
+   "open_s": 0.05044974200427532,
+   "setup_s": 0.03623443399555981,
+   "save_s": 0.31639196700416505,
+   "total_s": 0.40342401701491326
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_124/phrog_12458.pdb.gz",
+   "atoms": 19809,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.18725783994887024,
+   "setup_s": 0.29838380101136863,
+   "save_s": 66.62300136499107,
+   "total_s": 67.10903649695683
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_037/phrog_03700.pdb.gz",
+   "atoms": 4052,
+   "lighting": "default",
+   "open_s": 0.09960506099741906,
+   "setup_s": 0.07439527905080467,
+   "save_s": 0.5096848590765148,
+   "total_s": 0.6840537420939654
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_045/phrog_04577.pdb.gz",
+   "atoms": 8100,
+   "lighting": "default",
+   "open_s": 0.18578575598075986,
+   "setup_s": 0.13794623303692788,
+   "save_s": 0.9069291590712965,
+   "total_s": 1.23103579308372
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_094/phrog_09475.pdb.gz",
+   "atoms": 6678,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.07790751499123871,
+   "setup_s": 0.12111915193963796,
+   "save_s": 65.07117237593047,
+   "total_s": 65.27056927990634
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_100/phrog_10016.pdb.gz",
+   "atoms": 1540,
+   "lighting": "default",
+   "open_s": 0.05029814608860761,
+   "setup_s": 0.03481423098128289,
+   "save_s": 0.2916242810897529,
+   "total_s": 0.37707959208637476
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_360/phrog_36009.pdb.gz",
+   "atoms": 4428,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.059389046975411475,
+   "setup_s": 0.07919714995659888,
+   "save_s": 65.56869527709205,
+   "total_s": 65.70764556899667
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_147/phrog_14732.pdb.gz",
+   "atoms": 934,
+   "lighting": "default",
+   "open_s": 0.05100508499890566,
+   "setup_s": 0.024001828976906836,
+   "save_s": 0.2523621419677511,
+   "total_s": 0.32772053603548557
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_164/phrog_16446.pdb.gz",
+   "atoms": 926,
+   "lighting": "default",
+   "open_s": 0.038780588074587286,
+   "setup_s": 0.026300376979634166,
+   "save_s": 0.3096733510028571,
+   "total_s": 0.37514035298954695
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_179/phrog_17938.pdb.gz",
+   "atoms": 3711,
+   "lighting": "default",
+   "open_s": 0.0937292049638927,
+   "setup_s": 0.06797392398584634,
+   "save_s": 0.5679966789903119,
+   "total_s": 0.7300583519972861
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_248/phrog_24833.pdb.gz",
+   "atoms": 1864,
+   "lighting": "default",
+   "open_s": 0.058457717997953296,
+   "setup_s": 0.04201066796667874,
+   "save_s": 0.3632015499752015,
+   "total_s": 0.46402717800810933
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_195/phrog_19542.pdb.gz",
+   "atoms": 6831,
+   "lighting": "default",
+   "open_s": 0.16025212092790753,
+   "setup_s": 0.11431276798248291,
+   "save_s": 0.8790650510927662,
+   "total_s": 1.15400108799804
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_282/phrog_28202.pdb.gz",
+   "atoms": 988,
+   "lighting": "default",
+   "open_s": 0.04025821795221418,
+   "setup_s": 0.026895266957581043,
+   "save_s": 0.24181744700763375,
+   "total_s": 0.3093170819338411
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_016/phrog_01684.pdb.gz",
+   "atoms": 4106,
+   "lighting": "default",
+   "open_s": 0.10758149193134159,
+   "setup_s": 0.08119896706193686,
+   "save_s": 0.6100026899948716,
+   "total_s": 0.7991494479356334
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_024/phrog_02407.pdb.gz",
+   "atoms": 17200,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.16672472597565502,
+   "setup_s": 0.26593106100335717,
+   "save_s": 69.17764188989531,
+   "total_s": 69.61068957590032
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_236/phrog_23623.pdb.gz",
+   "atoms": 1562,
+   "lighting": "default",
+   "open_s": 0.05239606404211372,
+   "setup_s": 0.03872042696457356,
+   "save_s": 0.3547818229999393,
+   "total_s": 0.4462543440749869
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_332/phrog_33245.pdb.gz",
+   "atoms": 6906,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.07869208604097366,
+   "setup_s": 0.11463745299261063,
+   "save_s": 74.12690258899238,
+   "total_s": 74.3205988269765
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_243/phrog_24358.pdb.gz",
+   "atoms": 3536,
+   "lighting": "default",
+   "open_s": 0.08905816206242889,
+   "setup_s": 0.06514726497698575,
+   "save_s": 0.48653460503555834,
+   "total_s": 0.6410970630822703
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_145/phrog_14599.pdb.gz",
+   "atoms": 2462,
+   "lighting": "default",
+   "open_s": 0.06970435497350991,
+   "setup_s": 0.047004282008856535,
+   "save_s": 0.3742950870655477,
+   "total_s": 0.49135408306028694
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_084/phrog_08430.pdb.gz",
+   "atoms": 3362,
+   "lighting": "default",
+   "open_s": 0.08615755895152688,
+   "setup_s": 0.06213021604344249,
+   "save_s": 0.4565101059852168,
+   "total_s": 0.6051509840181097
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_007/phrog_00715.pdb.gz",
+   "atoms": 3320,
+   "lighting": "default",
+   "open_s": 0.08956602506805211,
+   "setup_s": 0.06419073394499719,
+   "save_s": 0.5470160299446434,
+   "total_s": 0.7011309720110148
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_004/phrog_00452.pdb.gz",
+   "atoms": 4792,
+   "lighting": "default",
+   "open_s": 0.11811716295778751,
+   "setup_s": 0.0862281050067395,
+   "save_s": 0.6337202771101147,
+   "total_s": 0.8384227260248736
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_049/phrog_04968.pdb.gz",
+   "atoms": 1376,
+   "lighting": "default",
+   "open_s": 0.045831782976165414,
+   "setup_s": 0.03199805808253586,
+   "save_s": 0.2756098039681092,
+   "total_s": 0.3538094200193882
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_205/phrog_20532.pdb.gz",
+   "atoms": 2152,
+   "lighting": "default",
+   "open_s": 0.06408869696315378,
+   "setup_s": 0.045298579963855445,
+   "save_s": 0.3875996570568532,
+   "total_s": 0.4973340759752318
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_078/phrog_07866.pdb.gz",
+   "atoms": 1140,
+   "lighting": "default",
+   "open_s": 0.04185865307226777,
+   "setup_s": 0.02668590797111392,
+   "save_s": 0.24060012493282557,
+   "total_s": 0.3094966569915414
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_052/phrog_05202.pdb.gz",
+   "atoms": 2972,
+   "lighting": "default",
+   "open_s": 0.07932524604257196,
+   "setup_s": 0.0552828130312264,
+   "save_s": 0.42086920607835054,
+   "total_s": 0.5558262810809538
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_051/phrog_05180.pdb.gz",
+   "atoms": 1134,
+   "lighting": "default",
+   "open_s": 0.04178733506705612,
+   "setup_s": 0.026552058989182115,
+   "save_s": 0.2524271550355479,
+   "total_s": 0.3211210850859061
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_098/phrog_09829.pdb.gz",
+   "atoms": 3500,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.04847786296159029,
+   "setup_s": 0.06391882803291082,
+   "save_s": 70.21717192605138,
+   "total_s": 70.32992231205571
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_059/phrog_05932.pdb.gz",
+   "atoms": 984,
+   "lighting": "default",
+   "open_s": 0.03908214089460671,
+   "setup_s": 0.023795224027708173,
+   "save_s": 0.2333514509955421,
+   "total_s": 0.296573081985116
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_071/phrog_07132.pdb.gz",
+   "atoms": 1695,
+   "lighting": "default",
+   "open_s": 0.059209601022303104,
+   "setup_s": 0.03690701397135854,
+   "save_s": 0.39816627895925194,
+   "total_s": 0.4946333619300276
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_134/phrog_13469.pdb.gz",
+   "atoms": 5335,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.0663295320700854,
+   "setup_s": 0.09028161899186671,
+   "save_s": 69.76490592199843,
+   "total_s": 69.92188150901347
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_369/phrog_36906.pdb.gz",
+   "atoms": 4002,
+   "lighting": "default",
+   "open_s": 0.09994378499686718,
+   "setup_s": 0.07495518506038934,
+   "save_s": 0.600380090996623,
+   "total_s": 0.7756397780030966
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_266/phrog_26686.pdb.gz",
+   "atoms": 1054,
+   "lighting": "default",
+   "open_s": 0.04160343005787581,
+   "setup_s": 0.026716485037468374,
+   "save_s": 0.24906951503362507,
+   "total_s": 0.3177405290771276
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_167/phrog_16725.pdb.gz",
+   "atoms": 2436,
+   "lighting": "default",
+   "open_s": 0.07357647607568651,
+   "setup_s": 0.04971491592004895,
+   "save_s": 0.45177414698991925,
+   "total_s": 0.5754176999907941
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_006/phrog_00639.pdb.gz",
+   "atoms": 2952,
+   "lighting": "default",
+   "open_s": 0.07778237399179488,
+   "setup_s": 0.056000567972660065,
+   "save_s": 0.5282276900252327,
+   "total_s": 0.6623632940463722
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_133/phrog_13327.pdb.gz",
+   "atoms": 1858,
+   "lighting": "default",
+   "open_s": 0.05540114699397236,
+   "setup_s": 0.040367439039982855,
+   "save_s": 0.3754906429676339,
+   "total_s": 0.4716143859550357
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_067/phrog_06792.pdb.gz",
+   "atoms": 2708,
+   "lighting": "default",
+   "open_s": 0.07287584990262985,
+   "setup_s": 0.05367618100717664,
+   "save_s": 0.39543485397007316,
+   "total_s": 0.5223346169805154
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_209/phrog_20966.pdb.gz",
+   "atoms": 4806,
+   "lighting": "default",
+   "open_s": 0.11459884094074368,
+   "setup_s": 0.08775208599399775,
+   "save_s": 0.7109010219573975,
+   "total_s": 0.9136133879655972
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_080/phrog_08081.pdb.gz",
+   "atoms": 5100,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.0656489470275119,
+   "setup_s": 0.0873875399120152,
+   "save_s": 79.46928763797041,
+   "total_s": 79.62268278899137
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_230/phrog_23018.pdb.gz",
+   "atoms": 8244,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.09037625603377819,
+   "setup_s": 0.13811638299375772,
+   "save_s": 74.82961343997158,
+   "total_s": 75.05847372999415
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_063/phrog_06305.pdb.gz",
+   "atoms": 7701,
+   "lighting": "default",
+   "open_s": 0.1706067199120298,
+   "setup_s": 0.13054254208691418,
+   "save_s": 0.9080945890164003,
+   "total_s": 1.2096136669861153
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_149/phrog_14955.pdb.gz",
+   "atoms": 1686,
+   "lighting": "default",
+   "open_s": 0.05428380402736366,
+   "setup_s": 0.036926466040313244,
+   "save_s": 0.3835425720317289,
+   "total_s": 0.4751075280364603
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_100/phrog_10001.pdb.gz",
+   "atoms": 858,
+   "lighting": "default",
+   "open_s": 0.03700987796764821,
+   "setup_s": 0.02326689299661666,
+   "save_s": 0.2716271639801562,
+   "total_s": 0.3322539229411632
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_045/phrog_04579.pdb.gz",
+   "atoms": 6648,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.07805338106118143,
+   "setup_s": 0.11388620990328491,
+   "save_s": 70.2568280469859,
+   "total_s": 70.44913382700179
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_360/phrog_36074.pdb.gz",
+   "atoms": 4470,
+   "lighting": "default",
+   "open_s": 0.10578176600392908,
+   "setup_s": 0.0777458610245958,
+   "save_s": 0.5677118870662525,
+   "total_s": 0.7515974660636857
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_160/phrog_16098.pdb.gz",
+   "atoms": 9060,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.09631435200572014,
+   "setup_s": 0.1491296929307282,
+   "save_s": 63.51194413995836,
+   "total_s": 63.75775809097104
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_297/phrog_29758.pdb.gz",
+   "atoms": 4334,
+   "lighting": "default",
+   "open_s": 0.10418099293019623,
+   "setup_s": 0.07752844505012035,
+   "save_s": 0.5975152420578524,
+   "total_s": 0.7795781940221786
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_251/phrog_25120.pdb.gz",
+   "atoms": 2604,
+   "lighting": "default",
+   "open_s": 0.07163082307670265,
+   "setup_s": 0.050691709970124066,
+   "save_s": 0.40885621798224747,
+   "total_s": 0.531531895045191
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_191/phrog_19167.pdb.gz",
+   "atoms": 1116,
+   "lighting": "default",
+   "open_s": 0.04110788705293089,
+   "setup_s": 0.026648520026355982,
+   "save_s": 0.2558382540009916,
+   "total_s": 0.3239385170163587
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_218/phrog_21869.pdb.gz",
+   "atoms": 1344,
+   "lighting": "default",
+   "open_s": 0.04616138502024114,
+   "setup_s": 0.03262701700441539,
+   "save_s": 0.2975601890357211,
+   "total_s": 0.37669416004791856
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_249/phrog_24933.pdb.gz",
+   "atoms": 3327,
+   "lighting": "default",
+   "open_s": 0.08300055202562362,
+   "setup_s": 0.060985266929492354,
+   "save_s": 0.4883568190271035,
+   "total_s": 0.632703235023655
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_199/phrog_19902.pdb.gz",
+   "atoms": 3564,
+   "lighting": "default",
+   "open_s": 0.08564367599319667,
+   "setup_s": 0.06591780006419867,
+   "save_s": 0.5014490210451186,
+   "total_s": 0.6533716260455549
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_226/phrog_22628.pdb.gz",
+   "atoms": 1150,
+   "lighting": "default",
+   "open_s": 0.04280342801939696,
+   "setup_s": 0.02919274300802499,
+   "save_s": 0.2744586430490017,
+   "total_s": 0.3468009930802509
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_209/phrog_20903.pdb.gz",
+   "atoms": 6368,
+   "lighting": "default",
+   "open_s": 0.14455871703103185,
+   "setup_s": 0.10699987702537328,
+   "save_s": 0.8054801800753921,
+   "total_s": 1.0574095110641792
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_226/phrog_22653.pdb.gz",
+   "atoms": 3726,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.06954308494459838,
+   "setup_s": 0.07192058302462101,
+   "save_s": 69.15615323302336,
+   "total_s": 69.29797200893518
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_061/phrog_06105.pdb.gz",
+   "atoms": 1746,
+   "lighting": "default",
+   "open_s": 0.06666488607879728,
+   "setup_s": 0.03990585100837052,
+   "save_s": 0.3862507810117677,
+   "total_s": 0.49317197606433183
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_200/phrog_20016.pdb.gz",
+   "atoms": 3075,
+   "lighting": "default",
+   "open_s": 0.08538894390221685,
+   "setup_s": 0.06272004300262779,
+   "save_s": 0.5400887120049447,
+   "total_s": 0.688551913946867
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_366/phrog_36658.pdb.gz",
+   "atoms": 6909,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.07813183998223394,
+   "setup_s": 0.11746669700369239,
+   "save_s": 74.41451823106036,
+   "total_s": 74.61048634303734
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_005/phrog_00534.pdb.gz",
+   "atoms": 2214,
+   "lighting": "default",
+   "open_s": 0.06472594698425382,
+   "setup_s": 0.041263738996349275,
+   "save_s": 0.4062201950000599,
+   "total_s": 0.5125640460755676
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_300/phrog_30042.pdb.gz",
+   "atoms": 1444,
+   "lighting": "default",
+   "open_s": 0.04798380902502686,
+   "setup_s": 0.03391251701395959,
+   "save_s": 0.3331441340269521,
+   "total_s": 0.4153882930986583
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_264/phrog_26496.pdb.gz",
+   "atoms": 16950,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.16493285598699003,
+   "setup_s": 0.26650247105862945,
+   "save_s": 74.33925827895291,
+   "total_s": 74.77108375099488
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_019/phrog_01990.pdb.gz",
+   "atoms": 4852,
+   "lighting": "default",
+   "open_s": 0.11502470902632922,
+   "setup_s": 0.08991209091618657,
+   "save_s": 0.6634949529543519,
+   "total_s": 0.8687939039664343
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_293/phrog_29321.pdb.gz",
+   "atoms": 4442,
+   "lighting": "default",
+   "open_s": 0.10693080793134868,
+   "setup_s": 0.08218570204917341,
+   "save_s": 0.6084830069448799,
+   "total_s": 0.7979587919544429
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_111/phrog_11184.pdb.gz",
+   "atoms": 3720,
+   "lighting": "default",
+   "open_s": 0.09557754301931709,
+   "setup_s": 0.06967573694419116,
+   "save_s": 0.5674874290125445,
+   "total_s": 0.7330962170381099
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_094/phrog_09418.pdb.gz",
+   "atoms": 6966,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.08148963493295014,
+   "setup_s": 0.12846163706853986,
+   "save_s": 76.12831295398064,
+   "total_s": 76.33863305894192
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_090/phrog_09088.pdb.gz",
+   "atoms": 3732,
+   "lighting": "default",
+   "open_s": 0.09143333102110773,
+   "setup_s": 0.06802596896886826,
+   "save_s": 0.5203073510201648,
+   "total_s": 0.6801205460214987
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_269/phrog_26900.pdb.gz",
+   "atoms": 4296,
+   "lighting": "default",
+   "open_s": 0.10275792400352657,
+   "setup_s": 0.07645391603000462,
+   "save_s": 0.5797449309611693,
+   "total_s": 0.7593115479685366
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_332/phrog_33296.pdb.gz",
+   "atoms": 1346,
+   "lighting": "default",
+   "open_s": 0.04574199998751283,
+   "setup_s": 0.03201825404539704,
+   "save_s": 0.3303420429583639,
+   "total_s": 0.40845428803004324
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_064/phrog_06446.pdb.gz",
+   "atoms": 1202,
+   "lighting": "default",
+   "open_s": 0.04273332701995969,
+   "setup_s": 0.027496736031025648,
+   "save_s": 0.28647635399829596,
+   "total_s": 0.35705358907580376
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_198/phrog_19897.pdb.gz",
+   "atoms": 21350,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.207231147098355,
+   "setup_s": 0.3467814929317683,
+   "save_s": 72.11390399199445,
+   "total_s": 72.6683132291073
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_033/phrog_03356.pdb.gz",
+   "atoms": 1546,
+   "lighting": "default",
+   "open_s": 0.050237101037055254,
+   "setup_s": 0.03617200697772205,
+   "save_s": 0.2700073510641232,
+   "total_s": 0.35676434205379337
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_116/phrog_11656.pdb.gz",
+   "atoms": 1276,
+   "lighting": "default",
+   "open_s": 0.0440971510251984,
+   "setup_s": 0.02902986796107143,
+   "save_s": 0.3258852460421622,
+   "total_s": 0.39939347200561315
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_311/phrog_31162.pdb.gz",
+   "atoms": 4522,
+   "lighting": "default",
+   "open_s": 0.11086957401130348,
+   "setup_s": 0.07910591701511294,
+   "save_s": 0.6749220460187644,
+   "total_s": 0.865283053019084
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_061/phrog_06124.pdb.gz",
+   "atoms": 2298,
+   "lighting": "default",
+   "open_s": 0.06441621505655348,
+   "setup_s": 0.04635040101129562,
+   "save_s": 0.37362661701627076,
+   "total_s": 0.4847432600799948
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_264/phrog_26429.pdb.gz",
+   "atoms": 4692,
+   "lighting": "default",
+   "open_s": 0.11893925804179162,
+   "setup_s": 0.08562394801992923,
+   "save_s": 0.5830637040780857,
+   "total_s": 0.7879853340564296
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_012/phrog_01241.pdb.gz",
+   "atoms": 1116,
+   "lighting": "default",
+   "open_s": 0.041735982056707144,
+   "setup_s": 0.02640201395843178,
+   "save_s": 0.2625956799602136,
+   "total_s": 0.33107690000906587
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_187/phrog_18799.pdb.gz",
+   "atoms": 4774,
+   "lighting": "default",
+   "open_s": 0.11814289703033864,
+   "setup_s": 0.08539768098853528,
+   "save_s": 0.6705805149395019,
+   "total_s": 0.8744835039833561
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_242/phrog_24238.pdb.gz",
+   "atoms": 1172,
+   "lighting": "default",
+   "open_s": 0.045710391947068274,
+   "setup_s": 0.028165907016955316,
+   "save_s": 0.35181548597756773,
+   "total_s": 0.42604242300149053
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_267/phrog_26777.pdb.gz",
+   "atoms": 1878,
+   "lighting": "default",
+   "open_s": 0.05598540301434696,
+   "setup_s": 0.08553322299849242,
+   "save_s": 0.37945077603217214,
+   "total_s": 0.5213177360128611
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_387/phrog_38795.pdb.gz",
+   "atoms": 3408,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.048319230088964105,
+   "setup_s": 0.06090002099517733,
+   "save_s": 76.96957896999083,
+   "total_s": 77.07915541308466
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_230/phrog_23064.pdb.gz",
+   "atoms": 2367,
+   "lighting": "default",
+   "open_s": 0.06861488299909979,
+   "setup_s": 0.048022117000073195,
+   "save_s": 0.4079202360007912,
+   "total_s": 0.5249339349102229
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_056/phrog_05683.pdb.gz",
+   "atoms": 1058,
+   "lighting": "default",
+   "open_s": 0.04056252201553434,
+   "setup_s": 0.027270250022411346,
+   "save_s": 0.2500537890009582,
+   "total_s": 0.31823764101136476
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_134/phrog_13413.pdb.gz",
+   "atoms": 1108,
+   "lighting": "default",
+   "open_s": 0.04211630893405527,
+   "setup_s": 0.027287444099783897,
+   "save_s": 0.31050385104026645,
+   "total_s": 0.38025897403713316
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_092/phrog_09289.pdb.gz",
+   "atoms": 5120,
+   "lighting": "default",
+   "open_s": 0.12149308901280165,
+   "setup_s": 0.08858104702085257,
+   "save_s": 0.6930557430023327,
+   "total_s": 0.903490777942352
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_011/phrog_01189.pdb.gz",
+   "atoms": 3714,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.05244161805603653,
+   "setup_s": 0.06627069890964776,
+   "save_s": 69.68100514099933,
+   "total_s": 69.80010027904063
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_364/phrog_36488.pdb.gz",
+   "atoms": 1558,
+   "lighting": "default",
+   "open_s": 0.051483131013810635,
+   "setup_s": 0.03560022998135537,
+   "save_s": 0.3836057699518278,
+   "total_s": 0.471043196041137
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_029/phrog_02900.pdb.gz",
+   "atoms": 1272,
+   "lighting": "default",
+   "open_s": 0.04426583694294095,
+   "setup_s": 0.02891102700959891,
+   "save_s": 0.34376068704295903,
+   "total_s": 0.4172902340069413
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_068/phrog_06851.pdb.gz",
+   "atoms": 1206,
+   "lighting": "default",
+   "open_s": 0.0459503160091117,
+   "setup_s": 0.029040989000350237,
+   "save_s": 0.28898816101718694,
+   "total_s": 0.3643290330655873
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_001/phrog_00149.pdb.gz",
+   "atoms": 5460,
+   "lighting": "default",
+   "open_s": 0.12842546100728214,
+   "setup_s": 0.09426274208817631,
+   "save_s": 0.8076688980218023,
+   "total_s": 1.0307162860408425
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_083/phrog_08350.pdb.gz",
+   "atoms": 2624,
+   "lighting": "default",
+   "open_s": 0.07419366098474711,
+   "setup_s": 0.04781414195895195,
+   "save_s": 0.4775213000830263,
+   "total_s": 0.5998839800013229
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_337/phrog_33766.pdb.gz",
+   "atoms": 14380,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.14488304301630706,
+   "setup_s": 0.22237938607577235,
+   "save_s": 74.7686334940372,
+   "total_s": 75.13628380303271
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_082/phrog_08297.pdb.gz",
+   "atoms": 1344,
+   "lighting": "default",
+   "open_s": 0.04748993704561144,
+   "setup_s": 0.032781098037958145,
+   "save_s": 0.3188422949751839,
+   "total_s": 0.399461554014124
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_068/phrog_06882.pdb.gz",
+   "atoms": 1014,
+   "lighting": "default",
+   "open_s": 0.039245845982804894,
+   "setup_s": 0.025239245034754276,
+   "save_s": 0.267669650958851,
+   "total_s": 0.33250127302017063
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_094/phrog_09414.pdb.gz",
+   "atoms": 1650,
+   "lighting": "default",
+   "open_s": 0.05778068909421563,
+   "setup_s": 0.035568821942433715,
+   "save_s": 0.3740213100099936,
+   "total_s": 0.46772150008473545
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_162/phrog_16265.pdb.gz",
+   "atoms": 974,
+   "lighting": "default",
+   "open_s": 0.039245234918780625,
+   "setup_s": 0.026138977031223476,
+   "save_s": 0.27863390499260277,
+   "total_s": 0.3443602789193392
+  },
+  {
+   "kind": "oligomer",
+   "pdb": "oligomer_pdb/phrog_182/phrog_18272.pdb.gz",
+   "atoms": 8484,
+   "lighting": "full/soft (multishadow)",
+   "open_s": 0.09276652301196009,
+   "setup_s": 0.13557417097035795,
+   "save_s": 76.67095168191008,
+   "total_s": 76.89967146993149
+  }
+ ]
+}
