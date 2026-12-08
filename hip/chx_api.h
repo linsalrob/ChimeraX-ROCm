@@ -29,7 +29,8 @@ struct ChxParams {
   float diffuse_reflectivity, specular_reflectivity, specular_exponent, ambient_reflectivity;
   int32_t depth_cue; float depth_cue_start, depth_cue_end, depth_cue_color[3];
   int32_t silhouettes; float silhouette_thickness, silhouette_color[4], silhouette_depth_jump;
-  float near_clip, far_clip;  // View.near_far_distances; geometry nearer than near_clip is clipped
+  float near_clip, far_clip;  // View.near_far_distances; fragments nearer than near_clip or (when
+                              // far_clip > near_clip) farther than far_clip are clipped, as in GL
   int32_t num_clip_planes;    // ChimeraX ClipPlane.opengl_vec4() in scene coordinates:
   float clip_planes[8][4];    //   a point x is kept where n.x + w >= 0
   float sample_spread;        // supersample positions span this fraction of a pixel (0 or 1: whole
@@ -55,7 +56,7 @@ struct ChxMesh {
   const int32_t* triangles; int32_t nv, nt;
   int32_t ninst; const float* instances;      // ninst * 12, 3x4 row-major scene placements
   const uint8_t* instance_colors;             // ninst * 4 (used when vertex_colors is NULL)
-  int32_t cast_shadows;
+  int32_t cast_shadows;                       // 0 no, 1 opaque triangles, 2 also transparent ones
   int32_t flags;                              // F_UNLIT | F_NOSHADOW | F_NOMS | F_NODC | F_NOCLIP
 };
 

@@ -4,7 +4,7 @@
   HIPRT_PATH=... CHIMERAX_ROCM_HIPRT_LIBRARY=... chimerax --offscreen --exit --script "test_rt.py PDB OUT_DIR"
 
 Ray-traced shadows differ from shadow maps by design, so the threshold is lower than for the
-rasteriser (35 dB; measured 39-42 dB during development). Writes OUT_DIR/report.json; exits 1 on failure.
+rasteriser (35 dB; measured 36.2 dB for surface_soft, 44.6 for cartoon_full in 0.3.0rc1 and 0.3.0b2). Writes OUT_DIR/report.json; exits 1 on failure.
 """
 import json, os, sys
 import numpy as np
@@ -15,7 +15,7 @@ pdb, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)
 rows = []
 for name, setup in [("surface_soft", "surface; lighting soft"), ("cartoon_full", "cartoon; lighting full"),
-                    ("sticks_simple_depthcue", "show atoms; style stick; lighting simple")]:
+                    ("sticks_simple_depthcue", "show atoms; style stick; cartoon hide; lighting simple")]:
     run(session, f"close; open {pdb}; set bgColor white; {setup}; view")
     run(session, f"save {out}/{name}_gl.png width 400 height 300 supersample 3")
     r = dict(case=name)
@@ -29,6 +29,24 @@ for name, setup in [("surface_soft", "surface; lighting soft"), ("cartoon_full",
     except Exception as e:
         r.update(ok=False, error=str(e)[:300])
     rows.append(r); print(json.dumps(r), flush=True)
+# Features the ray tracer does not reproduce must be refused, never rendered wrongly.
+for name, setup in [("refuse_clip_plane", "surface; clip near -3 position #1"),
+                    ("refuse_transparency", "surface; transparency 50 surfaces"),
+                    ("refuse_silhouettes", "surface; graphics silhouettes true"),
+                    ("refuse_ribbon_tethers", "show atoms; style stick"),   # tethers are 50% transparent
+                    ("refuse_label", "label #1:10-12 onTop false")]:
+    target = f"{out}/{name}.png"
+    r = dict(case=name)
+    try:
+        run(session, f"close; clip off; graphics silhouettes false; open {pdb}; view; {setup}")
+        run(session, f"rocm save {target} width 300 supersample 2 method rt")
+        r.update(ok=False, error="ray-traced image was saved")
+    except Exception as e:
+        r.update(ok=not os.path.exists(target) and ("does not reproduce" in str(e) or "content the GPU renderer" in str(e)),
+                 error=str(e)[:200])
+    rows.append(r); print(json.dumps(r), flush=True)
+run(session, "clip off; graphics silhouettes false")
+
 # Guard: a HIP RT kernel that silently traces nothing (seen once with a cache being written by another
 # process) must be refused, not saved. Simulate it by blanking the ray-traced buffer.
 import chimerax.rocm.raytrace as rt

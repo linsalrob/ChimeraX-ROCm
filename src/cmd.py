@@ -28,11 +28,18 @@ def rocm_save(session, filename, width=None, height=None, supersample=3, transpa
         session.logger.warning(f"rocm save: OMITTING unsupported content: {reasons}")
     if method == 'rt':
         from . import raytrace
-        img, st = raytrace.render_image(session, width, height, supersample, transparent_background)
+        try:
+            img, st = raytrace.render_image(session, width, height, supersample, transparent_background,
+                                            allow_unsupported=allow_unsupported, ortho_sampling=ortho_sampling)
+        except scene.UnsupportedScene as e:
+            from chimerax.core.errors import UserError
+            raise UserError(f"rocm save: {e}")
     else:
         img, st = scene.render_image(session, width, height, supersample, transparent_background,
                                      extracted=extracted, ortho_sampling=ortho_sampling)
     filename = os.path.expanduser(filename)
+    if _writer is not None:
+        _writer.wait_path(filename)
     img.save(filename, None if os.path.splitext(filename)[1] else 'PNG')
     if not quiet:
         msg = (f"rocm save {filename}: {st['size'][0]}x{st['size'][1]} supersample {supersample}, "
@@ -72,7 +79,10 @@ class _AsyncWriter:
       * atomic: each image is encoded into a temporary file in the destination directory and
         renamed over the target (os.replace), so a reader or a killed process never sees a
         partial PNG at the target path;
-      * ordered per path: a second save to a path that is still pending waits for the first;
+      * ordered per path: a second save to a path that is still pending waits for the first, and
+        a synchronous write to that path (OpenGL fallback, `rocm save`) waits too (`wait_path`);
+      * private temporary files: created with mkstemp (O_EXCL, unpredictable name), so a file or
+        symlink planted in a shared destination directory is never followed;
       * failures propagate: an encoder/IO error is raised by the next save, `rocm wait`,
         `rocm backend off`, or before `movie encode`; at exit it is printed to stderr;
       * flushed before `movie encode`, `exit`/`quit`, `save session`/`close session`, at
@@ -90,7 +100,9 @@ class _AsyncWriter:
         self._pending = {}             # path -> future
         self._errors = []
         self._lock = threading.Lock()
-        self._counter = 0
+        mask = os.umask(0)
+        os.umask(mask)                 # permissions a plain save would give (mkstemp uses 0600)
+        self._mode = 0o666 & ~mask
         atexit.register(self._final_flush)
         self._handlers = []
         try:
@@ -119,6 +131,14 @@ class _AsyncWriter:
         if any(t.startswith(c) for c in self.FLUSH_BEFORE):
             self.flush()
 
+    def wait_path(self, path):
+        """Before any other write to `path`: wait for a pending asynchronous write to it, so the
+        later write is the one left on disk, and report any asynchronous failure."""
+        f = self._pending.pop(os.path.abspath(path), None)
+        if f is not None:
+            f.result()
+        self._raise_errors()
+
     def _raise_errors(self):
         with self._lock:
             errs, self._errors = self._errors, []
@@ -127,7 +147,7 @@ class _AsyncWriter:
             raise UserError("rocm backend: asynchronous image write failed: " + "; ".join(errs))
 
     def submit(self, img, path, fmt, kw):
-        import os
+        import tempfile
         self._raise_errors()                       # report earlier failures at the next save
         path = os.path.abspath(path)
         prev = self._pending.pop(path, None)
@@ -138,20 +158,24 @@ class _AsyncWriter:
             self._pending.pop(oldest).result()
         self._raise_errors()
         img = img.copy()
-        self._counter += 1
         d, base = os.path.split(path)
-        tmp = os.path.join(d, f".{base}.rocm-tmp-{os.getpid()}-{self._counter}")
         fmt = fmt or (os.path.splitext(base)[1][1:].upper() or "PNG")
+        mode = self._mode
 
         def work():
+            tmp = None
             try:
-                img.save(tmp, fmt, **kw)
+                fd, tmp = tempfile.mkstemp(prefix=f".{base}.", suffix=".rocm-tmp", dir=d)
+                with os.fdopen(fd, "wb") as f:
+                    os.fchmod(f.fileno(), mode)
+                    img.save(f, fmt, **kw)
                 os.replace(tmp, path)
             except Exception as e:
-                try:
-                    os.remove(tmp)
-                except OSError:
-                    pass
+                if tmp is not None:
+                    try:
+                        os.remove(tmp)
+                    except OSError:
+                        pass
                 with self._lock:
                     self._errors.append(f"{path}: {e}")
         self._pending[path] = self._pool.submit(work)
@@ -177,6 +201,8 @@ def _gpu_save_image(session, path, format_name=None, width=None, height=None, su
     have_gl = session.main_view.render is not None
 
     def fall_back(reason):
+        if _writer is not None:
+            _writer.wait_path(path)       # a queued GPU image must not overwrite this later write
         if _backend_fallback and have_gl:
             session.logger.info(f"rocm backend: {reason}; using the OpenGL renderer for {path}")
             return orig(session, path, format_name, width, height, supersample, pixel_size,
@@ -192,7 +218,8 @@ def _gpu_save_image(session, path, format_name=None, width=None, height=None, su
             return fall_back("unsupported content: " + ", ".join(extracted[2]["skipped"]))
         img, st = scene.render_image(session, width, height, supersample, transparent_background,
                                      extracted=extracted)          # backend default orthoSampling
-    except (scene.UnsupportedScene, RuntimeError, OSError) as e:
+    except (scene.UnsupportedScene, RuntimeError, OSError, ValueError) as e:
+        # ValueError: geometry rejected by the host-side validation in renderer.py
         # OSError: library or HIP runtime not loadable (e.g. not on a GPU node)
         return fall_back(str(e))
     from os.path import dirname, exists
@@ -207,7 +234,7 @@ def _gpu_save_image(session, path, format_name=None, width=None, height=None, su
     if _writer is not None:
         _writer.submit(img, path, format_name, kw)
     else:
-        img.save(path, format_name, **kw)
+        img.save(path, format_name, **kw)       # (no writer: nothing can be pending)
     session._rocm_last_stats = st
     session.logger.info(f"rocm backend: {path} {st['size'][0]}x{st['size'][1]} supersample {supersample} "
                         f"({st['triangles']} triangles, GPU {st['gpu_ms']['total']:.0f} ms)")
@@ -233,7 +260,7 @@ def _install_image_rgba(session):
                     reason = "unsupported content: " + ", ".join(ex[2]["skipped"])
                 else:
                     return scene.image_rgba(session, width, height, supersample, transparent_background)
-            except (scene.UnsupportedScene, RuntimeError, OSError) as e:
+            except (scene.UnsupportedScene, RuntimeError, OSError, ValueError) as e:
                 reason = str(e)
         if _backend_fallback and v.render is not None:
             session.logger.info(f"rocm backend: {reason}; image captured with OpenGL")
@@ -282,8 +309,11 @@ def rocm_backend(session, enable=True, fallback=True, compress_level=None, async
         session.logger.info("rocm backend on: image saves and movie frames use the HIP renderer"
                             + ("" if fallback else " (no OpenGL fallback)"))
     else:
+        # asyncSave belongs to the backend: turning the backend off flushes the writer and releases
+        # its threads, trigger handlers and exit hook; `rocm backend asyncSave true` starts a new one.
         if _writer is not None:
-            _writer.flush()
+            w, _writer = _writer, None
+            w.close()
         if _original_save_image is not None:
             ifs.save_image = _original_save_image
         _remove_image_rgba(session)

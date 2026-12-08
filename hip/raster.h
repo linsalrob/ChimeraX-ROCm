@@ -45,6 +45,8 @@ __global__ void k_expand_verts(const float* __restrict__ v, const float* __restr
   ov[3*idx+1] = m[4]*x + m[5]*y + m[6]*z + m[7];
   ov[3*idx+2] = m[8]*x + m[9]*y + m[10]*z + m[11];
   float a = n[3*j], b = n[3*j+1], c = n[3*j+2];
+  // 3x3 part of the placement, not its inverse transpose: what ChimeraX's vertex shader does
+  // (instance_placement * vec4(normal, 0)), so non-uniform scaling is lit identically.
   float nx = m[0]*a + m[1]*b + m[2]*c, ny = m[4]*a + m[5]*b + m[6]*c, nz = m[8]*a + m[9]*b + m[10]*c;
   float l = sqrtf(nx*nx + ny*ny + nz*nz); l = l > 0.f ? 1.f / l : 0.f;
   on[3*idx] = nx * l; on[3*idx+1] = ny * l; on[3*idx+2] = nz * l;
@@ -65,7 +67,9 @@ __global__ void k_expand_tris(const int32_t* __restrict__ t, int nt, int nv, int
   bool transp = amin < 253;                              // ChimeraX opaque pass keeps alpha >= 0.99
   int f = mflags & (F_UNLIT | F_NOSHADOW | F_NOMS | F_NODC | F_NOCLIP);
   if (transp) f |= F_TRANSP;
-  if (cast && !transp) f |= F_CAST;                     // material.transparent_cast_shadows = False
+  // cast: 0 none, 1 opaque triangles (material.transparent_cast_shadows False, the default),
+  // 2 all triangles (transparent_cast_shadows True: ChimeraX draw_depth(opaque_only=False))
+  if (cast == 2 || (cast && !transp)) f |= F_CAST;
   oflag[idx] = (uint8_t)f;
 }
 
@@ -209,6 +213,7 @@ __device__ void raster_tri(f3 a, f3 b, f3 c, unsigned t, const Proj& pr, int W, 
       if (w0 < 0.f || w1 < 0.f || w2 < 0.f) continue;
       float depth = pr.ortho ? -(w0*a.z + w1*b.z + w2*c.z) : 1.0f / (w0*iza + w1*izb + w2*izc);
       if (depth < P.near_clip * (1.f - 1e-6f)) continue;          // per-fragment near clip (GL)
+      if (P.far_clip > P.near_clip && depth > P.far_clip * (1.f + 1e-6f)) continue;   // far clip (GL)
       if (doclip) {
         f3 o, d; pixel_ray(pr, px, py, o, d);
         f3 pc = pr.ortho ? mk(o.x, o.y, -depth) : mul(d, depth);   // d.z = -1

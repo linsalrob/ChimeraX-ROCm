@@ -51,6 +51,7 @@ struct KP {
   float key_dir[3], kd[3], ks[3], fill_dir[3], fd[3], amb[3], spec_exp;
   int key_shadow; int ms_count; float eps;
   int depth_cue; float dc_start, dc_end, dc_col[3];
+  float near_clip, far_clip;
 };
 __device__ inline float3 mk3(float a, float b, float c) { return make_float3(a, b, c); }
 __device__ inline float dot3(float3 a, float3 b) { return a.x*b.x + a.y*b.y + a.z*b.z; }
@@ -82,7 +83,12 @@ extern "C" __global__ void ShadeKernel(hiprtGeometry geom, KP p, const float* __
   if (p.ortho) { oc = mk3(px, py, 0.f); dc = mk3(0.f, 0.f, -1.f); } else { oc = mk3(0.f, 0.f, 0.f); dc = nrm(mk3(px, py, -1.f)); }
   hiprtRay ray;
   ray.origin = c2s_vec(p.cam, oc) + mk3(p.cam[3], p.cam[7], p.cam[11]);
-  ray.direction = c2s_vec(p.cam, dc); ray.minT = 0.f; ray.maxT = 1e30f;
+  ray.direction = c2s_vec(p.cam, dc);
+  // Near/far planes as in GL: eye-space depth along -z is t * -dc.z (dc normalised), so hits
+  // nearer than near_clip or farther than far_clip are not seen (the next hit behind is).
+  float dz = -dc.z;
+  ray.minT = p.near_clip > 0.f ? p.near_clip / dz : 0.f;
+  ray.maxT = p.far_clip > p.near_clip ? p.far_clip / dz : 1e30f;
   hiprtGeomTraversalClosest tr(geom, ray);
   hiprtHit hit = tr.getNextHit();
   size_t pix = (size_t)y * p.W + x;
@@ -116,6 +122,7 @@ struct KP {
   float key_dir[3], kd[3], ks[3], fill_dir[3], fd[3], amb[3], spec_exp;
   int key_shadow; int ms_count; float eps;
   int depth_cue; float dc_start, dc_end, dc_col[3];
+  float near_clip, far_clip;
 };
 
 extern "C" {
@@ -133,10 +140,27 @@ int hrt_render(const float* verts, const float* normals, const uint8_t* colors, 
   int ss = p.supersample < 1 ? 1 : p.supersample, W = p.width * ss, H = p.height * ss;
   HIPCHK(hipInit(0)); HIPCHK(hipSetDevice(0));
   hipDevice_t dev; HIPCHK(hipDeviceGet(&dev, 0));
-  hipCtx_t ctx; HIPCHK(hipDevicePrimaryCtxRetain(&ctx, dev));
+  // Everything acquired below is released by R's destructor on every return path, success or error,
+  // so a failed render (or a retry after one) does not leak GPU memory, events or contexts.
+  struct Res {
+    hipDevice_t dev; bool ctx_retained = false;
+    hiprtContext rt = nullptr; hiprtGeometry geom = nullptr;
+    std::vector<void*> mem; std::vector<hipEvent_t> ev;
+    ~Res() {
+      if (geom) (void)hiprtDestroyGeometry(rt, geom);
+      if (rt) (void)hiprtDestroyContext(rt);
+      for (void* m : mem) (void)hipFree(m);
+      for (hipEvent_t e : ev) (void)hipEventDestroy(e);
+      if (ctx_retained) (void)hipDevicePrimaryCtxRelease(dev);
+    }
+  } R; R.dev = dev;
+  auto dmalloc = [&R](auto** p, size_t n) { hipError_t e = hipMalloc((void**)p, n ? n : 4); if (e == hipSuccess) R.mem.push_back((void*)*p); return e; };
+  auto evcreate = [&R](hipEvent_t* e) { hipError_t r = hipEventCreate(e); if (r == hipSuccess) R.ev.push_back(*e); return r; };
+  hipCtx_t ctx; HIPCHK(hipDevicePrimaryCtxRetain(&ctx, dev)); R.ctx_retained = true;
   if (!ctx) { snprintf(g_err, sizeof(g_err), "null HIP context"); return -1; }
   hiprtContextCreationInput ci{}; ci.ctxt = (hiprtApiCtx)ctx; ci.device = (hiprtApiDevice)dev; ci.deviceType = hiprtDeviceAMD;
-  hiprtContext rt; RTCHK(hiprtCreateContext(HIPRT_API_VERSION, ci, rt));
+  RTCHK(hiprtCreateContext(HIPRT_API_VERSION, ci, R.rt));
+  hiprtContext rt = R.rt;
   RTCHK(hiprtSetLogLevel(rt, hiprtLogLevelError));
   // Persistent kernel cache (the first hiprtc compile of the trace and BVH kernels takes ~40 s).
   if (const char* cd = getenv("CHIMERAX_ROCM_HIPRT_CACHE")) RTCHK(hiprtSetCacheDirPath(rt, cd));
@@ -153,9 +177,9 @@ int hrt_render(const float* verts, const float* normals, const uint8_t* colors, 
 
   // Upload geometry and build the BVH.
   float *dV, *dN, *dms; uint8_t* dC; uint32_t* dT; float4* dout;
-  HIPCHK(hipMalloc(&dV, 12 * (size_t)nv)); HIPCHK(hipMalloc(&dN, 12 * (size_t)nv)); HIPCHK(hipMalloc(&dC, 4 * (size_t)nv));
-  HIPCHK(hipMalloc(&dT, 12 * (size_t)nt)); HIPCHK(hipMalloc(&dms, 12 * (size_t)(ms_count + 1)));
-  HIPCHK(hipMalloc(&dout, 16 * (size_t)W * H));
+  HIPCHK(dmalloc(&dV, 12 * (size_t)nv)); HIPCHK(dmalloc(&dN, 12 * (size_t)nv)); HIPCHK(dmalloc(&dC, 4 * (size_t)nv));
+  HIPCHK(dmalloc(&dT, 12 * (size_t)nt)); HIPCHK(dmalloc(&dms, 12 * (size_t)(ms_count + 1)));
+  HIPCHK(dmalloc(&dout, 16 * (size_t)W * H));
   HIPCHK(hipMemcpy(dV, verts, 12 * (size_t)nv, hipMemcpyHostToDevice)); HIPCHK(hipMemcpy(dN, normals, 12 * (size_t)nv, hipMemcpyHostToDevice));
   HIPCHK(hipMemcpy(dC, colors, 4 * (size_t)nv, hipMemcpyHostToDevice)); HIPCHK(hipMemcpy(dT, tris, 12 * (size_t)nt, hipMemcpyHostToDevice));
   if (ms_count) HIPCHK(hipMemcpy(dms, ms_dir_cam, 12 * (size_t)ms_count, hipMemcpyHostToDevice));
@@ -165,8 +189,9 @@ int hrt_render(const float* verts, const float* normals, const uint8_t* colors, 
   hiprtGeometryBuildInput gi{}; gi.type = hiprtPrimitiveTypeTriangleMesh; gi.primitive.triangleMesh = mesh;
   hiprtBuildOptions bo; bo.buildFlags = hiprtBuildFlagBitPreferFastBuild;
   size_t tmpSize = 0; RTCHK(hiprtGetGeometryBuildTemporaryBufferSize(rt, gi, bo, tmpSize));
-  void* tmp; HIPCHK(hipMalloc(&tmp, tmpSize ? tmpSize : 4));
-  hiprtGeometry geom; RTCHK(hiprtCreateGeometry(rt, gi, bo, geom));
+  void* tmp; HIPCHK(dmalloc(&tmp, tmpSize));
+  RTCHK(hiprtCreateGeometry(rt, gi, bo, R.geom));
+  hiprtGeometry geom = R.geom;
   RTCHK(hiprtBuildGeometry(rt, hiprtBuildOperationBuild, gi, bo, tmp, 0, geom));
   HIPCHK(hipDeviceSynchronize());
   auto t3 = clk::now();
@@ -188,8 +213,9 @@ int hrt_render(const float* verts, const float* normals, const uint8_t* colors, 
   }
   k.spec_exp = p.specular_exponent; k.key_shadow = key_shadow; k.ms_count = ms_count; k.eps = eps;
   k.depth_cue = p.depth_cue; k.dc_start = p.depth_cue_start; k.dc_end = p.depth_cue_end;
+  k.near_clip = p.near_clip; k.far_clip = p.far_clip;
   void* args[] = {&geom, &k, &dV, &dN, &dC, &dT, &dms, &dout};
-  hipEvent_t e0, e1; HIPCHK(hipEventCreate(&e0)); HIPCHK(hipEventCreate(&e1));
+  hipEvent_t e0, e1; HIPCHK(evcreate(&e0)); HIPCHK(evcreate(&e1));
   HIPCHK(hipEventRecord(e0));
   HIPCHK(hipModuleLaunchKernel((hipFunction_t)func, (W + 7) / 8, (H + 7) / 8, 1, 8, 8, 1, 0, 0, args, nullptr));
   HIPCHK(hipEventRecord(e1)); HIPCHK(hipEventSynchronize(e1));
@@ -198,8 +224,9 @@ int hrt_render(const float* verts, const float* normals, const uint8_t* colors, 
   auto t4 = clk::now();
   if (tm) { tm->context_ms = ms(t0, t1); tm->compile_ms = ms(t1, t2); tm->build_ms = ms(t2, t3); tm->trace_ms = trace_ms;
             tm->total_ms = ms(t0, t4); tm->rays_per_sample = 1 + (key_shadow ? 1 : 0) + ms_count; }
-  RTCHK(hiprtDestroyGeometry(rt, geom)); RTCHK(hiprtDestroyContext(rt));
-  (void)hipFree(dV); (void)hipFree(dN); (void)hipFree(dC); (void)hipFree(dT); (void)hipFree(dms); (void)hipFree(dout); (void)hipFree(tmp);
+  // Destroy here to report teardown errors; clear R's handles first so a failure is not destroyed twice.
+  R.geom = nullptr; RTCHK(hiprtDestroyGeometry(rt, geom));
+  R.rt = nullptr; RTCHK(hiprtDestroyContext(rt));
   return 0;
 }
 }

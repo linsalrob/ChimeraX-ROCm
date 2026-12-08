@@ -54,7 +54,8 @@ def spheres(centers, radii, colors, subdiv):
 
 
 def cpu_reference_ids(V, F, params):
-    """Brute-force CPU ray casting of every pixel centre against every triangle (float64)."""
+    """Brute-force CPU ray casting of every pixel centre against every triangle (float64).
+    Hits count only between the near and far planes (eye depth = tt, since d.z = -1), as in GL."""
     W, H = params.width, params.height
     cam = np.array(params.camera, float).reshape(3, 4)
     R, t = cam[:, :3], cam[:, 3]
@@ -74,7 +75,7 @@ def cpu_reference_ids(V, F, params):
         q = np.cross(-A, e1)                                 # (T,3), ray independent
         v = np.einsum('rk,tk->rt', d[:, 0], q) * inv
         tt = np.einsum('tk,tk->t', e2, q)[None] * inv
-        hit = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (tt > 0)
+        hit = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (tt >= params.near_clip) & (tt <= params.far_clip)
         tt = np.where(hit, tt, np.inf)
         j = np.argmin(tt, axis=1)
         best_t[i0:i0 + 512] = tt[np.arange(len(j)), j]; best_id[i0:i0 + 512] = np.where(np.isinf(best_t[i0:i0 + 512]), -1, j)
@@ -110,6 +111,32 @@ report["validation"] = dict(
     coverage_mismatch=int((cov_g != cov_c).sum()))
 print("VALIDATION", report["validation"], flush=True)
 Image.fromarray(((sph_g != sph_c) * 255).astype(np.uint8)).save(f"{out}/validation_sphere_mismatch.png")
+
+# ---- 1b. near and far planes cutting through the scene -----------------------------------
+# Spheres span eye depths of about 15-21; these planes cut some open at the front (the inside shows)
+# and remove the far part of others, and whole spheres lie beyond the far plane.
+p.near_clip, p.far_clip = 15.5, 17.5
+gpu_ids = r.visibility(V, F, p)
+ref_ids, _ = cpu_reference_ids(V, F, p)
+unclipped = int(cov_c.sum())
+cov_g, cov_c = gpu_ids >= 0, ref_ids >= 0
+report["clip_validation"] = dict(
+    near_clip=15.5, far_clip=17.5, pixels=int(gpu_ids.size), coverage_gpu=int(cov_g.sum()),
+    coverage_cpu=int(cov_c.sum()), coverage_unclipped=unclipped,
+    triangle_id_mismatch=int((gpu_ids != ref_ids).sum()), coverage_mismatch=int((cov_g != cov_c).sum()))
+print("CLIP VALIDATION", report["clip_validation"], flush=True)
+
+# ---- 1c. invalid input is refused on the host, before any kernel runs --------------------
+bad = F.copy(); bad[0, 0] = len(V)                 # index one past the end
+refused = []
+for name, call in [("render", lambda: r.render(V, N, Cc, bad, p)), ("visibility", lambda: r.visibility(V, bad, p)),
+                   ("render_short_normals", lambda: r.render(V, N[:-1], Cc, F, p))]:
+    try:
+        call(); refused.append(dict(call=name, refused=False))
+    except ValueError as e:
+        refused.append(dict(call=name, refused=True, error=str(e)))
+report["input_validation"] = dict(cases=refused, all_refused=all(c["refused"] for c in refused))
+print("INPUT VALIDATION", report["input_validation"], flush=True)
 
 # ---- 2. lit image, small scene ----------------------------------------------------------
 p = chxhip.default_params(800, 600, 3)

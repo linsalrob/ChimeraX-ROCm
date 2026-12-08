@@ -23,6 +23,24 @@ for i in zipfile.ZipFile(w).infolist():
     print(f"{i.file_size:>10}  {i.filename}")
 PY
 python3 tools/check_licensing.py --wheel "$OUT"/*.whl
+# Shared libraries in the wheel and what they load. libchxhiprt.so links a locally built HIP RT
+# by absolute path, so it is only shipped when asked for (RELEASE_WITH_HIPRT=1).
+python3 - "$OUT" "${RELEASE_WITH_HIPRT:-0}" <<'PY' > "$OUT/LIBRARY_DEPENDENCIES.txt"
+import glob, subprocess, sys, tempfile, zipfile
+out, with_rt = sys.argv[1], sys.argv[2] == "1"
+w = zipfile.ZipFile(glob.glob(out + "/*.whl")[0])
+sos = [n for n in w.namelist() if n.endswith(".so")]
+if any(n.endswith("libchxhiprt.so") for n in sos) and not with_rt:
+    sys.exit("wheel contains libchxhiprt.so; rebuild with ./build_hip.sh (no --hiprt) or set RELEASE_WITH_HIPRT=1")
+with tempfile.TemporaryDirectory() as d:
+    for n in sos:
+        p = w.extract(n, d)
+        dyn = subprocess.run(["readelf", "-d", p], capture_output=True, text=True, check=True).stdout
+        print(n)
+        for line in dyn.splitlines():
+            if "(NEEDED)" in line or "(RUNPATH)" in line or "(RPATH)" in line:
+                print("   ", line.strip())
+PY
 git bundle create "$OUT/ChimeraX-ROCm-$VERSION.gitbundle" --all
 {
   echo "version: $VERSION"

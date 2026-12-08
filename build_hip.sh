@@ -23,6 +23,9 @@ fi
 $ROCM/bin/hipcc --offload-arch=$ARCH -O3 -fPIC -shared -std=c++17 -Wl,-rpath,$ROCM/lib \
     -o src/lib/libchxhip.so hip/chxhip.hip
 echo "built src/lib/libchxhip.so for $ARCH with $ROCM"
+# The optional HIP RT library is rebuilt only with --hiprt: never leave one from an earlier build
+# behind, where it would be packaged into the wheel (pyproject includes src/lib/*.so).
+[ "${1:-}" = "--hiprt" ] || rm -f src/lib/libchxhiprt.so
 if [ "${1:-}" = "--hiprt" ]; then
   H=$(cd "$2" && pwd)
   # Plain GCC: on Cray systems CMake otherwise picks the CC wrapper, which silently links

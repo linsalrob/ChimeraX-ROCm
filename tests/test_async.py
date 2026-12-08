@@ -57,9 +57,14 @@ run(session, "rocm wait")
 record("duplicate_path_order", same(f"{out}/dup.png", f"{out}/async/f07.png"))
 
 # 4. encoder failure propagates, leaves neither temp nor partial file
+import threading
 orig_save = Image.Image.save
+inject = [True]
 def failing_save(self, fp, *a, **k):
-    if "FAILME" in str(fp) or ".FAILME" in str(fp):
+    # The writer encodes into an open temporary file (mkstemp), so the target is not visible here:
+    # fail the first encode on a writer thread after FAILME.png is queued.
+    if inject[0] and threading.current_thread().name.startswith("rocm-png"):
+        inject[0] = False
         raise OSError("injected encoder failure")
     return orig_save(self, fp, *a, **k)
 Image.Image.save = failing_save
@@ -116,6 +121,30 @@ for f in files:
 tmps = glob.glob(f"{out}/kill/.*rocm-tmp*")
 record("kill_leaves_no_partial_targets", bad == 0 and len(files) > 0,
        f"{len(files)} target files, {bad} corrupt, {len(tmps)} leftover temp files (expected possible)")
+
+# 7. a queued GPU image never overwrites a later OpenGL fallback written to the same path
+run(session, "rocm backend on asyncSave true")
+scene(3); run(session, f"save {out}/order.png width 600 supersample 3")          # GPU, queued
+run(session, "label #1:10-12 onTop false")                                        # unsupported: falls back
+run(session, f"save {out}/order.png width 600 supersample 3")                     # OpenGL, synchronous
+run(session, "rocm wait")
+run(session, "rocm backend off")
+run(session, f"save {out}/order_ref.png width 600 supersample 3")                 # OpenGL reference
+record("fallback_after_async_same_path", same(f"{out}/order.png", f"{out}/order_ref.png"))
+run(session, "label delete")
+
+# 8. permissions of an asynchronously written file are those of a plain save (not mkstemp's 0600)
+mask = os.umask(0); os.umask(mask)
+mode = os.stat(f"{out}/async/f00.png").st_mode & 0o777
+record("async_file_mode", mode == 0o666 & ~mask, f"mode {oct(mode)}, umask {oct(mask)}")
+
+# 9. turning the backend off releases the writer (threads, handlers, exit hook)
+run(session, "rocm backend on asyncSave true"); scene(2)
+run(session, f"save {out}/off.png width 300 supersample 3")
+run(session, "rocm backend off")
+alive = [t.name for t in threading.enumerate() if t.name.startswith("rocm-png")]
+record("backend_off_releases_writer", rc._writer is None and not alive and os.path.exists(f"{out}/off.png"),
+       f"writer {rc._writer!r}, threads {alive}")
 
 run(session, "rocm backend off")
 ok = all(r["ok"] for r in rows)

@@ -93,6 +93,16 @@ import threading
 _gpu_lock = threading.Lock()      # the library keeps constant memory and an error string in globals
 
 
+def _validate(what, v, t, n=None, c=None):
+    """Host-side checks before anything reaches the GPU. An out-of-range index would make a kernel
+    read out of bounds, which aborts the process (no chance to fall back). Applied to every entry
+    point; the library repeats the index check (chx_scene_set_meshes)."""
+    if len(t) and (int(t.min()) < 0 or int(t.max()) >= len(v)):
+        raise ValueError("%s has triangle indices outside 0..%d" % (what, len(v) - 1))
+    if (n is not None and len(n) != len(v)) or (c is not None and len(c) != len(v)):
+        raise ValueError("%s: vertices, normals and vertex colours differ in length" % what)
+
+
 class Renderer:
     def __init__(self, libpath=None):
         self.lib = C.CDLL(libpath or library_path())
@@ -121,21 +131,28 @@ class Renderer:
         except AttributeError:
             self.shading_model = "chimerax"         # libraries before 0.3.0
 
+    def _call(self, fn, *args):
+        """Every library call holds _gpu_lock: the library keeps render parameters, clip planes and
+        the last error in process-wide state, and ctypes releases the GIL during the call. The error
+        text is read under the same lock so it belongs to this call."""
+        with _gpu_lock:
+            if fn(*args) != 0:
+                raise RuntimeError(self.lib.chx_last_error().decode())
+
     def device_info(self):
         buf = C.create_string_buffer(512)
-        if self.lib.chx_device_info(buf, 512) != 0:
-            raise RuntimeError(self.lib.chx_last_error().decode())
+        self._call(self.lib.chx_device_info, buf, 512)
         return buf.value.decode()
 
     def render(self, vertices, normals, colors, triangles, params):
-        v = np.ascontiguousarray(vertices, np.float32)
-        n = np.ascontiguousarray(normals, np.float32)
-        c = np.ascontiguousarray(colors, np.uint8)
-        t = np.ascontiguousarray(triangles, np.int32)
+        v = np.ascontiguousarray(vertices, np.float32).reshape(-1, 3)
+        n = np.ascontiguousarray(normals, np.float32).reshape(-1, 3)
+        c = np.ascontiguousarray(colors, np.uint8).reshape(-1, 4)
+        t = np.ascontiguousarray(triangles, np.int32).reshape(-1, 3)
+        _validate("render", v, t, n, c)
         out = np.zeros((params.height, params.width, 4), np.uint8)
         tm = ChxTimings()
-        if self.lib.chx_render(v, n, c, t, len(v), len(t), C.byref(params), out, C.byref(tm)) != 0:
-            raise RuntimeError(self.lib.chx_last_error().decode())
+        self._call(self.lib.chx_render, v, n, c, t, len(v), len(t), C.byref(params), out, C.byref(tm))
         return out, tm.as_dict()     # out row 0 = top of image
 
     @staticmethod
@@ -152,12 +169,8 @@ class Renderer:
             ic = None if ic is None else np.ascontiguousarray(ic, np.uint8)
             if vc is None and (ic is None or len(ic) != len(inst)):
                 raise ValueError("mesh %d needs vertex_colors or one instance colour per instance" % i)
-            # An out-of-range index would make a GPU kernel read out of bounds, which aborts the
-            # process (no chance to fall back); validate on the host before upload.
-            if len(t) and (int(t.min()) < 0 or int(t.max()) >= len(v)):
-                raise ValueError("mesh %d has triangle indices outside 0..%d" % (i, len(v) - 1))
-            if len(n) != len(v) or (vc is not None and len(vc) != len(v)):
-                raise ValueError("mesh %d: vertices, normals and vertex colours differ in length" % i)
+            _validate("mesh %d" % i, v.reshape(-1, 3), t.reshape(-1, 3), n.reshape(-1, 3),
+                      None if vc is None else vc.reshape(-1, 4))
             keep += [v, n, t, inst, vc, ic]
             arr[i] = ChxMesh(v.ctypes.data, n.ctypes.data, None if vc is None else vc.ctypes.data,
                              t.ctypes.data, len(v), len(t), len(inst), inst.ctypes.data,
@@ -173,18 +186,15 @@ class Renderer:
         out = np.zeros((params.height, params.width, 4), np.uint8)
         tm = ChxTimings()
         sp = C.byref(shadow) if shadow is not None else None
-        with _gpu_lock:
-            rc = self.lib.chx_render_meshes(arr, len(meshes), C.byref(params), sp, out, C.byref(tm))
-        if rc != 0:
-            raise RuntimeError(self.lib.chx_last_error().decode())
+        self._call(self.lib.chx_render_meshes, arr, len(meshes), C.byref(params), sp, out, C.byref(tm))
         return out, tm.as_dict()
 
     def visibility(self, vertices, triangles, params):
-        v = np.ascontiguousarray(vertices, np.float32)
-        t = np.ascontiguousarray(triangles, np.int32)
+        v = np.ascontiguousarray(vertices, np.float32).reshape(-1, 3)
+        t = np.ascontiguousarray(triangles, np.int32).reshape(-1, 3)
+        _validate("visibility", v, t)
         out = np.zeros((params.height, params.width), np.int32)
-        if self.lib.chx_visibility(v, t, len(v), len(t), C.byref(params), out) != 0:
-            raise RuntimeError(self.lib.chx_last_error().decode())
+        self._call(self.lib.chx_visibility, v, t, len(v), len(t), C.byref(params), out)
         return out
 
 
@@ -211,11 +221,11 @@ class GPUScene:
     def set_meshes(self, meshes, signature=None):
         arr, keep = Renderer._mesh_array(meshes)
         up, ex = C.c_float(), C.c_float()
-        with _gpu_lock:
-            rc = self.r.lib.chx_scene_set_meshes(self.handle, arr, len(meshes), C.byref(up), C.byref(ex))
-        if rc != 0:
+        try:
+            self.r._call(self.r.lib.chx_scene_set_meshes, self.handle, arr, len(meshes), C.byref(up), C.byref(ex))
+        except RuntimeError:
             self.signature = None
-            raise RuntimeError(self.r.lib.chx_last_error().decode())
+            raise
         self.signature = signature
         self.last_upload_ms, self.last_expand_ms = up.value, ex.value
 
@@ -223,14 +233,12 @@ class GPUScene:
         out = np.zeros((params.height, params.width, 4), np.uint8)
         tm = ChxTimings()
         sp = C.byref(shadow) if shadow is not None else None
-        with _gpu_lock:
-            rc = self.r.lib.chx_scene_render(self.handle, C.byref(params), sp, out, C.byref(tm))
-        if rc != 0:
-            raise RuntimeError(self.r.lib.chx_last_error().decode())
+        self.r._call(self.r.lib.chx_scene_render, self.handle, C.byref(params), sp, out, C.byref(tm))
         return out, tm.as_dict()
 
     def __del__(self):
         try:
-            self.r.lib.chx_scene_destroy(self.handle)
+            with _gpu_lock:
+                self.r.lib.chx_scene_destroy(self.handle)
         except Exception:
             pass

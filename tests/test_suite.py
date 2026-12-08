@@ -85,6 +85,8 @@ CASES = [
     ('near_plane_inside', 'psnr', lambda: struct('surface; zoom 6'), 38),
     # per-drawing attributes
     ('unlit_drawing', 'psnr', lambda: (shapes(), set_attr('use_lighting', False, '#2')), 40),
+    ('transparent_cast_shadows', 'psnr', lambda: (struct('show atoms; style sphere; surface; transparency 60 surfaces; lighting shadows true'),
+                                                  setattr(session.main_view.material, 'transparent_cast_shadows', True)), 38),
     ('no_accept_shadow', 'psnr', lambda: (shapes(), run(session, 'lighting full'), set_attr('accept_multishadow', False, '#1'), set_attr('accept_shadow', False, '#1')), 40),
     # background
     ('black_background', 'psnr', lambda: struct('surface; set bgColor black'), 40),
@@ -142,6 +144,7 @@ for name, kind, setup, thr in CASES:
     rows.append(r)
     print(json.dumps(r), flush=True)
     run(session, 'close all; clip off; rocm backend off')
+    session.main_view.material.transparent_cast_shadows = False
 if tiles:
     W = max(t.width for t in tiles); m = Image.new('RGB', (W, sum(t.height for t in tiles)), 'white'); y = 0
     for t in tiles:
