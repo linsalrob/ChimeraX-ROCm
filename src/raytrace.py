@@ -118,11 +118,26 @@ def _python():
     return found[0]
 
 
+def _exchange_dir(need):
+    """Where to put the worker's input and output files: /dev/shm (memory) when it has room for
+    them with a margin, otherwise ordinary temporary storage. A $TMPDIR set by the user is always
+    respected. Returns None for tempfile's default."""
+    if os.environ.get("TMPDIR"):
+        return None
+    try:
+        st = os.statvfs("/dev/shm")
+        if os.access("/dev/shm", os.W_OK) and st.f_bavail * st.f_frsize > 1.5 * need + (64 << 20):
+            return "/dev/shm"
+    except OSError:
+        pass
+    return None
+
+
 def _run_hrt(libpath, hiprt_lib, cache, arrays, params, shape):
     """Render in a worker process whose working directory is the HIP RT cache directory (HIP RT
     writes part of its cache to ./cache). Returns (rc, error text, float RGBA samples, timings)."""
-    shm = "/dev/shm" if os.access("/dev/shm", os.W_OK) else None
-    with tempfile.TemporaryDirectory(prefix="chimerax-rocm-rt-", dir=shm) as d:
+    need = int(np.prod(shape)) * 4 + sum(np.asarray(v).nbytes for v in arrays.values()) + len(bytes(params))
+    with tempfile.TemporaryDirectory(prefix="chimerax-rocm-rt-", dir=_exchange_dir(need)) as d:
         inp, outp, resp = (os.path.join(d, f) for f in ("in.npz", "out.f32", "result.json"))
         np.savez(inp, params=np.frombuffer(bytes(params), np.uint8), shape=np.array(shape[:2]), **arrays)
         buf = np.memmap(outp, np.float32, "w+", shape=shape)
