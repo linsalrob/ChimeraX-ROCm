@@ -3,6 +3,15 @@ message: "If you use this software, please cite it as below, and cite UCSF Chime
 title: "ChimeraX-ROCm: compute-native molecular visualisation on AMD Instinct accelerators"
 version: 0.4.1
 date-released: 2026-12-09
+doi: 10.5281/zenodo.25008812
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25008812
+    description: "Concept DOI: all versions (resolves to the latest)"
+  - type: doi
+    value: 10.5281/zenodo.25008813
+    description: "Version 0.4.1"
+repository-code: "https://github.com/linsalrob/ChimeraX-ROCm"
 license:
   - MIT
   - LGPL-2.1-only

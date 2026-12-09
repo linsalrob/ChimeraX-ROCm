@@ -1,5 +1,7 @@
 # ChimeraX-ROCm
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25008812.svg)](https://doi.org/10.5281/zenodo.25008812)
+
 Headless GPU rendering for [UCSF ChimeraX](https://www.rbvi.ucsf.edu/chimerax/) on AMD
 Instinct GPUs that have no graphics pipeline, such as the MI250X on Pawsey's Setonix. Images are
 rendered by a HIP compute rasteriser, with no OpenGL, EGL or Vulkan. It reproduces ChimeraX's own
@@ -180,6 +182,14 @@ ATTRIBUTION.md        third-party licences and attribution; CITATION.cff, CHANGE
 - One thread per triangle, so very large screen-space triangles are slow.
 - Tested only on MI250X (gfx90a), ROCm 7.0.1 and ChimeraX 1.13rc202611192222. Anything else is
   proposed compatibility, not tested.
+
+## Citing
+
+Please cite the archived release and UCSF ChimeraX. All versions of ChimeraX-ROCm are archived on
+Zenodo under the concept DOI [10.5281/zenodo.25008812](https://doi.org/10.5281/zenodo.25008812),
+which always resolves to the latest version; 0.4.1 is
+[10.5281/zenodo.25008813](https://doi.org/10.5281/zenodo.25008813). Citation details are in
+`CITATION.cff` (GitHub's "Cite this repository" button reads it).
 
 ## Licence
 
