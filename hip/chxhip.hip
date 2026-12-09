@@ -219,6 +219,16 @@ int chx_scene_set_meshes(void* sp, const ChxMesh* meshes, int nmesh, float* uplo
   return 0;
 }
 
+// Reject sizes whose supersampled pixel count would overflow the 32-bit arithmetic in the kernels.
+static int check_size(int w, int h, int ss) {
+  int64_t W = (int64_t)w * ss, H = (int64_t)h * ss;
+  if (w < 1 || h < 1 || ss < 1 || W > 65535 || H > 65535 || W * H > INT32_MAX) {
+    snprintf(g_err, sizeof(g_err), "invalid image size %dx%d with supersample %d", w, h, ss);
+    return -1;
+  }
+  return 0;
+}
+
 // Render the scene. sh may be NULL. out_rgba: width*height*4, row 0 = top.
 int chx_scene_render(void* sp, const ChxParams* prm, const ChxShadow* sh, uint8_t* out_rgba, ChxTimings* tm) {
   g_err[0] = 0;
@@ -227,6 +237,7 @@ int chx_scene_render(void* sp, const ChxParams* prm, const ChxShadow* sh, uint8_
   ChxParams p = *prm;
   if (p.num_clip_planes < 0 || p.num_clip_planes > 8) { snprintf(g_err, sizeof(g_err), "at most 8 clip planes"); return -1; }
   int ss = p.supersample < 1 ? 1 : p.supersample;
+  if (check_size(p.width, p.height, ss)) return -1;
   int W = p.width * ss, H = p.height * ss;
   size_t npix = (size_t)W * H;
   const int NEV = 10; hipEvent_t ev[NEV];
@@ -414,6 +425,7 @@ int chx_visibility(const float* verts, const int32_t* tris, int nv, int nt, cons
   Scene S;
   if (chx_scene_set_meshes(&S, &m, 1, nullptr, nullptr) != 0) return -1;
   ChxParams p = *prm;
+  if (check_size(p.width, p.height, 1)) return -1;
   int W = p.width, H = p.height; size_t npix = (size_t)W * H;
   HIPCHK(hipMemcpyToSymbol(HIP_SYMBOL(P), &p, sizeof(p)));
   Scratch X; float *dvc, *dnc; unsigned long long* dvis;

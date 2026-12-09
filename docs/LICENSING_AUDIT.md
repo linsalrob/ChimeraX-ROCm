@@ -46,6 +46,7 @@ floating-point rounding (job 54347372).
 | | `chx_depth_cue` (`mix(depth_cue_color, I, clamp(dim))`) | `fragmentShader.txt` 502–506 (within 428–512) | **T** |
 | | `k_silhouette`: test `nf·(d0−ds) < jump·(1−(1−nf)ds)·(1−(1−nf)d0)` and disc neighbourhood | `fragmentShader.txt` 81–95; `opengl.py` `Silhouette` 1876–1950 | **T** |
 | `hip/chimerax_shading_rt.h` | `chx_rt_shade` lighting, multishadow ambient (with shadow rays) and depth cue for HIP RT | `fragmentShader.txt` 428–512 | **T** |
+| | `chx_rt_light_products`: light colour products for HIP RT (host code; until 0.4.0 these were in the MIT `chxhiprt.cpp`, an error found in the 0.3.0b2 review) | `opengl.py` `_light_shader_parameter_values` 995–1033 | **T** |
 | `src/chimerax_shadows.py` | `shadow_params.stf()`: light frame `translation(center − r·ld)·orthonormal_frame(−ld)`, texture transform `translation((0.5,0.5,0))·scale((0.5/r,0.5/r,−0.5/r))·lvinv`, sub-texture transform | `opengl.py` `Shadow._shadow_transforms` 1590–1616 | **T** |
 | | multishadow tiling `d = ceil(sqrt(n))`, `s = size // d`, tile `(l % d, l // d)` | `opengl.py` `Multishadow.use_multishadow_map` 1675–1737 | **T** |
 | | `casts_shadow` (opaque, `casts_shadows`, `transparent_cast_shadows`) and `union_bounds` | `view.py` `_compute_shadowmaps` 609–631; `opengl.py` `_shadow_bounds` 1624–1635 | **T** |
@@ -60,6 +61,7 @@ floating-point rounding (job 54347372).
 | `hip/chxhip.hip` | `k_shade` (exact ray/triangle barycentrics, attribute interpolation, `gl_FrontFacing` rule, calls the shading model), host code, scene cache, C API | `gl_FrontFacing` is OpenGL semantics | O |
 | `hip/basic_shading.h` | generic Lambert/fog/outline model for the MIT-only build | written from textbook formulas; not ChimeraX-compatible | O |
 | `hip/chxhiprt.cpp` | HIP RT context, geometry, traversal and primary-ray kernel | HIP RT public API (MIT); not copied from HIP RT tests | O |
+| `src/hiprt_worker.py` | worker process that loads `libchxhiprt.so` and runs one render (0.4.0) | none | O |
 | `src/scene.py` | `extract_meshes`, `flatten`, `view_params`, `image_size`, caching, `render_image`, `image_rgba`, overlay compositing | `image_size` reproduces `view.py` `_window_size_matching_aspect` 547–558 behaviour; extraction follows `drawing.py` semantics through public attributes | O/**S**/C |
 
 ### Other files

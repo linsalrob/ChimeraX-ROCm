@@ -80,6 +80,11 @@ git clone https://github.com/GPUOpen-LibrariesAndSDKs/HIPRT && git -C HIPRT chec
 export HIPRT_PATH=$PWD/HIPRT              # HIP RT compiles its kernels at run time
 ```
 
+`HIPRT_PATH` must be the tree that `--hiprt` built: from 0.4.0 the HIP RT library
+(`HIPRT/dist/bin/Release/libhiprt*.so`) is loaded from there at run time rather than through a path
+recorded in `libchxhiprt.so`. Each ray-traced render runs in a worker process started with
+ChimeraX's own Python, with the cache directory as its working directory.
+
 The first `rocm save ... method rt` compiles kernels for about 40 s. They are then cached in
 `$CHIMERAX_ROCM_HIPRT_CACHE` (default `~/.cache/ChimeraX-ROCm/hiprt`).
 

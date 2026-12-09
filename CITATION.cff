@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below, and cite UCSF ChimeraX."
 title: "ChimeraX-ROCm: compute-native molecular visualisation on AMD Instinct accelerators"
-version: 0.3.0b2
+version: 0.4.0
 date-released: 2026-12-09
 license:
   - MIT

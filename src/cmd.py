@@ -103,7 +103,8 @@ class _AsyncWriter:
         mask = os.umask(0)
         os.umask(mask)                 # permissions a plain save would give (mkstemp uses 0600)
         self._mode = 0o666 & ~mask
-        atexit.register(self._final_flush)
+        self._failed_at_exit = False
+        atexit.register(self._atexit)
         self._handlers = []
         try:
             self._handlers = [(session.triggers, session.triggers.add_handler('app quit', lambda *a: self._final_flush())),
@@ -124,7 +125,7 @@ class _AsyncWriter:
                 except Exception:
                     pass
             self._handlers = []
-            atexit.unregister(self._final_flush)
+            atexit.unregister(self._atexit)
 
     def _before_command(self, trigger, cmd_text):
         t = (cmd_text or "").strip().lower()
@@ -187,11 +188,28 @@ class _AsyncWriter:
         self._raise_errors()
 
     def _final_flush(self):
+        """At shutdown ('app quit', then exit): write everything still pending. A failure found here
+        cannot be reported to a later command, so it is printed and ChimeraX exits with status 1."""
         try:
             self.flush()
         except Exception as e:
             import sys
-            print(str(e), file=sys.stderr)
+            print(f"ChimeraX-ROCm: {e}", file=sys.stderr, flush=True)
+            self._failed_at_exit = True
+
+    def _atexit(self):
+        self._final_flush()
+        if self._failed_at_exit:
+            # The process is already exiting with status 0 (SystemExit, or ChimeraX's --exit) and an
+            # exit hook cannot change that, so end the process here with status 1. Exit hooks
+            # registered before this one (ChimeraX start-up) do not run on this failure path.
+            import sys
+            for f in (sys.stdout, sys.stderr):
+                try:
+                    f.flush()
+                except Exception:
+                    pass
+            os._exit(1)
 
 
 def _gpu_save_image(session, path, format_name=None, width=None, height=None, supersample=3,
@@ -295,12 +313,16 @@ def rocm_backend(session, enable=True, fallback=True, compress_level=None, async
         _compress_level = compress_level
     if ortho_sampling is not None:
         scene.DEFAULT_ORTHO_SAMPLING = ortho_sampling
+    write_error = None          # a pending asynchronous failure; reported after the state change
     if async_save is not None:
         if async_save and _writer is None:
             _writer = _AsyncWriter(session)
         elif not async_save and _writer is not None:
             w, _writer = _writer, None
-            w.close()
+            try:
+                w.close()
+            except Exception as e:
+                write_error = e
     if enable:
         if _original_save_image is None:
             _original_save_image = ifs.save_image
@@ -313,11 +335,16 @@ def rocm_backend(session, enable=True, fallback=True, compress_level=None, async
         # its threads, trigger handlers and exit hook; `rocm backend asyncSave true` starts a new one.
         if _writer is not None:
             w, _writer = _writer, None
-            w.close()
+            try:
+                w.close()               # releases its threads and hooks even if a write failed
+            except Exception as e:
+                write_error = write_error or e
         if _original_save_image is not None:
             ifs.save_image = _original_save_image
         _remove_image_rgba(session)
         session.logger.info("rocm backend off")
+    if write_error is not None:
+        raise write_error
 
 
 def rocm_wait(session):
@@ -336,9 +363,14 @@ rocm_backend_desc = CmdDesc(optional=[('enable', BoolArg)],
                             synopsis='use the HIP renderer for ordinary image saves')
 
 
-def rocm_export(session, filename, width=None, height=None, supersample=3):
+def rocm_export(session, filename, width=None, height=None, supersample=3, allow_unsupported=False):
     """Write the flattened scene and the render parameters to a .npz file."""
+    from chimerax.core.errors import UserError
     meshes, sdrawings, stats = scene.extract_meshes(session)
+    skipped = {k: len(v) for k, v in stats["skipped"].items()}
+    if skipped and not allow_unsupported:
+        raise UserError("rocm export: the scene has content the GPU renderer does not draw and the "
+                        f"export would omit: {skipped} (allowUnsupported true to export without it)")
     V, N, Cc, T = scene.flatten(meshes)
     w, h = scene.image_size(session, width, height)
     p = scene.view_params(session, w, h, supersample)
@@ -347,11 +379,13 @@ def rocm_export(session, filename, width=None, height=None, supersample=3):
     np.savez_compressed(os.path.expanduser(filename), vertices=V, normals=N, colors=Cc, triangles=T,
                         params=np.array([params], dtype=object))
     session.logger.info(f"rocm export {filename}: {len(T)} triangles, {len(V)} vertices")
+    if skipped:
+        session.logger.warning(f"rocm export {filename}: omitted unsupported content {skipped}")
 
 
 rocm_export_desc = CmdDesc(required=[('filename', SaveFileNameArg)],
                            keyword=[('width', PositiveIntArg), ('height', PositiveIntArg),
-                                    ('supersample', PositiveIntArg)],
+                                    ('supersample', PositiveIntArg), ('allow_unsupported', BoolArg)],
                            synopsis='export the flattened scene for the standalone HIP renderer')
 
 

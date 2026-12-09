@@ -6,11 +6,11 @@ rendered by a HIP compute rasteriser, with no OpenGL, EGL or Vulkan. It reproduc
 lighting, key-light shadows, 64-direction multishadow ambient occlusion, single-layer
 transparency and silhouettes.
 
-Status: **0.3.0b2, public beta (pre-release).** Verified only on MI250X with ROCm 7.0.1 and a
+Status: **0.4.0, public beta.** Verified only on MI250X with ROCm 7.0.1 and a
 ChimeraX 1.13 release candidate; an independent install test and ChimeraX 1.12 are pending
 ([`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md)). Please report problems as GitHub issues. Matches ChimeraX 1.13's published images of
 all 45,754 PHROG_structures at a median of 59.7 dB PSNR (minimum 52.4 dB) with no fallbacks; passes
-34/34 feature tests, 17/17 cache-invalidation steps, 8/8 asynchronous-save tests and the HIP RT tests.
+36/36 feature tests, 17/17 cache-invalidation steps, 14/14 asynchronous-save tests and the HIP RT tests.
 On one MI250X GCD it is about 200× faster than llvmpipe on 8 cores for `lighting full`/`soft`
 images and for movie recording, 3× for small default-lit images, and 32× for a mixed 400-structure
 batch (repeated runs on distinct nodes; `docs/VALIDATION.md`). Tested only on MI250X
@@ -25,7 +25,7 @@ batch (repeated runs on distinct nodes; `docs/VALIDATION.md`). Tested only on MI
 | `rocm backend [true\|false] [fallback B] [compressLevel 0-9] [asyncSave B]` | Route ordinary `save image.png …` commands and movie frames (`View.image_rgba`) through the GPU. Existing scripts need no changes. |
 | `rocm save FILE [width W] [height H] [supersample N] [transparentBackground B] [method raster\|rt] [allowUnsupported B]` | Save a GPU-rendered image explicitly. Refuses if the scene contains anything the GPU path does not reproduce. |
 | `rocm wait` | Wait for asynchronous image writes. |
-| `rocm export FILE.npz` | Write the flattened scene and render parameters (for standalone use or debugging). |
+| `rocm export FILE.npz [allowUnsupported B]` | Write the flattened scene and render parameters (for standalone use or debugging). Refuses a scene with content the GPU path does not draw, unless `allowUnsupported true` (which omits it, with a warning). |
 | `rocm info` | Show the HIP device and what the GPU path would render. |
 
 Setting the environment variable `CHIMERAX_ROCM_BACKEND=1` turns `rocm backend on` at startup,
@@ -102,9 +102,15 @@ the same time, HIP RT can occasionally load a broken kernel and return success (
 processes). The bundle serialises each process's first render with a file lock and refuses any
 ray-traced image whose coverage differs from the rasteriser's by more than 10% in either direction,
 so such a failure raises an error rather than saving a wrong image. The coverage check cannot
-detect wrong colours or shading inside the covered area. HIP RT is run from its cache directory, so
-the process's working directory changes while a ray-traced render runs (other threads in the
-process are not protected from this). Warm the cache with one process before starting many.
+detect wrong colours or shading inside the covered area. Warm the cache with one process before
+starting many.
+
+From 0.4.0 each ray-traced render runs in a short-lived worker process (`hiprt_worker.py`) whose
+working directory is the cache directory, because HIP RT writes part of its cache to `./cache`, a
+path it does not let callers change. ChimeraX's own working directory is never changed, and a crash
+inside HIP RT ends the worker (the save fails with an error) instead of ChimeraX. The worker loads
+HIP RT's library from the built HIP RT tree in `$HIPRT_PATH` (`dist/bin/Release/libhiprt*.so`), so
+`libchxhiprt.so` no longer records the build machine's HIP RT path.
 
 ## Environment variables
 
@@ -122,12 +128,13 @@ Fetch the public inputs with `tests/data/fetch_test_data.sh` (checksums verified
 on one GPU in about 13 minutes (see `docs/INSTALL.md`):
 
 - `test_kernel.py`: exact visibility against a CPU ray caster;
-- `test_suite.py`: 34 cases covering geometry, colours, lighting presets, shadows, transparency,
+- `test_suite.py`: 36 cases covering geometry, colours, lighting presets, shadows, transparency,
   silhouettes, perspective and orthographic projection, clip planes, near-plane clipping,
-  per-drawing flags, labels and 2D overlays, and refusal/fallback for unsupported content. Each
+  per-drawing flags, labels and 2D overlays, and refusal/fallback for unsupported content (including `rocm export`). Each
   compares against ChimeraX's own `save` in the same session;
 - `test_cache.py`: no stale frames across scene changes (cached output must equal uncached);
-- `test_async.py`: bounded, atomic, ordered asynchronous saving, failure propagation, shutdown and kill;
+- `test_async.py`: bounded, atomic, ordered asynchronous saving, failure propagation, shutdown (a
+  write failure found at exit gives exit status 1) and kill;
 - `regress.py`: a structure directory, with a PSNR threshold.
 
 It exits non-zero on any failure.
@@ -158,7 +165,7 @@ install.sh            reproducible build + install + smoke test
 ATTRIBUTION.md        third-party licences and attribution; CITATION.cff, CHANGELOG.md
 ```
 
-## Known limitations (0.3.0rc1)
+## Known limitations (0.4.0)
 
 - Orthographic images reproduce two ChimeraX behaviours exactly: the view vector
   `normalize(eye-space position)` and the half-pixel supersample spread (see

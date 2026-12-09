@@ -5,8 +5,12 @@ Exact shadow rays for the key light and the multishadow directions instead of sh
 Requires libchxhiprt.so (built by build_hip.sh --hiprt) and a HIP RT 3.2.0 source checkout
 named by $HIPRT_PATH, because HIP RT compiles its kernels at run time with hiprtc.
 """
-import ctypes as C
+import glob
+import json
 import os
+import subprocess
+import sys
+import tempfile
 import time
 
 import numpy as np
@@ -14,11 +18,8 @@ import numpy as np
 from . import renderer as R
 from . import scene
 
-_lib = None
+_config = None
 _first_render_done = False
-# HIP RT is run from its cache directory (os.chdir, below), which affects every thread in the
-# process: serialise all HIP RT calls in this process so they never interleave.
-_chdir_lock = __import__("threading").Lock()
 
 
 def unsupported_features(stats, meshes, params, supersample):
@@ -72,15 +73,12 @@ class _CacheLock:
         self.f.close()
 
 
-class HrtTimings(C.Structure):
-    _fields_ = [(n, C.c_float) for n in ("context_ms", "compile_ms", "build_ms", "trace_ms", "total_ms")] + \
-               [("rays_per_sample", C.c_int32)]
-
-
 def _load():
-    global _lib
-    if _lib is not None:
-        return _lib
+    """Check the HIP RT set-up and return (libchxhiprt.so, HIP RT's libhiprt*.so, cache directory).
+    The libraries are loaded only in the worker process (hiprt_worker.py)."""
+    global _config
+    if _config is not None:
+        return _config
     from chimerax.core.errors import UserError
     libpath = os.environ.get("CHIMERAX_ROCM_HIPRT_LIBRARY",
                              os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib", "libchxhiprt.so"))
@@ -90,23 +88,75 @@ def _load():
     if not hiprt_path or not os.path.exists(os.path.join(hiprt_path, "hiprt", "hiprt_device.h")):
         # Without it HIP RT looks for its kernel sources in ".." and crashes (upstream issues #7, #55).
         raise UserError("method rt needs HIPRT_PATH set to a HIP RT 3.2.0 source checkout")
+    hiprt_lib = hiprt_library(hiprt_path)
+    if hiprt_lib is None:
+        raise UserError(f"method rt needs HIP RT built in HIPRT_PATH ({hiprt_path}/dist/bin/Release/libhiprt*.so; "
+                        "build_hip.sh --hiprt builds it)")
     cache = os.environ.setdefault("CHIMERAX_ROCM_HIPRT_CACHE",
                                   os.path.expanduser("~/.cache/ChimeraX-ROCm/hiprt"))
-    cache = os.environ["CHIMERAX_ROCM_HIPRT_CACHE"] = os.path.abspath(cache)     # we chdir there (below)
+    cache = os.environ["CHIMERAX_ROCM_HIPRT_CACHE"] = os.path.abspath(cache)   # the worker runs there
     os.makedirs(cache, exist_ok=True)
-    # hipew inside HIP RT dlopens libamdhip64.so.7 / libhiprtc.so.7 by bare soname; preload them.
-    rocm_lib = os.path.join(os.environ.get("CHIMERAX_ROCM_PATH", "/opt/rocm-7.0.1"), "lib")
-    C.CDLL(os.path.join(rocm_lib, "libamdhip64.so.7"), mode=C.RTLD_GLOBAL)
-    C.CDLL(os.path.join(rocm_lib, "libhiprtc.so.7"), mode=C.RTLD_GLOBAL)
-    lib = C.CDLL(libpath)
-    fp = np.ctypeslib.ndpointer
-    lib.hrt_last_error.restype = C.c_char_p
-    lib.hrt_render.argtypes = [fp(np.float32, flags="C"), fp(np.float32, flags="C"), fp(np.uint8, flags="C"),
-                               fp(np.uint32, flags="C"), C.c_int, C.c_int, C.POINTER(R.ChxParams),
-                               C.c_int, C.c_int, fp(np.float32, flags="C"), C.c_float, C.c_char_p,
-                               fp(np.float32, flags="C"), C.POINTER(HrtTimings)]
-    _lib = lib
-    return lib
+    _config = (os.path.abspath(libpath), hiprt_lib, cache)
+    return _config
+
+
+def hiprt_library(hiprt_path):
+    """HIP RT's shared library in a built HIP RT tree, or None."""
+    found = sorted(glob.glob(os.path.join(hiprt_path, "dist", "bin", "Release", "libhiprt*.so")))
+    return found[-1] if found else None
+
+
+def _python():
+    """A Python interpreter with numpy: ChimeraX's own (sys.executable may be the ChimeraX launcher)."""
+    exe = sys.executable
+    if os.path.basename(exe).startswith("python"):
+        return exe
+    # e.g. /usr/bin/chimerax -> /usr/lib/ucsf-chimerax/bin/ChimeraX, next to bin/python3.14
+    found = sorted(glob.glob(os.path.join(os.path.dirname(os.path.realpath(exe)), "python3*")))
+    if not found:
+        raise RuntimeError(f"no Python interpreter next to {exe} to run HIP RT in")
+    return found[0]
+
+
+def _exchange_dir(need):
+    """Where to put the worker's input and output files: /dev/shm (memory) when it has room for
+    them with a margin, otherwise ordinary temporary storage. A $TMPDIR set by the user is always
+    respected. Returns None for tempfile's default."""
+    if os.environ.get("TMPDIR"):
+        return None
+    try:
+        st = os.statvfs("/dev/shm")
+        if os.access("/dev/shm", os.W_OK) and st.f_bavail * st.f_frsize > 1.5 * need + (64 << 20):
+            return "/dev/shm"
+    except OSError:
+        pass
+    return None
+
+
+def _run_hrt(libpath, hiprt_lib, cache, arrays, params, shape):
+    """Render in a worker process whose working directory is the HIP RT cache directory (HIP RT
+    writes part of its cache to ./cache). Returns (rc, error text, float RGBA samples, timings)."""
+    need = int(np.prod(shape)) * 4 + sum(np.asarray(v).nbytes for v in arrays.values()) + len(bytes(params))
+    with tempfile.TemporaryDirectory(prefix="chimerax-rocm-rt-", dir=_exchange_dir(need)) as d:
+        inp, outp, resp = (os.path.join(d, f) for f in ("in.npz", "out.f32", "result.json"))
+        np.savez(inp, params=np.frombuffer(bytes(params), np.uint8), shape=np.array(shape[:2]), **arrays)
+        buf = np.memmap(outp, np.float32, "w+", shape=shape)
+        del buf
+        timeout = float(os.environ.get("CHIMERAX_ROCM_HIPRT_TIMEOUT", "900"))
+        worker = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hiprt_worker.py")
+        try:
+            pr = subprocess.run([_python(), "-I", worker, libpath, hiprt_lib, inp, outp, resp], cwd=cache, timeout=timeout,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+        except subprocess.TimeoutExpired:
+            return -1, f"HIP RT worker timed out after {timeout:.0f} s", None, {}
+        try:
+            with open(resp) as f:
+                res = json.load(f)
+        except (OSError, ValueError):
+            tail = " | ".join(pr.stdout.strip().splitlines()[-5:])
+            return -1, f"HIP RT worker failed (exit status {pr.returncode}): {tail}", None, {}
+        out = np.array(np.memmap(outp, np.float32, "r", shape=shape)) if res["rc"] == 0 else None
+        return res["rc"], res["error"], out, res["timings"]
 
 
 _warned = False
@@ -119,7 +169,7 @@ def render_image(session, width=None, height=None, supersample=3, transparent_ba
     geometry (transparency, clip planes, silhouettes, per-drawing flags) are always refused."""
     from PIL import Image
     global _warned
-    lib = _load()
+    _load()                              # UserError now if HIP RT is not set up
     if not _warned:
         _warned = True
         session.logger.warning("ChimeraX-ROCm: 'method rt' (HIP RT) is experimental. Results are checked "
@@ -142,33 +192,23 @@ def render_image(session, width=None, height=None, supersample=3, transparent_ba
     ms_dir = sh._keep[1] if nms else np.zeros(3, np.float32)
     eps = 1e-3 * shinfo.get("radius", 1.0)
     ss = max(supersample, 1)
-    buf = np.zeros((h * ss, w * ss, 4), np.float32)
-    tm = HrtTimings()
+    R._check_size(p)
+    libpath, hiprt_lib, cache = _load()
+    arrays = dict(V=np.ascontiguousarray(V, np.float32), N=np.ascontiguousarray(N, np.float32),
+                  C=np.ascontiguousarray(Cc, np.uint8), T=np.ascontiguousarray(T, np.uint32),
+                  ms_dir=np.ascontiguousarray(ms_dir, np.float32).reshape(-1),
+                  key_shadow=np.array(int(bool(lp.shadows))), nms=np.array(nms), eps=np.array(eps, np.float32))
+    shape = (h * ss, w * ss, 4)
     t1 = time.time()
-    def call():
-        # HIP RT writes part of its kernel cache to ./cache before hiprtSetCacheDirPath takes effect
-        # (seen with 3.2.0): run it from the cache directory so nothing lands in the user's directory.
-        with _chdir_lock:
-            cwd = os.getcwd()
-            os.chdir(os.environ["CHIMERAX_ROCM_HIPRT_CACHE"])
-            try:
-                rc = _hrt_render()
-                return rc, (lib.hrt_last_error().decode() if rc != 0 else "")   # error text of this call
-            finally:
-                os.chdir(cwd)
-
-    def _hrt_render():
-        return lib.hrt_render(V, N, Cc, np.ascontiguousarray(T, np.uint32), len(V), len(T), C.byref(p),
-                              int(bool(lp.shadows)), nms, np.ascontiguousarray(ms_dir, np.float32), eps,
-                              os.environ["HIPRT_PATH"].encode(), buf, C.byref(tm))
     global _first_render_done
-    if _first_render_done or os.environ.get("CHIMERAX_ROCM_HIPRT_NO_LOCK") == "1":   # testing only
-        rc, err = call()
+    first = not _first_render_done and os.environ.get("CHIMERAX_ROCM_HIPRT_NO_LOCK") != "1"   # testing only
+    if first:
+        with _CacheLock(cache):
+            rc, err, buf, tm = _run_hrt(libpath, hiprt_lib, cache, arrays, p, shape)
     else:
-        with _CacheLock(os.environ["CHIMERAX_ROCM_HIPRT_CACHE"]):
-            rc, err = call()
-        _first_render_done = rc == 0
+        rc, err, buf, tm = _run_hrt(libpath, hiprt_lib, cache, arrays, p, shape)
     if rc != 0:
+        _first_render_done = False
         raise RuntimeError(err)
     t2 = time.time()
     # Guard against a silently broken HIP RT kernel: when its kernel cache was being written by
@@ -186,13 +226,17 @@ def render_image(session, width=None, height=None, supersample=3, transparent_ba
     raster_cov = int(rst["gpu_ms"].get("covered_pixels", 0))
     stats["coverage_check"] = dict(rt=rt_cov, raster=raster_cov)
     if (raster_cov > 0 and rt_cov < 0.9 * raster_cov) or rt_cov > 1.1 * raster_cov + 0.001 * buf.shape[0] * buf.shape[1]:
+        _first_render_done = False      # keep holding the cache lock until a render passes this check
         raise RuntimeError(f"HIP RT result failed the coverage check ({rt_cov} samples hit, rasteriser "
                            f"{raster_cov}); the HIP RT kernel may not have loaded correctly")
+    if first:
+        _first_render_done = True
     rgba = np.clip(buf.reshape(h, ss, w, ss, 4).mean(axis=(1, 3)) * 255 + 0.5, 0, 255).astype(np.uint8)
     if stats.get("composite") or stats.get("overlays"):
         rgba = scene.composite_overlays(session, rgba, w, h, supersample, stats["composite"], transparent_background)
     img = Image.fromarray(rgba if transparent_background else np.ascontiguousarray(rgba[:, :, :3]))
     stats.update(extract_s=t1 - t0, render_s=t2 - t1, size=(w, h), supersample=supersample, shadows=shinfo,
-                 gpu_ms={"total": tm.total_ms, "context": tm.context_ms, "compile": tm.compile_ms,
-                         "bvh_build": tm.build_ms, "trace": tm.trace_ms, "rays_per_sample": tm.rays_per_sample})
+                 gpu_ms={"total": tm["total_ms"], "context": tm["context_ms"], "compile": tm["compile_ms"],
+                         "bvh_build": tm["build_ms"], "trace": tm["trace_ms"],
+                         "rays_per_sample": tm["rays_per_sample"]})
     return img, stats

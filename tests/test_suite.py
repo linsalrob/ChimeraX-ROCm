@@ -145,6 +145,22 @@ for name, kind, setup, thr in CASES:
     print(json.dumps(r), flush=True)
     run(session, 'close all; clip off; rocm backend off')
     session.main_view.material.transparent_cast_shadows = False
+# rocm export must not silently omit content the GPU path cannot draw (refuse, or omit with a warning).
+if not only:
+    r = dict(case='export_refuses_unsupported', kind='refuse')
+    npz = f'{out}/export_label.npz'
+    try:
+        struct('label #1:10-12 onTop false')
+        try:
+            run(session, f'rocm export {npz}')
+            r.update(ok=False, note='rocm export did not refuse')
+        except UserError as e:
+            run(session, f'rocm export {npz} allowUnsupported true')
+            r.update(ok='omit' in str(e) and os.path.exists(npz), note=str(e)[:160])
+    except Exception as e:
+        r.update(ok=False, note='exception: ' + str(e)[:300])
+    rows.append(r); print(json.dumps(r), flush=True)
+    run(session, 'close all; clip off; rocm backend off')
 if tiles:
     W = max(t.width for t in tiles); m = Image.new('RGB', (W, sum(t.height for t in tiles)), 'white'); y = 0
     for t in tiles:

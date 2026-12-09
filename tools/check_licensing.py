@@ -4,7 +4,9 @@
   python3 tools/check_licensing.py             every tracked file has an SPDX identifier or a REUSE.toml
                                                entry; LGPL files carry the UCSF notice; regression guards
                                                on the MIT/LGPL boundary (below)
-  python3 tools/check_licensing.py --wheel W   the wheel holds only bundle modules, libraries, legal files
+  python3 tools/check_licensing.py --wheel W [--with-hiprt]
+                                               the wheel holds exactly the committed bundle modules,
+                                               libchxhip.so (and libchxhiprt.so), and the legal files
   python3 tools/check_licensing.py --update-boundary-hashes
                                                after a reviewed change to an LGPL file
 
@@ -21,7 +23,13 @@ import fnmatch, hashlib, os, re, subprocess, sys, zipfile
 
 LGPL_FILES = {"hip/chimerax_shading.h", "hip/chimerax_shading_rt.h", "src/chimerax_shadows.py"}
 DERIVED_SYMBOLS = ["// reflect(Lk, N1)", "1.f / cosv", "float4 chx_rt_shade(", "def shadow_params", "def casts_shadow",
-                   "def depth_cue_range", "nf * (d0 - ds)", "0.25f * SH.ms_count", "0.25f * p.ms_count"]
+                   "def depth_cue_range", "nf * (d0 - ds)", "0.25f * SH.ms_count", "0.25f * p.ms_count",
+                   # light colour products (opengl.py _light_shader_parameter_values), as written in the
+                   # LGPL files; MIT files must call chx_rt_light_products / chx_shade_lit instead
+                   "p.diffuse_reflectivity * p.key_intensity", "p.specular_reflectivity * p.key_intensity",
+                   "p.diffuse_reflectivity * p.fill_intensity", "p.ambient_reflectivity * p.ambient_intensity",
+                   "P.key_intensity * P.diffuse_reflectivity", "P.key_intensity * P.specular_reflectivity",
+                   "P.fill_intensity * P.diffuse_reflectivity", "P.ambient_intensity * P.ambient_reflectivity"]
 
 
 HASH_FILE = "tools/lgpl_boundary.sha256"
@@ -125,23 +133,36 @@ def check_tree():
           f"(unchanged since review; {len(lgpl_function_names())} LGPL functions not redefined in MIT files)")
 
 
-def check_wheel(path):
-    ok = re.compile(r"^(chimerax/rocm/[A-Za-z_]+\.py|chimerax/rocm/lib/libchxhip(rt)?\.so|chimerax/rocm/legal/[^/]+"
-                    r"|chimerax_rocm-[^/]+\.dist-info/(licenses/)?[^/]+)$")
-    names = zipfile.ZipFile(path).namelist()
-    bad = [n for n in names if not ok.match(n)]
-    need = ["chimerax/rocm/legal/LICENSE", "chimerax/rocm/legal/NOTICE", "chimerax/rocm/legal/LGPL-2.1-only.txt",
-            "chimerax/rocm/legal/MIT.txt", "chimerax/rocm/chimerax_shadows.py"]
-    missing = [n for n in need if n not in names]
-    if bad or missing:
-        sys.exit(f"wheel check FAILED: unexpected {bad}; missing {missing}")
-    print(f"wheel check: {len(names)} entries, only bundle modules, libraries and legal files")
+def expected_wheel(version):
+    """The exact wheel contents, from the committed tree: every tracked bundle module, the
+    rasteriser library, the legal files that build_hip.sh copies, and the dist-info files."""
+    tracked = subprocess.run(["git", "ls-files"], capture_output=True, text=True, check=True).stdout.split()
+    names = {"chimerax/rocm/" + f[len("src/"):] for f in tracked if re.fullmatch(r"src/[A-Za-z_]+\.py", f)}
+    names.add("chimerax/rocm/lib/libchxhip.so")
+    legal = ["LICENSE", "NOTICE", "ATTRIBUTION.md"] + [os.path.basename(f) for f in tracked
+                                                       if re.fullmatch(r"LICENSES/[^/]+\.txt", f)]
+    names |= {"chimerax/rocm/legal/" + f for f in legal}
+    di = f"chimerax_rocm-{version}.dist-info/"
+    names |= {di + f for f in ("licenses/LICENSE", "licenses/NOTICE", "METADATA", "WHEEL", "top_level.txt", "RECORD")}
+    return names
+
+
+def check_wheel(path, with_hiprt=False):
+    version = re.search(r'__version__ = "([^"]+)"', open("src/__init__.py").read()).group(1)
+    need = expected_wheel(version)
+    if with_hiprt:
+        need.add("chimerax/rocm/lib/libchxhiprt.so")
+    names = set(zipfile.ZipFile(path).namelist())
+    extra, missing = sorted(names - need), sorted(need - names)
+    if extra or missing:
+        sys.exit(f"wheel check FAILED: unexpected {extra}; missing {missing}")
+    print(f"wheel check: {len(names)} entries, exactly the committed bundle modules, libraries and legal files")
 
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--update-boundary-hashes":
         update_hashes()
     elif len(sys.argv) > 2 and sys.argv[1] == "--wheel":
-        check_wheel(sys.argv[2])
+        check_wheel(sys.argv[2], with_hiprt="--with-hiprt" in sys.argv[3:])
     else:
         check_tree()

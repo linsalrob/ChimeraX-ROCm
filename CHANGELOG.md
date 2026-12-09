@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.4.0 (unreleased)
+
+Fixes from a second independent code review (OpenAI Codex, of 0.3.0b2, 9 December 2026); see
+`docs/CODE_AUDIT.md`.
+
+- **Licensing boundary:** the HIP RT light colour products (reflectivity × intensity × colour) were in
+  the MIT file `chxhiprt.cpp`, although the licensing audit classifies them as translated from
+  ChimeraX. They are now `chx_rt_light_products` in the LGPL-2.1-only `chimerax_shading_rt.h`, and
+  the licensing check detects them in MIT files.
+- **Mesh API:** `render_meshes` and `GPUScene.set_meshes` took the native vertex and triangle counts
+  from the arrays as given, so flat `(3n,)` arrays made the library read past the end of the
+  buffer. Every array is now reshaped and checked once, and the counts come from the checked arrays.
+- **Image size:** width × supersample and height × supersample are checked in Python and in both C
+  libraries before any 32-bit arithmetic (signed overflow was possible).
+- **HIP RT runs in a worker process** (`hiprt_worker.py`) with the cache directory as its working
+  directory, instead of changing ChimeraX's working directory for the whole process. A crash inside
+  HIP RT now fails the save instead of ending ChimeraX. `libchxhiprt.so` no longer has a run path to
+  the build machine's HIP RT; the worker loads HIP RT's library from `$HIPRT_PATH`.
+- HIP RT's first render keeps the cache lock until a render passes the coverage check (a refused
+  render no longer counts as a successful first use).
+- **Thread safety:** the cached upload-and-render sequence holds one lock, so concurrent callers
+  cannot render each other's geometry; `GPUScene` creation holds the library lock.
+- **Asynchronous saving:** a pending write failure no longer stops `rocm backend off` half way (the
+  save hooks are restored, then the error is reported); a write failure found only at exit makes
+  ChimeraX exit with status 1 instead of 0.
+- `rocm export` refuses scenes with content it would omit, unless `allowUnsupported true`.
+- **Release:** the wheel is built from an export of the committed tree; the wheel check requires the
+  exact expected contents; libraries with a run path outside ROCm are refused.
+- Tests: malformed-array and size cases for every mesh entry point, a blocking bounded-queue test,
+  backend-off-after-failure and exit-status tests, an export refusal case, and HIP RT worker checks.
+- Not changed: the key-light shadow direction is computed from the camera-relative light direction
+  even when lights do not move with the camera. This matches ChimeraX's own `opengl.py` (1531–1535),
+  so the images match ChimeraX.
+
 ## 0.3.0b2 (2026-12-09, public beta, pre-release)
 
 Fixes from an independent code review (OpenAI Codex, 9 December 2026); see `docs/CODE_AUDIT.md`.
