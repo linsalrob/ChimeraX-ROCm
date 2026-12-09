@@ -1,0 +1,11 @@
+{
+  "title": "ChimeraX-ROCm: compute-native molecular visualisation on AMD Instinct accelerators",
+  "upload_type": "software",
+  "description": "<p>A UCSF ChimeraX bundle that renders images headlessly with HIP compute kernels on AMD Instinct GPUs that have no graphics pipeline, such as the MI250X. ChimeraX itself is not included and must be obtained from UCSF under its own licence.</p>",
+  "creators": [
+    {"name": "Edwards, Robert A.", "affiliation": "Flinders University"}
+  ],
+  "license": "other-open",
+  "notes": "Licences: original code MIT; three files translated from UCSF ChimeraX (hip/chimerax_shading.h, hip/chimerax_shading_rt.h, src/chimerax_shadows.py) LGPL-2.1-only, so the compiled libchxhip.so is distributed under LGPL-2.1-only; documentation CC BY 4.0; data CC0 1.0. See LICENSE, NOTICE and LICENSES/ in the archive. If you use this software, please also cite UCSF ChimeraX.",
+  "keywords": ["UCSF ChimeraX", "molecular visualisation", "AMD Instinct", "ROCm", "HIP", "GPU rendering", "HPC"]
+}

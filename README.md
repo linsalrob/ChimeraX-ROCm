@@ -6,7 +6,7 @@ rendered by a HIP compute rasteriser, with no OpenGL, EGL or Vulkan. It reproduc
 lighting, key-light shadows, 64-direction multishadow ambient occlusion, single-layer
 transparency and silhouettes.
 
-Status: **0.4.0, public beta.** Verified only on MI250X with ROCm 7.0.1 and a
+Status: **0.4.1, public beta.** Verified only on MI250X with ROCm 7.0.1 and a
 ChimeraX 1.13 release candidate; an independent install test and ChimeraX 1.12 are pending
 ([`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md)). Please report problems as GitHub issues. Matches ChimeraX 1.13's published images of
 all 45,754 PHROG_structures at a median of 59.7 dB PSNR (minimum 52.4 dB) with no fallbacks; passes
@@ -165,7 +165,7 @@ install.sh            reproducible build + install + smoke test
 ATTRIBUTION.md        third-party licences and attribution; CITATION.cff, CHANGELOG.md
 ```
 
-## Known limitations (0.4.0)
+## Known limitations (0.4.1)
 
 - Orthographic images reproduce two ChimeraX behaviours exactly: the view vector
   `normalize(eye-space position)` and the half-pixel supersample spread (see
