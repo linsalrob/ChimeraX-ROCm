@@ -17,13 +17,15 @@ from .chimerax_shadows import casts_shadow, depth_cue_range, shadow_params  # no
 from ctypes import c_int as C_int
 
 _renderer = None
+_renderer_lock = __import__("threading").Lock()
 
 
 def gpu_renderer():
     global _renderer
-    if _renderer is None:
-        _renderer = R.Renderer()
-    return _renderer
+    with _renderer_lock:
+        if _renderer is None:
+            _renderer = R.Renderer()
+        return _renderer
 
 
 def update_scene(session):
@@ -310,6 +312,10 @@ def image_size(session, width, height):
 
 _gpu_scene = None
 _shape_generation = 0
+# The cached path is a sequence of library calls on one shared GPUScene (upload when the geometry
+# changed, then render): hold this lock across the whole sequence so that two threads cannot
+# interleave and render each other's geometry. (Each library call also takes renderer._gpu_lock.)
+_scene_lock = __import__("threading").Lock()
 _watched_view = None
 
 
@@ -374,25 +380,26 @@ def render_image(session, width=None, height=None, supersample=3, transparent_ba
         rgba, tm = gpu_renderer().render_meshes(meshes, p, sh)
         stats["geometry_cached"] = False
     else:
-        if _gpu_scene is None:
-            _gpu_scene = R.GPUScene(gpu_renderer())
-        sig = _geometry_signature(meshes)
-        reuse = sig == _gpu_scene.signature
-        if not reuse:
-            _gpu_scene.set_meshes(meshes, sig)
-        if sh is not None:
-            gid = hash(sig)
-            clip = bytes(p.clip_planes) + bytes(C_int(p.num_clip_planes))
-            if sh.key_enabled:
-                sh.key_cache_id = _hash64(gid, bytes(sh.key_stf), sh.key_size, sh.key_bias, clip)
-            if sh.ms_count:
-                sh.ms_cache_id = _hash64(gid, sh._keep[0].tobytes(), sh.ms_atlas, sh.ms_bias, clip)
-        rgba, tm = _gpu_scene.render(p, sh)
-        if not reuse:
-            tm["upload"] += _gpu_scene.last_upload_ms
-            tm["expand"] = _gpu_scene.last_expand_ms
-            tm["total"] += _gpu_scene.last_upload_ms + _gpu_scene.last_expand_ms
-        stats["geometry_cached"] = reuse
+        with _scene_lock:
+            if _gpu_scene is None:
+                _gpu_scene = R.GPUScene(gpu_renderer())
+            sig = _geometry_signature(meshes)
+            reuse = sig == _gpu_scene.signature
+            if not reuse:
+                _gpu_scene.set_meshes(meshes, sig)
+            if sh is not None:
+                gid = hash(sig)
+                clip = bytes(p.clip_planes) + bytes(C_int(p.num_clip_planes))
+                if sh.key_enabled:
+                    sh.key_cache_id = _hash64(gid, bytes(sh.key_stf), sh.key_size, sh.key_bias, clip)
+                if sh.ms_count:
+                    sh.ms_cache_id = _hash64(gid, sh._keep[0].tobytes(), sh.ms_atlas, sh.ms_bias, clip)
+            rgba, tm = _gpu_scene.render(p, sh)
+            if not reuse:
+                tm["upload"] += _gpu_scene.last_upload_ms
+                tm["expand"] = _gpu_scene.last_expand_ms
+                tm["total"] += _gpu_scene.last_upload_ms + _gpu_scene.last_expand_ms
+            stats["geometry_cached"] = reuse
     t2 = time.time()
     if stats.get("composite") or stats.get("overlays"):
         rgba = composite_overlays(session, rgba, w, h, supersample, stats["composite"], transparent_background)

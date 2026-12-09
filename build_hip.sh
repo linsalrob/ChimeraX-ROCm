@@ -34,7 +34,9 @@ if [ "${1:-}" = "--hiprt" ]; then
         -DCMAKE_CXX_COMPILER=$(command -v g++) -DCMAKE_C_COMPILER=$(command -v gcc) -S "$H" -B "$H/build-rocm"
   cmake --build "$H/build-rocm" -j 8
   LIB=$(ls "$H"/dist/bin/Release/libhiprt*.so | head -1)
+  # No run path to the HIP RT build tree (it would be this machine's path): at run time
+  # hiprt_worker.py loads libhiprt*.so from $HIPRT_PATH/dist/bin/Release before this library.
   $ROCM/bin/hipcc -O2 -fPIC -shared -std=c++17 -I"$H" -L"$(dirname "$LIB")" -l:$(basename "$LIB") \
-      -Wl,-rpath,"$(dirname "$LIB")" -Wl,-rpath,$ROCM/lib -o src/lib/libchxhiprt.so hip/chxhiprt.cpp
+      -Wl,-rpath,$ROCM/lib -o src/lib/libchxhiprt.so hip/chxhiprt.cpp
   echo "built src/lib/libchxhiprt.so; set HIPRT_PATH=$H when using 'method rt'"
 fi

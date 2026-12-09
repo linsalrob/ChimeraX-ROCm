@@ -146,6 +146,65 @@ alive = [t.name for t in threading.enumerate() if t.name.startswith("rocm-png")]
 record("backend_off_releases_writer", rc._writer is None and not alive and os.path.exists(f"{out}/off.png"),
        f"writer {rc._writer!r}, threads {alive}")
 
+# 10. bounded queue: with every encode held, the submission after max_pending must wait
+run(session, "rocm backend on asyncSave true"); scene(4)
+img = Image.fromarray(np.zeros((8, 8, 3), np.uint8))
+hold = threading.Event()
+def held_save(self, fp, *a, **k):
+    if threading.current_thread().name.startswith("rocm-png"):
+        hold.wait(60)
+    return orig_save(self, fp, *a, **k)
+Image.Image.save = held_save
+w = rc._writer
+os.makedirs(f"{out}/bound", exist_ok=True)
+done = []
+def submitter():
+    for i in range(w._max + 1):
+        w.submit(img, f"{out}/bound/b{i}.png", "PNG", {}); done.append(i)
+th = threading.Thread(target=submitter); th.start()
+time.sleep(2.0)
+blocked = th.is_alive() and len(done) == w._max
+hold.set(); th.join(60)
+Image.Image.save = orig_save
+run(session, "rocm wait")
+record("bounded_queue_blocks", blocked and len(done) == w._max + 1,
+       f"{len(done)} submissions returned while encodes were held (bound {w._max})")
+
+# 11. a pending write failure does not stop 'rocm backend off' half way: hooks restored, error reported
+import chimerax.image_formats.save as ifs
+inject[0] = True
+Image.Image.save = failing_save
+try:
+    run(session, f"save {out}/FAILME2.png width 300 supersample 3")
+    time.sleep(1.0)
+finally:
+    Image.Image.save = orig_save
+try:
+    run(session, "rocm backend off")
+    record("backend_off_after_failure", False, "no error reported")
+except UserError as e:
+    record("backend_off_after_failure", rc._writer is None and ifs.save_image is rc._original_save_image
+           and "FAILME2" in str(e), str(e)[:150])
+
+# 12. a write failure found only at exit makes ChimeraX exit with status 1 (not silently 0)
+child = f"{out}/child_fail_at_exit.py"
+with open(child, "w") as f:
+    f.write(f"""import threading
+from PIL import Image
+from chimerax.core.commands import run
+orig = Image.Image.save
+def fail(self, fp, *a, **k):
+    if threading.current_thread().name.startswith("rocm-png"):
+        raise OSError("injected exit failure")
+    return orig(self, fp, *a, **k)
+Image.Image.save = fail
+run(session, "open {structure}; rocm backend on asyncSave true; save {out}/exitfail.png width 200 supersample 1")
+""")
+pr = subprocess.run(shlex.split(chimerax_cmd) + ["--offscreen", "--nogui", "--exit", "--script", child],
+                    capture_output=True, text=True, timeout=600)
+record("failure_at_exit_status", pr.returncode == 1 and "injected exit failure" in pr.stderr + pr.stdout
+       and not os.path.exists(f"{out}/exitfail.png"), f"exit status {pr.returncode}")
+
 run(session, "rocm backend off")
 ok = all(r["ok"] for r in rows)
 json.dump(dict(passed=ok, rows=rows), open(f"{out}/report.json", "w"), indent=1)

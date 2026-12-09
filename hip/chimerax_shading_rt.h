@@ -4,9 +4,12 @@
 // This file contains the part of the optional HIP RT renderer translated from UCSF ChimeraX
 // (RBVI/ChimeraX ce6f2b3, src/bundles/graphics/src/):
 //   fragmentShader.txt lines 428-512 (lighting, multishadow ambient, depth cue) -> chx_rt_shade
+//   opengl.py _light_shader_parameter_values 995-1033 (light colour products)
+//     -> chx_rt_light_products
 // Changes: 2026-12-08 translated from GLSL into HIP RT device code; shadow-map visibility replaced
 // by shadow rays. 2026-12-09 moved out of chxhiprt.cpp into this file so that the rest of the HIP RT
-// renderer is separately licensed (MIT). Provenance: docs/LICENSING_AUDIT.md.
+// renderer is separately licensed (MIT). 2026-12-09 light colour products moved here from
+// chxhiprt.cpp (host code). Provenance: docs/LICENSING_AUDIT.md.
 //
 // Distributed under the GNU Lesser General Public License version 2.1 (LICENSES/LGPL-2.1-only.txt)
 // with the following notice, as the upstream file requires:
@@ -34,8 +37,19 @@
 //   === UCSF ChimeraX Copyright ===
 
 
-// Device source, compiled at run time by hiprtc together with chxhiprt.cpp's kernel source.
 #pragma once
+
+// Host code: per-channel light colour products used by chx_rt_shade (reflectivity * intensity * colour).
+static inline void chx_rt_light_products(const ChxParams& p, float kd[3], float ks[3], float fd[3], float amb[3]) {
+  for (int i = 0; i < 3; ++i) {
+    kd[i] = p.diffuse_reflectivity * p.key_intensity * p.key_color[i];
+    ks[i] = p.specular_reflectivity * p.key_intensity * p.key_color[i];
+    fd[i] = p.diffuse_reflectivity * p.fill_intensity * p.fill_color[i];
+    amb[i] = p.ambient_reflectivity * p.ambient_intensity * p.ambient_color[i];
+  }
+}
+
+// Device source, compiled at run time by hiprtc together with chxhiprt.cpp's kernel source.
 static const char* kChimeraxRtShading = R"KERNEL(
 __device__ inline float4 chx_rt_shade(hiprtGeometry geom, const KP& p, float3 n, float3 v1, float3 ps, float3 posc,
                                       float cr, float cg, float cb, float ca, const float* __restrict__ ms_dir_cam) {

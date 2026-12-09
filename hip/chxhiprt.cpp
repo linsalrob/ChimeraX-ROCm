@@ -137,7 +137,13 @@ int hrt_render(const float* verts, const float* normals, const uint8_t* colors, 
   auto ms = [](clk::time_point a, clk::time_point b) { return std::chrono::duration<float, std::milli>(b - a).count(); };
   auto t0 = clk::now();
   const ChxParams& p = *prm;
-  int ss = p.supersample < 1 ? 1 : p.supersample, W = p.width * ss, H = p.height * ss;
+  int ss = p.supersample < 1 ? 1 : p.supersample;
+  if (p.width < 1 || p.height < 1 || (int64_t)p.width * ss > 65535 || (int64_t)p.height * ss > 65535 ||
+      (int64_t)p.width * ss * p.height * ss > INT32_MAX) {
+    snprintf(g_err, sizeof(g_err), "invalid image size %dx%d with supersample %d", p.width, p.height, ss);
+    return -1;
+  }
+  int W = p.width * ss, H = p.height * ss;
   HIPCHK(hipInit(0)); HIPCHK(hipSetDevice(0));
   hipDevice_t dev; HIPCHK(hipDeviceGet(&dev, 0));
   // Everything acquired below is released by R's destructor on every return path, success or error,
@@ -205,12 +211,9 @@ int hrt_render(const float* verts, const float* normals, const uint8_t* colors, 
   float fn = sqrtf(p.fill_dir[0]*p.fill_dir[0] + p.fill_dir[1]*p.fill_dir[1] + p.fill_dir[2]*p.fill_dir[2]);
   for (int i = 0; i < 3; ++i) {
     k.key_dir[i] = p.key_dir[i] / kn; k.fill_dir[i] = p.fill_dir[i] / fn;
-    k.kd[i] = p.diffuse_reflectivity * p.key_intensity * p.key_color[i];
-    k.ks[i] = p.specular_reflectivity * p.key_intensity * p.key_color[i];
-    k.fd[i] = p.diffuse_reflectivity * p.fill_intensity * p.fill_color[i];
-    k.amb[i] = p.ambient_reflectivity * p.ambient_intensity * p.ambient_color[i];
     k.dc_col[i] = p.depth_cue_color[i];
   }
+  chx_rt_light_products(p, k.kd, k.ks, k.fd, k.amb);     // chimerax_shading_rt.h (LGPL)
   k.spec_exp = p.specular_exponent; k.key_shadow = key_shadow; k.ms_count = ms_count; k.eps = eps;
   k.depth_cue = p.depth_cue; k.dc_start = p.depth_cue_start; k.dc_end = p.depth_cue_end;
   k.near_clip = p.near_clip; k.far_clip = p.far_clip;

@@ -12,6 +12,7 @@ from PIL import Image
 from chimerax.core.commands import run
 
 pdb, out = sys.argv[1], sys.argv[2]
+start_cwd = os.getcwd()
 os.makedirs(out, exist_ok=True)
 rows = []
 for name, setup in [("surface_soft", "surface; lighting soft"), ("cartoon_full", "cartoon; lighting full"),
@@ -61,33 +62,38 @@ for name, setup in [("refuse_clip_plane", "surface; clip near -3 position #1"),
     rows.append(r); print(json.dumps(r), flush=True)
 run(session, "clip off; graphics silhouettes false")
 
+# HIP RT runs in a worker process (hiprt_worker.py) from its cache directory: ChimeraX's working
+# directory never changes and HIP RT's ./cache never appears in it.
+r = dict(case="worker_keeps_cwd", cwd=os.getcwd())
+r.update(ok=os.getcwd() == start_cwd and not os.path.exists(os.path.join(start_cwd, "cache")))
+rows.append(r); print(json.dumps(r), flush=True)
+
 # Guard: a HIP RT kernel that silently traces nothing (seen once with a cache being written by another
-# process) must be refused, not saved. Simulate it by blanking the ray-traced buffer.
+# process) must be refused, not saved. Simulate it by blanking the ray-traced buffer. A refused first
+# render must also leave the process holding the cache lock for its next render.
 import chimerax.rocm.raytrace as rt
-real = rt._load()
+real = rt._run_hrt
 
 
-class _Blank:
-    def __getattr__(self, name):
-        return getattr(real, name)
-
-    def hrt_render(self, *a):
-        rc = real.hrt_render(*a)
-        bg = a[6]._obj.background
-        a[12][:] = [bg[i] for i in range(4)]          # every sample = background
-        return rc
+def blank(libpath, hiprt_lib, cache, arrays, params, shape):
+    rc, err, buf, tm = real(libpath, hiprt_lib, cache, arrays, params, shape)
+    if buf is not None:
+        buf[:] = [params.background[i] for i in range(4)]     # every sample = background
+    return rc, err, buf, tm
 
 
-rt._lib = _Blank()
+rt._run_hrt = blank
+rt._first_render_done = False
 target = f"{out}/guard_blank.png"
 r = dict(case="guard_blank_rt_result")
 try:
     run(session, f"close; open {pdb}; surface; view; rocm save {target} width 300 supersample 2 method rt")
     r.update(ok=False, error="blank ray-traced result was saved")
 except Exception as e:
-    r.update(ok="coverage check" in str(e) and not os.path.exists(target), error=str(e)[:200])
+    r.update(ok="coverage check" in str(e) and not os.path.exists(target) and rt._first_render_done is False,
+             first_render_done=rt._first_render_done, error=str(e)[:200])
 finally:
-    rt._lib = real
+    rt._run_hrt = real
 rows.append(r); print(json.dumps(r), flush=True)
 ok = all(r["ok"] for r in rows)
 json.dump(dict(passed=ok, rows=rows), open(f"{out}/report.json", "w"), indent=1)

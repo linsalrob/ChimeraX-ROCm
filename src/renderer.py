@@ -103,6 +103,30 @@ def _validate(what, v, t, n=None, c=None):
         raise ValueError("%s: vertices, normals and vertex colours differ in length" % what)
 
 
+def _rows(a, dtype, width, what):
+    """C-contiguous (k, width) array, or ValueError. Accepts flat input whose length is a multiple
+    of width (and (k,3,4) instance matrices for width 12)."""
+    a = np.ascontiguousarray(a, dtype)
+    if a.size % width:
+        raise ValueError("%s: %d values is not a multiple of %d" % (what, a.size, width))
+    if a.ndim == 2 and a.shape[1] != width:
+        raise ValueError("%s: expected %d columns, got %d" % (what, width, a.shape[1]))
+    return a.reshape(-1, width)
+
+
+_INT_MAX = 2**31 - 1
+
+
+def _check_size(params):
+    """Image and supersampled sizes must be positive and fit the library's 32-bit arithmetic
+    (the library repeats this check)."""
+    w, h, ss = int(params.width), int(params.height), max(int(params.supersample), 1)   # as the library
+    if w < 1 or h < 1:
+        raise ValueError("image size %dx%d is not positive" % (w, h))
+    if w * ss > 65535 or h * ss > 65535 or w * ss * h * ss > _INT_MAX:
+        raise ValueError("supersampled image %dx%d is too large" % (w * ss, h * ss))
+
+
 class Renderer:
     def __init__(self, libpath=None):
         self.lib = C.CDLL(libpath or library_path())
@@ -145,11 +169,12 @@ class Renderer:
         return buf.value.decode()
 
     def render(self, vertices, normals, colors, triangles, params):
-        v = np.ascontiguousarray(vertices, np.float32).reshape(-1, 3)
-        n = np.ascontiguousarray(normals, np.float32).reshape(-1, 3)
-        c = np.ascontiguousarray(colors, np.uint8).reshape(-1, 4)
-        t = np.ascontiguousarray(triangles, np.int32).reshape(-1, 3)
+        v = _rows(vertices, np.float32, 3, "render vertices")
+        n = _rows(normals, np.float32, 3, "render normals")
+        c = _rows(colors, np.uint8, 4, "render colours")
+        t = _rows(triangles, np.int32, 3, "render triangles")
         _validate("render", v, t, n, c)
+        _check_size(params)
         out = np.zeros((params.height, params.width, 4), np.uint8)
         tm = ChxTimings()
         self._call(self.lib.chx_render, v, n, c, t, len(v), len(t), C.byref(params), out, C.byref(tm))
@@ -157,20 +182,24 @@ class Renderer:
 
     @staticmethod
     def _mesh_array(meshes):
+        """Normalise every array to its 2-D shape once; the lengths given to the library are taken
+        from the same normalised arrays that were validated, so a flat (3n,) input cannot make the
+        library copy 3n vertices from an n-vertex buffer."""
         keep = []
         arr = (ChxMesh * max(len(meshes), 1))()
         for i, m in enumerate(meshes):
-            v = np.ascontiguousarray(m["vertices"], np.float32)
-            n = np.ascontiguousarray(m["normals"], np.float32)
-            t = np.ascontiguousarray(m["triangles"], np.int32)
-            inst = np.ascontiguousarray(m["instances"], np.float32).reshape(-1, 12)
+            v = _rows(m["vertices"], np.float32, 3, "mesh %d vertices" % i)
+            n = _rows(m["normals"], np.float32, 3, "mesh %d normals" % i)
+            t = _rows(m["triangles"], np.int32, 3, "mesh %d triangles" % i)
+            inst = _rows(m["instances"], np.float32, 12, "mesh %d instances" % i)
             vc = m.get("vertex_colors"); ic = m.get("instance_colors")
-            vc = None if vc is None else np.ascontiguousarray(vc, np.uint8)
-            ic = None if ic is None else np.ascontiguousarray(ic, np.uint8)
+            vc = None if vc is None else _rows(vc, np.uint8, 4, "mesh %d vertex colours" % i)
+            ic = None if ic is None else _rows(ic, np.uint8, 4, "mesh %d instance colours" % i)
             if vc is None and (ic is None or len(ic) != len(inst)):
                 raise ValueError("mesh %d needs vertex_colors or one instance colour per instance" % i)
-            _validate("mesh %d" % i, v.reshape(-1, 3), t.reshape(-1, 3), n.reshape(-1, 3),
-                      None if vc is None else vc.reshape(-1, 4))
+            if ic is not None and len(ic) != len(inst):
+                raise ValueError("mesh %d: %d instance colours for %d instances" % (i, len(ic), len(inst)))
+            _validate("mesh %d" % i, v, t, n, vc)
             keep += [v, n, t, inst, vc, ic]
             arr[i] = ChxMesh(v.ctypes.data, n.ctypes.data, None if vc is None else vc.ctypes.data,
                              t.ctypes.data, len(v), len(t), len(inst), inst.ctypes.data,
@@ -183,6 +212,7 @@ class Renderer:
         triangles (m,3) i4, instances (k,3,4) f4, and vertex_colors (n,4) u1 or instance_colors
         (k,4) u1; optional cast_shadows (bool) and flags (F_* bits). shadow: ChxShadow or None."""
         arr, keep = self._mesh_array(meshes)
+        _check_size(params)
         out = np.zeros((params.height, params.width, 4), np.uint8)
         tm = ChxTimings()
         sp = C.byref(shadow) if shadow is not None else None
@@ -190,9 +220,10 @@ class Renderer:
         return out, tm.as_dict()
 
     def visibility(self, vertices, triangles, params):
-        v = np.ascontiguousarray(vertices, np.float32).reshape(-1, 3)
-        t = np.ascontiguousarray(triangles, np.int32).reshape(-1, 3)
+        v = _rows(vertices, np.float32, 3, "visibility vertices")
+        t = _rows(triangles, np.int32, 3, "visibility triangles")
         _validate("visibility", v, t)
+        _check_size(params)
         out = np.zeros((params.height, params.width), np.int32)
         self._call(self.lib.chx_visibility, v, t, len(v), len(t), C.byref(params), out)
         return out
@@ -214,7 +245,14 @@ class GPUScene:
 
     def __init__(self, renderer):
         self.r = renderer
-        self.handle = renderer.lib.chx_scene_create()
+        self.handle = None
+        # under the lock: chx_scene_create clears the library's error text, which another thread
+        # may be about to read after a failed call
+        with _gpu_lock:
+            h = renderer.lib.chx_scene_create()
+            if not h:
+                raise RuntimeError("chx_scene_create failed: " + renderer.lib.chx_last_error().decode())
+        self.handle = h
         self.signature = None
         self.last_upload_ms = self.last_expand_ms = 0.0
 
@@ -230,6 +268,7 @@ class GPUScene:
         self.last_upload_ms, self.last_expand_ms = up.value, ex.value
 
     def render(self, params, shadow=None):
+        _check_size(params)
         out = np.zeros((params.height, params.width, 4), np.uint8)
         tm = ChxTimings()
         sp = C.byref(shadow) if shadow is not None else None
@@ -238,7 +277,8 @@ class GPUScene:
 
     def __del__(self):
         try:
-            with _gpu_lock:
-                self.r.lib.chx_scene_destroy(self.handle)
+            if self.handle:
+                with _gpu_lock:
+                    self.r.lib.chx_scene_destroy(self.handle)
         except Exception:
             pass

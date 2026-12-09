@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
 # SHA-256 of the LGPL-2.1-only files at the last boundary review (tools/check_licensing.py)
 92183c0c0843dd13c7e60fdb147bf6eaf6d428633f9083a64c956c8904c30562  hip/chimerax_shading.h
-2d89065bd2bd85332583eab840c784b95fcd9218528470014f6799a0754f4736  hip/chimerax_shading_rt.h
+38be8b1b79081363f8cb59d0ded8a0df8ec470960b965e02f8316e47c0e0962b  hip/chimerax_shading_rt.h
 3fc360bd34ddb6b7eee05a34e42cd48d509326bcb98abd52fbe4d8261748397b  src/chimerax_shadows.py

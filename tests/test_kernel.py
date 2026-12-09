@@ -135,7 +135,44 @@ for name, call in [("render", lambda: r.render(V, N, Cc, bad, p)), ("visibility"
         call(); refused.append(dict(call=name, refused=False))
     except ValueError as e:
         refused.append(dict(call=name, refused=True, error=str(e)))
-report["input_validation"] = dict(cases=refused, all_refused=all(c["refused"] for c in refused))
+# The mesh entry points (render_meshes, GPUScene.set_meshes) take the native lengths from the
+# arrays they are given: malformed shapes must be refused, never passed on with the wrong length.
+ident = np.array([[1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0]], np.float32)
+def mesh(**kw):
+    m = dict(vertices=V, normals=N, triangles=F, instances=ident, vertex_colors=Cc)
+    m.update(kw)
+    return m
+gs = chxhip.GPUScene(r)
+big = chxhip.default_params(p.width, p.height, 1); big.supersample = 70000
+for name, call in [
+        ("render_meshes_vertices_not_multiple_of_3", lambda: r.render_meshes([mesh(vertices=V.ravel()[:-1])], p)),
+        ("render_meshes_triangles_two_columns", lambda: r.render_meshes([mesh(triangles=F[:, :2])], p)),
+        ("render_meshes_rgb_vertex_colours", lambda: r.render_meshes([mesh(vertex_colors=Cc[:, :3])], p)),
+        ("render_meshes_short_normals", lambda: r.render_meshes([mesh(normals=N.ravel()[:-3])], p)),
+        ("render_meshes_instance_colour_count", lambda: r.render_meshes(
+            [mesh(vertex_colors=None, instance_colors=np.full((2, 4), 255, np.uint8))], p)),
+        ("set_meshes_flat_vertex_colours_short", lambda: gs.set_meshes([mesh(vertex_colors=Cc.ravel()[:-4])])),
+        ("set_meshes_bad_index", lambda: gs.set_meshes([mesh(triangles=bad)])),
+        ("render_supersample_overflow", lambda: r.render(V, N, Cc, F, big))]:
+    try:
+        call(); refused.append(dict(call=name, refused=False))
+    except ValueError as e:
+        refused.append(dict(call=name, refused=True, error=str(e)))
+# The library repeats the size check (a caller that bypasses the Python wrapper).
+try:
+    tmb = chxhip.ChxTimings()
+    r._call(r.lib.chx_render, V, N, Cc, F, len(V), len(F), chxhip.C.byref(big),
+            np.zeros((big.height, big.width, 4), np.uint8), chxhip.C.byref(tmb))
+    refused.append(dict(call="native_supersample_overflow", refused=False))
+except RuntimeError as e:
+    refused.append(dict(call="native_supersample_overflow", refused="invalid image size" in str(e), error=str(e)))
+# Flat arrays are accepted and give the same image as 2-D ones (lengths from the reshaped arrays).
+a2, _ = r.render_meshes([mesh()], p)
+a1, _ = r.render_meshes([mesh(vertices=V.ravel(), normals=N.ravel(), triangles=F.ravel(),
+                              vertex_colors=Cc.ravel(), instances=ident.ravel())], p)
+del gs
+report["input_validation"] = dict(cases=refused, all_refused=all(c["refused"] for c in refused),
+                                  flat_arrays_identical=bool(np.array_equal(a1, a2)))
 print("INPUT VALIDATION", report["input_validation"], flush=True)
 
 # ---- 2. lit image, small scene ----------------------------------------------------------

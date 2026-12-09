@@ -45,7 +45,7 @@ stage() {   # stage NAME FILTER COMMAND...: run, show filtered output, record th
 }
 echo "== kernel test (exact visibility vs CPU ray casting)"
 stage kernel "DEVICE|VALIDATION|BIG run 3|Error" env LD_LIBRARY_PATH=/opt/rocm-7.0.1/lib $X /usr/lib/ucsf-chimerax/bin/python3.14 $HERE/test_kernel.py $OUT/kernel
-check kernel "$OUT/kernel/report.json" "r['validation']['triangle_id_mismatch'] == 0 and r['validation']['coverage_mismatch'] == 0 and r['clip_validation']['coverage_mismatch'] <= 0.001 * r['clip_validation']['pixels'] and r['clip_validation']['coverage_cpu'] < r['clip_validation']['coverage_unclipped'] and r['input_validation']['all_refused']"
+check kernel "$OUT/kernel/report.json" "r['validation']['triangle_id_mismatch'] == 0 and r['validation']['coverage_mismatch'] == 0 and r['clip_validation']['coverage_mismatch'] <= 0.001 * r['clip_validation']['pixels'] and r['clip_validation']['coverage_cpu'] < r['clip_validation']['coverage_unclipped'] and r['input_validation']['all_refused'] and r['input_validation']['flat_arrays_identical']"
 echo "== feature suite"
 stage suite '^\{|SUITE|Traceback' env LIBGL_ALWAYS_SOFTWARE=1 $X chimerax --offscreen --exit --script "$HERE/test_suite.py $DATA/1ubq.pdb $OUT/suite"
 check suite "$OUT/suite/report.json" "r['passed']"
@@ -58,11 +58,11 @@ check async "$OUT/async/report.json" "r['passed']"
 echo "== PHROG regression"
 stage phrog 'REGRESSION|Traceback' env LIBGL_ALWAYS_SOFTWARE=1 $X chimerax --offscreen --exit --script "$HERE/regress.py $DATA/phrog/pdb $OUT/phrog 40"
 check phrog "$OUT/phrog/report.json" "r['passed']"
-if [ -n "${HIPRT_PATH:-}" ] && [ -n "${CHIMERAX_ROCM_HIPRT_LIBRARY:-}" ]; then
+if [ -n "${HIPRT_PATH:-}" ]; then        # library: the bundle's, or $CHIMERAX_ROCM_HIPRT_LIBRARY
   echo "== HIP RT (method rt)"
   stage rt '^\{|RT |Traceback' env LIBGL_ALWAYS_SOFTWARE=1 $X chimerax --offscreen --exit --script "$HERE/test_rt.py $DATA/1ubq.pdb $OUT/rt"
   check rt "$OUT/rt/report.json" "r['passed']"
 else
-  echo "== HIP RT skipped (set HIPRT_PATH and CHIMERAX_ROCM_HIPRT_LIBRARY to test method rt)"
+  echo "== HIP RT skipped (set HIPRT_PATH to a built HIP RT tree to test method rt)"
 fi
 echo "ALL TESTS $([ $rc = 0 ] && echo PASSED || echo FAILED)"; exit $rc
