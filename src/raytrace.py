@@ -178,8 +178,11 @@ def render_image(session, width=None, height=None, supersample=3, transparent_ba
     # or hit noticeably more than the rasteriser drew (geometry that should have been clipped).
     bg = np.array([p.background[i] for i in range(4)], np.float32)
     rt_cov = int(np.any(buf != bg, axis=2).sum())
+    # Same sampling positions as the ray tracer (orthoSampling), or thin geometry covers different
+    # samples and a correct image could be refused.
     _, rst = scene.render_image(session, w, h, supersample, transparent_background,
-                                extracted=(meshes, sdrawings, dict(stats)), cache=True)
+                                extracted=(meshes, sdrawings, dict(stats)), cache=True,
+                                ortho_sampling=ortho_sampling)
     raster_cov = int(rst["gpu_ms"].get("covered_pixels", 0))
     stats["coverage_check"] = dict(rt=rt_cov, raster=raster_cov)
     if (raster_cov > 0 and rt_cov < 0.9 * raster_cov) or rt_cov > 1.1 * raster_cov + 0.001 * buf.shape[0] * buf.shape[1]:

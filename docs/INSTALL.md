@@ -76,7 +76,7 @@ LIBGL_ALWAYS_SOFTWARE=1 singularity exec --rocm --env CHIMERAX_ROCM_BACKEND=1 \
 
 ```bash
 git clone https://github.com/GPUOpen-LibrariesAndSDKs/HIPRT && git -C HIPRT checkout e3e2581
-./build_hip.sh --hiprt HIPRT && ./install.sh
+./install.sh --hiprt HIPRT    # builds libchxhiprt.so too; a plain ./install.sh removes it
 export HIPRT_PATH=$PWD/HIPRT              # HIP RT compiles its kernels at run time
 ```
 

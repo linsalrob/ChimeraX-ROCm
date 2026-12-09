@@ -80,7 +80,7 @@ bundle is imported at startup (`custom-init`), so ChimeraX otherwise defers the 
 
 ```bash
 git clone https://github.com/GPUOpen-LibrariesAndSDKs/HIPRT   # tested at e3e2581 (3.2.0), MIT
-./build_hip.sh --hiprt /path/to/HIPRT                         # also builds src/lib/libchxhiprt.so
+./install.sh --hiprt /path/to/HIPRT                           # also builds and installs libchxhiprt.so
 export HIPRT_PATH=/path/to/HIPRT                              # HIP RT compiles kernels at run time
 ```
 

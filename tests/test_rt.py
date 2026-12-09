@@ -29,6 +29,20 @@ for name, setup in [("surface_soft", "surface; lighting soft"), ("cartoon_full",
     except Exception as e:
         r.update(ok=False, error=str(e)[:300])
     rows.append(r); print(json.dumps(r), flush=True)
+# Orthographic with full-pixel sampling is supported: the coverage check must use the same sampling
+# (thin sticks cover different samples with ChimeraX's half-pixel spread) and accept the image.
+r = dict(case="ortho_full_sampling_accepted")
+target = f"{out}/ortho_full_rt.png"
+try:
+    run(session, f"close; open {pdb}; set bgColor white; show atoms; style stick; cartoon hide; camera ortho; view")
+    run(session, f"rocm save {target} width 400 height 300 supersample 3 method rt orthoSampling full")
+    cov = session._rocm_last_stats["coverage_check"]
+    r.update(ok=os.path.exists(target), coverage=cov)
+except Exception as e:
+    r.update(ok=False, error=str(e)[:300])
+run(session, "camera mono")
+rows.append(r); print(json.dumps(r), flush=True)
+
 # Features the ray tracer does not reproduce must be refused, never rendered wrongly.
 for name, setup in [("refuse_clip_plane", "surface; clip near -3 position #1"),
                     ("refuse_transparency", "surface; transparency 50 surfaces"),
