@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0b2 (unreleased)
+## 0.3.0b2 (2026-12-09, public beta, pre-release)
 
 Fixes from an independent code review (OpenAI Codex, 9 December 2026); see `docs/CODE_AUDIT.md`.
 

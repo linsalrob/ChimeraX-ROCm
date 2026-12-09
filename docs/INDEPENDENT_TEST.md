@@ -39,7 +39,7 @@ Work from a fresh checkout of the beta tag, and use an isolated ChimeraX user di
 developer's install does not interfere:
 
 ```bash
-git clone --branch v0.3.0b1 https://github.com/linsalrob/ChimeraX-ROCm.git && cd ChimeraX-ROCm
+git clone --branch v0.3.0b2 https://github.com/linsalrob/ChimeraX-ROCm.git && cd ChimeraX-ROCm
 git rev-parse HEAD                      # record this commit in your report
 export CHIMERAX_SIF=/scratch/$PAWSEY_PROJECT/chimerax_<version>.sif
 export XDG_DATA_HOME=/scratch/$PAWSEY_PROJECT/$USER/rocm-test-xdg     # isolated bundle install
