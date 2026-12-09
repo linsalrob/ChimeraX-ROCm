@@ -7,7 +7,7 @@ render their `save image.png` commands on the GPU. Optional: CHIMERAX_ROCM_COMPR
 (PNG zlib level, default 6 as ChimeraX) and CHIMERAX_ROCM_ASYNC_SAVE=1 (write images on
 background threads).
 """
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 
 import os
 

@@ -1,6 +1,15 @@
 # Changelog
 
-## 0.4.0 (unreleased)
+## 0.4.1 (2026-12-09)
+
+Metadata only; the code is unchanged from 0.4.0.
+
+- Added `.zenodo.json` so that Zenodo can archive releases. Zenodo refused 0.4.0 because it reads
+  only a single licence from `CITATION.cff`, which lists three. The Zenodo record gives the licence
+  as "Other (Open)" and states the breakdown (MIT, LGPL-2.1-only, CC BY 4.0, CC0) in its notes.
+  `CITATION.cff` still lists all three licences.
+
+## 0.4.0 (2026-12-09)
 
 Fixes from a second independent code review (OpenAI Codex, of 0.3.0b2, 9 December 2026); see
 `docs/CODE_AUDIT.md`.

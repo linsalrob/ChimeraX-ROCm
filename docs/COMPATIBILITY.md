@@ -4,7 +4,7 @@
 job is recorded in `docs/VALIDATION.md`. Everything else is **untested** until demonstrated; it is
 listed because the code is not specific to it, not because it is expected to work.
 
-**Status for 0.4.0 (December 2026).** Verified only on MI250X, ROCm 7.0.1 and the ChimeraX 1.13
+**Status for 0.4.1 (December 2026).** Verified only on MI250X, ROCm 7.0.1 and the ChimeraX 1.13
 release candidate, by the developer: the full suite passed on a clean install from the public
 snapshot (job 54376713). **An independent human install and test is pending**
 (`docs/INDEPENDENT_TEST.md`), as is any numbered ChimeraX release.
