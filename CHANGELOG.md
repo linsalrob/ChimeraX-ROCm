@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.3.0b2 (unreleased)
+
+Fixes from an independent code review (OpenAI Codex, 9 December 2026); see `docs/CODE_AUDIT.md`.
+
+- **HIP RT (`method rt`) no longer renders features it does not implement.** Clip planes,
+  transparency, transparent shadow casters, silhouettes, non-default per-drawing flags, ChimeraX-style
+  orthographic supersampling and unsupported content are refused before rendering. (Scenes showing atoms
+  with a cartoon are now refused: their ribbon tethers are semi-transparent, and 0.3.0b1 drew them
+  opaque.) Near/far
+  clipping is now implemented. The coverage check also refuses images with extra geometry.
+- HIP RT releases its context, events and device memory on every path, including errors.
+- **Asynchronous saving:** an OpenGL fallback (or `rocm save`) to a path with a queued GPU write
+  now waits for it, so the later image is the one kept; temporary files use `mkstemp`;
+  `rocm backend off` closes the writer.
+- **Rasteriser:** far-plane clipping is enforced; `material.transparent_cast_shadows` is honoured.
+- Every library call, including the flat `Renderer.render`/`visibility` API, validates input
+  and holds the GPU lock; the C library repeats the index check. Validation errors fall back to
+  OpenGL instead of escaping.
+- A failure in ChimeraX's structure update is no longer ignored (it falls back or refuses).
+- Tests: kernel test checks near/far clipping and input validation; new transparent-shadow,
+  async-ordering, writer-lifecycle and HIP RT refusal cases; `run_tests.slurm` rejects stale reports
+  and counts each stage's exit status.
+- Release: the default build removes a stale `libchxhiprt.so`; `make_release.sh` refuses it unless
+  requested and records library dependencies; the licensing check pins the LGPL files by hash and
+  is described as a regression guard.
+
 ## 0.3.0b1 (2026-12-09, public beta, pre-release)
 
 First public release. The code is 0.3.0rc1 plus the changes below; the validation in

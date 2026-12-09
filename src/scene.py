@@ -32,9 +32,14 @@ def update_scene(session):
     _watch_shape_changes(session)
     try:
         from chimerax.atomic import check_for_changes
-        check_for_changes(session)
-    except Exception:
-        pass
+    except ImportError:                   # no atomic bundle: nothing to update
+        check_for_changes = None
+    if check_for_changes is not None:
+        try:
+            check_for_changes(session)
+        except Exception as e:
+            # Geometry may be stale: never render it. Callers fall back to OpenGL or refuse.
+            raise UnsupportedScene(f"updating structure graphics failed ({type(e).__name__}: {e})") from e
     session.main_view.check_for_drawing_change()
 
 
@@ -130,7 +135,10 @@ def extract_meshes(session):
             remap[used] = np.arange(len(used))
             tt = remap[t].astype(np.int32)
         m = dict(vertices=np.asarray(verts, np.float32)[used], normals=np.asarray(nn, np.float32)[used],
-                 triangles=tt, instances=sp.array().astype(np.float32), cast_shadows=bool(d.casts_shadows),
+                 triangles=tt, instances=sp.array().astype(np.float32),
+                 # 2: transparent triangles cast too (material.transparent_cast_shadows, as ChimeraX's
+                 # draw_depth(..., opaque_only=False)); 1: opaque triangles only; 0: none
+                 cast_shadows=(2 if mat.transparent_cast_shadows else 1) if d.casts_shadows else 0,
                  flags=((0 if d.use_lighting else R.F_UNLIT) | (0 if d.accept_shadow else R.F_NOSHADOW)
                         | (0 if d.accept_multishadow else R.F_NOMS) | (0 if d.allow_depth_cue else R.F_NODC)
                         | (0 if d.allow_clipping else R.F_NOCLIP)),
@@ -191,6 +199,9 @@ def flatten(meshes):
         M = m["instances"].reshape(-1, 3, 4)
         k, vv, nn = len(M), m["vertices"], m["normals"]
         wv = np.einsum('kij,nj->kni', M[:, :, :3], vv) + M[:, None, :, 3]
+        # Normals use the placement's 3x3 part, not its inverse transpose, exactly as ChimeraX's
+        # vertexShader.txt (instance_placement * vec4(normal, 0)), so non-uniformly scaled
+        # placements are lit as ChimeraX lights them. Same in raster.h k_expand_verts.
         wn = np.einsum('kij,nj->kni', M[:, :, :3], nn)
         wn /= np.maximum(np.linalg.norm(wn, axis=2, keepdims=True), 1e-12)
         if "vertex_colors" in m:

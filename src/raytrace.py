@@ -16,6 +16,35 @@ from . import scene
 
 _lib = None
 _first_render_done = False
+# HIP RT is run from its cache directory (os.chdir, below), which affects every thread in the
+# process: serialise all HIP RT calls in this process so they never interleave.
+_chdir_lock = __import__("threading").Lock()
+
+
+def unsupported_features(stats, meshes, params, supersample):
+    """What the ray tracer does not reproduce, for this scene. The RT kernel implements ChimeraX's
+    lighting, shadows, multishadow and depth cue for opaque, lit geometry, and near/far clipping;
+    anything else would be rendered wrongly, so it is refused instead."""
+    out = [f"{k} ({len(v)})" for k, v in stats["skipped"].items()]
+    if params.num_clip_planes:
+        out.append(f"clip planes ({params.num_clip_planes})")
+    if params.silhouettes:
+        out.append("silhouettes")
+    if params.orthographic and supersample > 1 and abs(params.sample_spread - 1.0) > 1e-6:
+        out.append("orthographic supersampling with ChimeraX's half-pixel spread (use orthoSampling full)")
+    flagged = sum(1 for m in meshes if m.get("flags", 0))
+    if flagged:
+        out.append(f"drawings without lighting, shadows, depth cue or clipping ({flagged})")
+    if any(m["cast_shadows"] == 2 for m in meshes):
+        out.append("transparent shadow casting")
+    for m in meshes:
+        c = m.get("vertex_colors")
+        if c is None:
+            c = m.get("instance_colors")
+        if c is not None and len(c) and int(np.asarray(c)[:, 3].min()) < 253:
+            out.append("transparency")
+            break
+    return out
 
 
 class _CacheLock:
@@ -83,7 +112,11 @@ def _load():
 _warned = False
 
 
-def render_image(session, width=None, height=None, supersample=3, transparent_background=False):
+def render_image(session, width=None, height=None, supersample=3, transparent_background=False,
+                 allow_unsupported=False, ortho_sampling=None):
+    """allow_unsupported: omit content the GPU path cannot draw at all (labels, mesh style, ...),
+    as `rocm save allowUnsupported true`. Features the ray tracer does not reproduce on drawn
+    geometry (transparency, clip planes, silhouettes, per-drawing flags) are always refused."""
     from PIL import Image
     global _warned
     lib = _load()
@@ -94,8 +127,15 @@ def render_image(session, width=None, height=None, supersample=3, transparent_ba
     t0 = time.time()
     w, h = scene.image_size(session, width, height)
     meshes, sdrawings, stats = scene.extract_meshes(session)
+    p = scene.view_params(session, w, h, supersample, transparent_background, ortho_sampling)
+    skipped = stats["skipped"]
+    if allow_unsupported:
+        stats = dict(stats, skipped={})
+    bad = unsupported_features(stats, meshes, p, supersample)
+    stats["skipped"] = skipped
+    if bad:
+        raise scene.UnsupportedScene("method rt does not reproduce: " + "; ".join(bad))
     V, N, Cc, T = scene.flatten(meshes)
-    p = scene.view_params(session, w, h, supersample, transparent_background)
     sh, shinfo = scene.shadow_params(session, sdrawings)
     lp = session.main_view.lighting
     nms = int(sh.ms_count) if sh is not None else 0
@@ -108,12 +148,14 @@ def render_image(session, width=None, height=None, supersample=3, transparent_ba
     def call():
         # HIP RT writes part of its kernel cache to ./cache before hiprtSetCacheDirPath takes effect
         # (seen with 3.2.0): run it from the cache directory so nothing lands in the user's directory.
-        cwd = os.getcwd()
-        os.chdir(os.environ["CHIMERAX_ROCM_HIPRT_CACHE"])
-        try:
-            return _hrt_render()
-        finally:
-            os.chdir(cwd)
+        with _chdir_lock:
+            cwd = os.getcwd()
+            os.chdir(os.environ["CHIMERAX_ROCM_HIPRT_CACHE"])
+            try:
+                rc = _hrt_render()
+                return rc, (lib.hrt_last_error().decode() if rc != 0 else "")   # error text of this call
+            finally:
+                os.chdir(cwd)
 
     def _hrt_render():
         return lib.hrt_render(V, N, Cc, np.ascontiguousarray(T, np.uint32), len(V), len(T), C.byref(p),
@@ -121,27 +163,31 @@ def render_image(session, width=None, height=None, supersample=3, transparent_ba
                               os.environ["HIPRT_PATH"].encode(), buf, C.byref(tm))
     global _first_render_done
     if _first_render_done or os.environ.get("CHIMERAX_ROCM_HIPRT_NO_LOCK") == "1":   # testing only
-        rc = call()
+        rc, err = call()
     else:
         with _CacheLock(os.environ["CHIMERAX_ROCM_HIPRT_CACHE"]):
-            rc = call()
+            rc, err = call()
         _first_render_done = rc == 0
     if rc != 0:
-        raise RuntimeError(lib.hrt_last_error().decode())
+        raise RuntimeError(err)
     t2 = time.time()
     # Guard against a silently broken HIP RT kernel: when its kernel cache was being written by
     # another process, HIP RT has been seen to print "oroModuleLoadData failed", return success
     # and trace almost nothing. Compare the ray-traced coverage (samples not equal to the
-    # background) with the rasteriser's coverage of the same scene; refuse if rays missed geometry.
+    # background) with the rasteriser's coverage of the same scene; refuse if rays missed geometry,
+    # or hit noticeably more than the rasteriser drew (geometry that should have been clipped).
     bg = np.array([p.background[i] for i in range(4)], np.float32)
     rt_cov = int(np.any(buf != bg, axis=2).sum())
+    # Same sampling positions as the ray tracer (orthoSampling), or thin geometry covers different
+    # samples and a correct image could be refused.
     _, rst = scene.render_image(session, w, h, supersample, transparent_background,
-                                extracted=(meshes, sdrawings, dict(stats)), cache=True)
+                                extracted=(meshes, sdrawings, dict(stats)), cache=True,
+                                ortho_sampling=ortho_sampling)
     raster_cov = int(rst["gpu_ms"].get("covered_pixels", 0))
     stats["coverage_check"] = dict(rt=rt_cov, raster=raster_cov)
-    if raster_cov > 0 and rt_cov < 0.9 * raster_cov:
-        raise RuntimeError(f"HIP RT result failed the coverage check ({rt_cov} of {raster_cov} expected samples "
-                           "hit); the HIP RT kernel may not have loaded correctly")
+    if (raster_cov > 0 and rt_cov < 0.9 * raster_cov) or rt_cov > 1.1 * raster_cov + 0.001 * buf.shape[0] * buf.shape[1]:
+        raise RuntimeError(f"HIP RT result failed the coverage check ({rt_cov} samples hit, rasteriser "
+                           f"{raster_cov}); the HIP RT kernel may not have loaded correctly")
     rgba = np.clip(buf.reshape(h, ss, w, ss, 4).mean(axis=(1, 3)) * 255 + 0.5, 0, 255).astype(np.uint8)
     if stats.get("composite") or stats.get("overlays"):
         rgba = scene.composite_overlays(session, rgba, w, h, supersample, stats["composite"], transparent_background)

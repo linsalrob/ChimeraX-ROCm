@@ -14,7 +14,12 @@ OUT=release/$VERSION; rm -rf "$OUT"; mkdir -p "$OUT"
 COMMIT=$(git rev-parse HEAD)
 python3 tools/check_licensing.py
 git archive --format=tar.gz --prefix="ChimeraX-ROCm-$VERSION/" -o "$OUT/ChimeraX-ROCm-$VERSION-src.tar.gz" HEAD
-CHIMERAX=${CHIMERAX:-chimerax} ./install.sh > "$OUT/install.log" 2>&1
+# RELEASE_WITH_HIPRT=1 HIPRT_DIR=/path/to/HIPRT also builds and ships libchxhiprt.so (method rt).
+HIPRT_ARGS=()
+if [ "${RELEASE_WITH_HIPRT:-0}" = 1 ]; then
+  HIPRT_ARGS=(--hiprt "${HIPRT_DIR:?set HIPRT_DIR to the HIP RT source tree when RELEASE_WITH_HIPRT=1}")
+fi
+CHIMERAX=${CHIMERAX:-chimerax} ./install.sh "${HIPRT_ARGS[@]}" > "$OUT/install.log" 2>&1
 cp dist/*.whl "$OUT/"
 python3 - "$OUT" <<'PY' > "$OUT/WHEEL_CONTENTS.txt"
 import sys, glob, zipfile
@@ -23,6 +28,26 @@ for i in zipfile.ZipFile(w).infolist():
     print(f"{i.file_size:>10}  {i.filename}")
 PY
 python3 tools/check_licensing.py --wheel "$OUT"/*.whl
+# Shared libraries in the wheel and what they load. libchxhiprt.so links a locally built HIP RT
+# by absolute path, so it is only shipped when asked for (RELEASE_WITH_HIPRT=1).
+python3 - "$OUT" "${RELEASE_WITH_HIPRT:-0}" <<'PY' > "$OUT/LIBRARY_DEPENDENCIES.txt"
+import glob, subprocess, sys, tempfile, zipfile
+out, with_rt = sys.argv[1], sys.argv[2] == "1"
+w = zipfile.ZipFile(glob.glob(out + "/*.whl")[0])
+sos = [n for n in w.namelist() if n.endswith(".so")]
+if any(n.endswith("libchxhiprt.so") for n in sos) and not with_rt:
+    sys.exit("wheel contains libchxhiprt.so but RELEASE_WITH_HIPRT is not 1")
+if with_rt and not any(n.endswith("libchxhiprt.so") for n in sos):
+    sys.exit("RELEASE_WITH_HIPRT=1 but the wheel has no libchxhiprt.so")
+with tempfile.TemporaryDirectory() as d:
+    for n in sos:
+        p = w.extract(n, d)
+        dyn = subprocess.run(["readelf", "-d", p], capture_output=True, text=True, check=True).stdout
+        print(n)
+        for line in dyn.splitlines():
+            if "(NEEDED)" in line or "(RUNPATH)" in line or "(RPATH)" in line:
+                print("   ", line.strip())
+PY
 git bundle create "$OUT/ChimeraX-ROCm-$VERSION.gitbundle" --all
 {
   echo "version: $VERSION"

@@ -13,7 +13,7 @@
 #SBATCH --ntasks=1
 #SBATCH --time=01:00:00
 #SBATCH --output=rocm_tests_%j.log
-set -u
+set -uo pipefail
 HERE=${SLURM_SUBMIT_DIR:-$(pwd)}
 [ -f "$HERE/test_kernel.py" ] || HERE=$HERE/tests        # submitted from the repository root
 [ -f "$HERE/test_kernel.py" ] || { echo "cannot find tests/ (submit from the repository root or tests/)"; exit 2; }
@@ -22,26 +22,46 @@ SIF=${CHIMERAX_SIF:?set CHIMERAX_SIF to a ChimeraX .sif image}
 S=${SINGULARITY:-/software/setonix/2025.08/software/linux-sles15-zen3/gcc-14.2.0/singularityce-4.1.0-oywepmdbs2cm4lhqsz5ipg5gjty6ddc4/bin/singularity}
 DATA=${ROCM_TEST_DATA:-$HERE/data/inputs}          # tests/data/fetch_test_data.sh
 X="$S exec --rocm -B /scratch,/software,/opt/rocm-7.0.1 ${ROCM_SINGULARITY_ARGS:-} $SIF"
-mkdir -p $OUT; rc=0
+mkdir -p "$OUT"; rc=0
+# Every report must be written by this run: a stale report.json left in a reused OUTDIR must
+# never count as a pass. Reports older than this stamp are rejected, and each stage's own exit
+# status counts as well as the report (pipefail; PIPESTATUS[0] is the application, not grep).
+STAMP="$OUT/.run_started"; : > "$STAMP"
+check() {   # check NAME REPORT PYTHON-EXPRESSION-ON-r
+  python3 - "$2" "$STAMP" "$3" <<'PY' || { echo "$1 FAILED"; rc=1; }
+import json, os, sys
+rep, stamp, expr = sys.argv[1:]
+if not os.path.exists(rep) or os.path.getmtime(rep) < os.path.getmtime(stamp):
+    print(f"{rep}: missing or left over from an earlier run"); sys.exit(1)
+r = json.load(open(rep))
+sys.exit(0 if eval(expr) else 1)
+PY
+}
+stage() {   # stage NAME FILTER COMMAND...: run, show filtered output, record the exit status
+  local name=$1 filter=$2; shift 2
+  "$@" > "$OUT/$name.log" 2>&1; local ec=$?
+  grep -E "$filter" "$OUT/$name.log" | cut -c1-400
+  [ $ec = 0 ] || { echo "$name exited with status $ec (log: $OUT/$name.log)"; rc=1; }
+}
 echo "== kernel test (exact visibility vs CPU ray casting)"
-LD_LIBRARY_PATH=/opt/rocm-7.0.1/lib $X /usr/lib/ucsf-chimerax/bin/python3.14 $HERE/test_kernel.py $OUT/kernel 2>&1 | grep -E "DEVICE|VALIDATION|BIG run 3|Error" || rc=1
-python3 -c "import json,sys; v=json.load(open('$OUT/kernel/report.json'))['validation']; sys.exit(0 if v['triangle_id_mismatch']==0 and v['coverage_mismatch']==0 else 1)" || { echo "kernel test FAILED"; rc=1; }
+stage kernel "DEVICE|VALIDATION|BIG run 3|Error" env LD_LIBRARY_PATH=/opt/rocm-7.0.1/lib $X /usr/lib/ucsf-chimerax/bin/python3.14 $HERE/test_kernel.py $OUT/kernel
+check kernel "$OUT/kernel/report.json" "r['validation']['triangle_id_mismatch'] == 0 and r['validation']['coverage_mismatch'] == 0 and r['clip_validation']['coverage_mismatch'] <= 0.001 * r['clip_validation']['pixels'] and r['clip_validation']['coverage_cpu'] < r['clip_validation']['coverage_unclipped'] and r['input_validation']['all_refused']"
 echo "== feature suite"
-LIBGL_ALWAYS_SOFTWARE=1 $X chimerax --offscreen --exit --script "$HERE/test_suite.py $DATA/1ubq.pdb $OUT/suite" 2>&1 | grep -E '^\{|SUITE|Traceback' | cut -c1-400 || true
-python3 -c "import json,sys; sys.exit(0 if json.load(open('$OUT/suite/report.json'))['passed'] else 1)" || rc=1
+stage suite '^\{|SUITE|Traceback' env LIBGL_ALWAYS_SOFTWARE=1 $X chimerax --offscreen --exit --script "$HERE/test_suite.py $DATA/1ubq.pdb $OUT/suite"
+check suite "$OUT/suite/report.json" "r['passed']"
 echo "== cache invalidation"
-LIBGL_ALWAYS_SOFTWARE=1 $X chimerax --offscreen --exit --script "$HERE/test_cache.py $DATA $OUT/cache" 2>&1 | grep -E '^\{|CACHE|Traceback' | cut -c1-300 || true
-python3 -c "import json,sys; sys.exit(0 if json.load(open('$OUT/cache/report.json'))['passed'] else 1)" || rc=1
+stage cache '^\{|CACHE|Traceback' env LIBGL_ALWAYS_SOFTWARE=1 $X chimerax --offscreen --exit --script "$HERE/test_cache.py $DATA $OUT/cache"
+check cache "$OUT/cache/report.json" "r['passed']"
 echo "== asynchronous saving"
-LIBGL_ALWAYS_SOFTWARE=1 $X chimerax --offscreen --exit --script "$HERE/test_async.py $DATA/1ubq.pdb $OUT/async chimerax" 2>&1 | grep -E '^\{|ASYNC|Traceback' | cut -c1-300 || true
-python3 -c "import json,sys; sys.exit(0 if json.load(open('$OUT/async/report.json'))['passed'] else 1)" || rc=1
+stage async '^\{|ASYNC|Traceback' env LIBGL_ALWAYS_SOFTWARE=1 $X chimerax --offscreen --exit --script "$HERE/test_async.py $DATA/1ubq.pdb $OUT/async chimerax"
+check async "$OUT/async/report.json" "r['passed']"
 echo "== PHROG regression"
-LIBGL_ALWAYS_SOFTWARE=1 $X chimerax --offscreen --exit --script "$HERE/regress.py $DATA/phrog/pdb $OUT/phrog 40" 2>&1 | grep -E 'REGRESSION|Traceback' || true
-python3 -c "import json,sys; sys.exit(0 if json.load(open('$OUT/phrog/report.json'))['passed'] else 1)" || rc=1
+stage phrog 'REGRESSION|Traceback' env LIBGL_ALWAYS_SOFTWARE=1 $X chimerax --offscreen --exit --script "$HERE/regress.py $DATA/phrog/pdb $OUT/phrog 40"
+check phrog "$OUT/phrog/report.json" "r['passed']"
 if [ -n "${HIPRT_PATH:-}" ] && [ -n "${CHIMERAX_ROCM_HIPRT_LIBRARY:-}" ]; then
   echo "== HIP RT (method rt)"
-  LIBGL_ALWAYS_SOFTWARE=1 $X chimerax --offscreen --exit --script "$HERE/test_rt.py $DATA/1ubq.pdb $OUT/rt" 2>&1 | grep -E '^\{|RT |Traceback' | cut -c1-300 || true
-  python3 -c "import json,sys; sys.exit(0 if json.load(open('$OUT/rt/report.json'))['passed'] else 1)" || rc=1
+  stage rt '^\{|RT |Traceback' env LIBGL_ALWAYS_SOFTWARE=1 $X chimerax --offscreen --exit --script "$HERE/test_rt.py $DATA/1ubq.pdb $OUT/rt"
+  check rt "$OUT/rt/report.json" "r['passed']"
 else
   echo "== HIP RT skipped (set HIPRT_PATH and CHIMERAX_ROCM_HIPRT_LIBRARY to test method rt)"
 fi

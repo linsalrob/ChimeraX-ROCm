@@ -157,6 +157,20 @@ int chx_scene_set_meshes(void* sp, const ChxMesh* meshes, int nmesh, float* uplo
   g_err[0] = 0;
   Scene& S = *(Scene*)sp;
   S.free_geometry(); S.key_id = S.ms_id = 0;
+  if (nmesh < 0 || (nmesh > 0 && !meshes)) { snprintf(g_err, sizeof(g_err), "invalid mesh list"); return -1; }
+  // Validate on the host: an out-of-range index or missing array would make a kernel read out of
+  // bounds, and a GPU memory fault aborts the whole process. (renderer.py checks too.)
+  for (int m = 0; m < nmesh; ++m) {
+    const ChxMesh& M = meshes[m];
+    if (M.nv < 0 || M.nt < 0 || M.ninst < 0 || (M.nv && (!M.vertices || !M.normals)) || (M.nt && !M.triangles)
+        || (M.ninst && !M.instances) || (!M.vertex_colors && M.ninst && !M.instance_colors)) {
+      snprintf(g_err, sizeof(g_err), "mesh %d: invalid counts or missing arrays", m); return -1;
+    }
+    for (long long i = 0; i < 3LL * M.nt; ++i)
+      if (M.triangles[i] < 0 || M.triangles[i] >= M.nv) {
+        snprintf(g_err, sizeof(g_err), "mesh %d: triangle index %d outside 0..%d", m, M.triangles[i], M.nv - 1); return -1;
+      }
+  }
   long long nvt = 0, ntt = 0;
   for (int m = 0; m < nmesh; ++m) { nvt += (long long)meshes[m].nv * meshes[m].ninst; ntt += (long long)meshes[m].nt * meshes[m].ninst; }
   if (nvt > INT32_MAX - 1024 || ntt > INT32_MAX - 1024) { snprintf(g_err, sizeof(g_err), "scene too large (%lld vertices, %lld triangles)", nvt, ntt); return -1; }

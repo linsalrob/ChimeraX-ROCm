@@ -44,7 +44,7 @@ interface to RBVI.
 | Container runtime | Singularity CE 4.1.0, `--rocm` | Apptainer and podman untested. `-B /dev/dri` fails on Setonix (binds are `nodev`) and is not needed |
 | Host OS / driver | SLES 15 SP7, kernel 6.4, amdgpu 6.14.14 | |
 | OpenGL in the same process | Mesa 26.0.8 llvmpipe (`LIBGL_ALWAYS_SOFTWARE=1`) | Needed for fallback, labels and overlays |
-| HIP RT (optional, **experimental**) | 3.2.0, commit e3e2581, built with GCC | Software BVH traversal on gfx90a; HIPRT#75 workaround. Concurrent first use with an empty kernel cache can silently build a wrong BVH (HIP RT/Orochi cache race: in a standalone reproducer, 10 of 40 trials of 8 processes had at least one silently wrong BVH, and 7 had a crash): the bundle serialises first use with a file lock and refuses images that fail a coverage check. Warm the cache with one process before running many |
+| HIP RT (optional, **experimental**) | 3.2.0, commit e3e2581, built with GCC | Software BVH traversal on gfx90a; HIPRT#75 workaround. Concurrent first use with an empty kernel cache can silently build a wrong BVH (HIP RT/Orochi cache race: in a standalone reproducer, 10 of 40 trials of 8 processes had at least one silently wrong BVH, and 7 had a crash): the bundle serialises first use with a file lock and refuses images that fail a coverage check. Warm the cache with one process before running many. From 0.3.0b2, `method rt` refuses clip planes, transparency, silhouettes, non-default per-drawing flags and ChimeraX-style orthographic supersampling, which it does not implement |
 
 ## Rendering features
 
@@ -54,7 +54,8 @@ interface to RBVI.
 | Lighting: default, simple, soft, full, flat, gentle; key shadow; multishadow ambient occlusion; depth cue | Reproduced |
 | Single-layer transparency; silhouettes | Reproduced |
 | Perspective (mono) and orthographic cameras | Reproduced (orthographic: ChimeraX's half-pixel supersampling by default) |
-| Near/far clipping, up to 8 clip planes | Reproduced |
+| Near/far clipping, up to 8 clip planes | Reproduced (far-plane clipping enforced from 0.3.0b2) |
+| `material.transparent_cast_shadows` | Reproduced from 0.3.0b2 (earlier versions ignored it) |
 | On-top 3D labels, 2D labels, colour keys and other 2D overlays | Composited from ChimeraX's own OpenGL rendering |
 | Labels with `onTop false`, textures, mesh/dot styles, volume image styles, selection/highlight outlines, stereo/360 cameras, `pixelSize`, more than 8 clip planes | **Not reproduced**: `rocm save` refuses; the backend falls back to OpenGL |
 | Very large screen-space triangles | Reproduced, but slow (one thread per triangle) |

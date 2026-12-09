@@ -6,7 +6,7 @@ rendered by a HIP compute rasteriser, with no OpenGL, EGL or Vulkan. It reproduc
 lighting, key-light shadows, 64-direction multishadow ambient occlusion, single-layer
 transparency and silhouettes.
 
-Status: **0.3.0b1, public beta (pre-release).** Verified only on MI250X with ROCm 7.0.1 and a
+Status: **0.3.0b2, public beta (pre-release).** Verified only on MI250X with ROCm 7.0.1 and a
 ChimeraX 1.13 release candidate; an independent install test and ChimeraX 1.12 are pending
 ([`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md)). Please report problems as GitHub issues. Matches ChimeraX 1.13's published images of
 all 45,754 PHROG_structures at a median of 59.7 dB PSNR (minimum 52.4 dB) with no fallbacks; passes
@@ -51,9 +51,11 @@ LIBGL_ALWAYS_SOFTWARE=1 singularity exec --rocm --env CHIMERAX_ROCM_BACKEND=1 \
 - no usable GPU.
 
 `rocm save` then refuses. With the backend on, that save goes to ChimeraX's own OpenGL instead and
-the log says why; `fallback false` makes it an error. Clip planes (up to 8), near-plane clipping and
-the per-drawing flags (`use_lighting`, `accept_shadow`, `accept_multishadow`, `allow_depth_cue`,
-`allow_clipping`) **are** reproduced.
+the log says why; `fallback false` makes it an error. Clip planes (up to 8), near- and far-plane
+clipping, `transparent_cast_shadows` and the per-drawing flags (`use_lighting`, `accept_shadow`,
+`accept_multishadow`, `allow_depth_cue`, `allow_clipping`) **are** reproduced by the rasteriser.
+This list and these guarantees are for the default rasteriser; the optional ray-traced mode
+reproduces less and refuses more (below).
 
 `LIBGL_ALWAYS_SOFTWARE=1` matters on GPU nodes. With `--rocm` alone, Mesa picks the radeonsi
 driver, which cannot create a context on a compute-only GPU, and ChimeraX's own OpenGL (and so
@@ -78,7 +80,7 @@ bundle is imported at startup (`custom-init`), so ChimeraX otherwise defers the 
 
 ```bash
 git clone https://github.com/GPUOpen-LibrariesAndSDKs/HIPRT   # tested at e3e2581 (3.2.0), MIT
-./build_hip.sh --hiprt /path/to/HIPRT                         # also builds src/lib/libchxhiprt.so
+./install.sh --hiprt /path/to/HIPRT                           # also builds and installs libchxhiprt.so
 export HIPRT_PATH=/path/to/HIPRT                              # HIP RT compiles kernels at run time
 ```
 
@@ -86,11 +88,23 @@ This traces exact shadow and ambient-occlusion rays instead of using shadow maps
 crisper contact shadows. The first use compiles kernels for about 40 s; they are cached in
 `$CHIMERAX_ROCM_HIPRT_CACHE` (default `~/.cache/ChimeraX-ROCm/hiprt`).
 
-This mode is **experimental**. When several processes compile HIP RT kernels into an empty cache at
+This mode is **experimental** and reproduces only opaque, lit geometry: ChimeraX lighting, key-light
+shadows, multishadow ambient occlusion, depth cue and near/far clipping. It **refuses** (`rocm save`
+raises an error and writes nothing) any scene with clip planes, transparency, transparent shadow
+casters, silhouettes, drawings with non-default lighting/shadow/clipping flags, orthographic
+supersampling with ChimeraX's half-pixel spread (use `orthoSampling full`), or content the rasteriser
+cannot draw (unless `allowUnsupported true`, which omits that content). Note that showing atoms together with a
+cartoon draws ChimeraX's semi-transparent ribbon tethers, so such scenes are refused; 0.3.0b1 drew
+the tethers opaque.
+
+When several processes compile HIP RT kernels into an empty cache at
 the same time, HIP RT can occasionally load a broken kernel and return success (1 of 5 trials with 8
 processes). The bundle serialises each process's first render with a file lock and refuses any
-ray-traced image whose coverage falls short of the rasteriser's, so a failure raises an error rather
-than saving a wrong image. Warm the cache with one process before starting many.
+ray-traced image whose coverage differs from the rasteriser's by more than 10% in either direction,
+so such a failure raises an error rather than saving a wrong image. The coverage check cannot
+detect wrong colours or shading inside the covered area. HIP RT is run from its cache directory, so
+the process's working directory changes while a ray-traced render runs (other threads in the
+process are not protected from this). Warm the cache with one process before starting many.
 
 ## Environment variables
 
